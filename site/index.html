@@ -66,7 +66,7 @@
   figure { margin: 0; }
   .scrolly { display: grid; margin-top: 20px; }
   .sticky { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 6px 10px; }
-  #radar { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; overflow: visible; }
+  .radar { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; overflow: visible; }
   .steps { position: relative; z-index: 1; }
   /* Stacked (phones, tablets held upright): the chart is pinned to the top and the cards scroll up beneath it.
      Each card leads its step, and the space after it leaves the new chart in view before the next card arrives. */
@@ -85,7 +85,7 @@
        --fig-h; a figure taller than the screen falls back to the top edge. */
     .sticky { top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc((100vh - var(--fig-h, 100vh)) / 2)); top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc((100svh - var(--fig-h, 100svh)) / 2)); align-self: start; padding: 0; }
     /* Leave room under the chart for its legend and score line on short screens. */
-    #radar { max-height: min(72vh, calc(100vh - 130px)); }
+    .radar { max-height: min(72vh, calc(100vh - 130px)); }
     .step { min-height: 86vh; padding-block: 24px; display: flex; flex-direction: column; justify-content: center; }
     .step:first-child { min-height: 0; justify-content: flex-start; padding-bottom: 28vh; }
     .step-card { background: transparent; border: 0; padding: 0; transition: opacity 0.3s; }
@@ -99,10 +99,9 @@
   #gNormal { transform-box: view-box; transform-origin: 280px 258px; transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.45s; }
   #gNormal.zoomed { transform: scale(2.5); }
   @media (prefers-reduced-motion: reduce) { .grid-layer, #gNormal { transition: none; } }
-  /* fitChart() sets --u to chart units per screen pixel, so strokes and text keep their on-screen size however large the chart is drawn. */
+  /* Each chart's fit() sets --u to chart units per screen pixel, so strokes and text keep their on-screen size however large the chart is drawn. */
   .ring { fill: none; stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
   .ring.one { stroke: var(--muted); }
-  .beyond { fill: url(#beyondHatch); }
   .beyond-line { stroke: var(--ai); stroke-width: 1; opacity: 0.2; }
   .spoke { stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
   .spoke.sel { stroke: var(--ink); stroke-width: calc(var(--u, 1) * 1.5px); }
@@ -120,12 +119,13 @@
   .score .halo { stroke: var(--bg); stroke-width: calc(var(--u, 1) * 4.5px); }
   .score .edge { stroke: var(--ai); stroke-width: calc(var(--u, 1) * 1.5px); }
   .dot { fill: var(--ai); transition: opacity 0.3s; }
-  .axis { cursor: pointer; outline: none; }
+  .axis { outline: none; }
+  .axis[role="button"] { cursor: pointer; }
   .axis text { font: 500 var(--axis-fs, 13.5px) var(--sans); fill: var(--ink); }
   .axis .hit { fill: transparent; }
   .axis:focus-visible .hit { stroke: var(--ai); stroke-width: calc(var(--u, 1) * 2px); }
   .axis.extra text { fill: var(--muted); font-style: italic; }
-  .axis:hover text, .axis:focus-visible text { fill: var(--ai); }
+  .axis[role="button"]:hover text, .axis:focus-visible text { fill: var(--ai); }
   /* At "Weakest link only", the abilities that set the score turn blue as the ring reaches them. */
   .axis.weak text { font-weight: 600; fill: var(--ai); transition: fill 0.3s 0.45s; }
   .axis.sel text { font-weight: 700; fill: var(--ai); font-style: normal; }
@@ -178,6 +178,33 @@
   /* The opening quote mark hangs into the margin, so the quote's words line up with the text above. */
   blockquote.pull { margin: 34px 0 0; padding: 0; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.3; font-style: italic; max-width: 32ch; text-indent: -0.4em; text-wrap: balance; }
   blockquote.pull footer { font: 400 14px/1.45 var(--sans); font-style: normal; color: var(--muted); margin-top: 8px; text-indent: 0; }
+
+  /* The closing: the chart comes back as a still picture of the two minds. Side by side it takes the pinned
+     chart's column, so it returns to the place the reader watched it change. */
+  #close { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fig" "text" "pair"; }
+  #close h2 { grid-area: head; font-size: clamp(2.1rem, 5.6vw, 3rem); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .still { grid-area: fig; }
+  .still .radar { max-height: 62vh; }
+  .still .scoreline { max-width: 44ch; margin-inline: auto; text-wrap: balance; }
+  /* Title, author and date travel with a screenshot of the picture. On a narrow screen it breaks between the two halves. */
+  .provenance { font: 500 12.5px/1.4 var(--sans); color: var(--muted); text-align: center; margin: 8px 0 0; }
+  .provenance span { white-space: nowrap; }
+  .close-text { grid-area: text; margin-top: 28px; }
+  .close-text p:last-child { margin-bottom: 0; }
+  #close .pair { grid-area: pair; margin-top: 44px; }
+  @media (min-width: 920px), (min-aspect-ratio: 1/1) and (min-width: 560px) {
+    #close { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "fig head" "fig text" "pair pair"; column-gap: clamp(24px, 4vw, 48px); }
+    /* The heading shares its row with the chart, so it's sized to its column rather than the screen. */
+    #close h2 { font-size: clamp(2.1rem, 3.4vw, 3rem); }
+    .still { align-self: start; }
+    /* The chart gives up some height on short screens, so on a phone held sideways (844×390) the caption and
+       byline share its screen and a screenshot carries all three. */
+    .still .radar { max-height: min(72vh, calc(100vh - 150px)); }
+    .close-text { margin-top: 6px; }
+    #close .pair { margin-top: 56px; }
+  }
+  /* The score ring's own label, in the closing picture. */
+  .ringlbl.own { fill: var(--ai); font-weight: 600; }
 
   /* pairs */
   .pair { display: grid; gap: 22px; margin-top: 22px; }
@@ -270,8 +297,9 @@
   /* Without JavaScript, or when data.js fails, a note stands in for the chart and the dead controls go. */
   .fallback { display: none; margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; font: 400 15px/1.5 var(--sans); }
   .no-js .fallback { display: block; }
-  .no-js #radar, .no-js figcaption, .no-js .time-row, .no-js .chips, .no-js .dial-wrap, .no-js .table-legend, .no-js #evidence .table { display: none; }
+  .no-js .radar, .no-js figcaption, .no-js .still, .no-js .pair, .no-js .time-row, .no-js .chips, .no-js .dial-wrap, .no-js .table-legend, .no-js #evidence .table { display: none; }
   .no-js .sticky { position: static; }
+  .no-js #close { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "text"; }
   .no-js .step .step-card { opacity: 1; }
   .fine { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px/1.55 var(--sans); color: var(--muted); max-width: 80ch; }
 </style>
@@ -287,7 +315,7 @@
   <div class="scrolly">
     <figure class="sticky">
       <p class="fallback" id="fallback">The chart, the evidence table and the source list need JavaScript, which isn't running in this browser. The text still makes the argument on its own.</p>
-      <svg id="radar" viewBox="0 0 560 520" role="group" aria-labelledby="radarTitle" aria-describedby="radarDesc"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a ladder anchored to people</title><desc id="radarDesc">Each spoke is one ability. Rings mark a capable adult, a professional and the best humans; the hatched outer band is ability beyond any human. The same data is listed in the table “Every ability, without the radar” further down.</desc></svg>
+      <svg id="radar" class="radar" viewBox="0 0 560 520" role="group" aria-labelledby="radarTitle" aria-describedby="radarDesc"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a ladder anchored to people</title><desc id="radarDesc">Each spoke is one ability. Rings mark a capable adult, a professional and the best humans; the hatched outer band is ability beyond any human. The same data is listed in the table “Every ability, without the radar” further down.</desc></svg>
       <figcaption>
         <div class="legend" id="legend"></div>
         <p class="scoreline" id="scoreline"></p>
@@ -366,14 +394,6 @@
     <blockquote class="pull">“Intelligence is whatever machines haven't done yet.”<footer>Larry Tesler, around 1970, in his own wording. The better-known version, “AI is whatever hasn't been done yet,” is Douglas Hofstadter's paraphrase.<sup class="cite" data-s="tesler aieffect"></sup></footer></blockquote>
   </section>
 
-  <section id="reverse">
-    <h2>Easy for one mind, hard for the other</h2>
-    <div class="pair">
-      <div><h3><span class="sw h"></span>Easy for you, hard for AI</h3><ul id="easyYou"></ul></div>
-      <div><h3><span class="sw a"></span>Easy for AI, hard for you</h3><ul id="easyAI"></ul></div>
-    </div>
-  </section>
-
   <section id="objection">
     <h2>The strongest objection: maybe the weakest link is what matters</h2>
     <div class="prose"><p>When the steps of a job depend on each other, one weak step can sink it. Economists call this the O-ring problem, after the seal that failed on the Challenger.<sup class="cite" data-s="oring"></sup> Judged task by task, AI now matches professionals most of the time. Judged on whole projects, it still mostly falls short.</p></div>
@@ -385,11 +405,31 @@
     </div>
   </section>
 
-  <section id="close" class="prose">
+  <section id="close">
     <h2>A mind comparable to ours, shaped very differently</h2>
+    <figure class="still">
+      <svg id="radarClose" class="radar" viewBox="0 0 560 520" role="img" aria-labelledby="closeTitle" aria-describedby="closeDesc"><title id="closeTitle">Radar chart of frontier AI in September 2026 against a capable adult</title><desc id="closeDesc"></desc></svg>
+      <figcaption>
+        <div class="legend">
+          <span class="key"><span class="sw h"></span>A capable adult</span>
+          <span class="key"><span class="sw a"></span>Frontier AI, Sept 2026</span>
+          <span class="key"><span class="sw r"></span>AI's score</span>
+          <span class="key"><span class="sw b"></span>Beyond any human</span>
+          <span class="key"><span><em>Italic</em>: outside the AGI test</span></span>
+        </div>
+        <p class="scoreline" id="closeLine"></p>
+        <p class="provenance"><span>Two jagged minds · Ivan Lay ·</span> <span>Evidence as of September 2026</span></p>
+      </figcaption>
+    </figure>
+    <div class="prose close-text">
     <p>So, is it AGI? By the AGI test, not yet. AGI asks whether AI can stand in for a person across the board, and 2026 AI still can't, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
     <p>But judge it by the whole shape of what it can do, not by its weakest point, and AI is already a mind comparable to ours. In four years it went from fumbling multiplication to research mathematics, and from reading nothing to reading a novel in seconds. Even Google DeepMind's 2026 AGI framework notes that AI “already possess[es] some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
     <p>So “is it as good as us yet?” is the wrong question. Ask what it's good at, and what we're good at. The answer changes every few months.</p>
+    </div>
+    <div class="pair">
+      <div><h3><span class="sw h"></span>Easy for you, hard for AI</h3><ul id="easyYou"></ul></div>
+      <div><h3><span class="sw a"></span>Easy for AI, hard for you</h3><ul id="easyAI"></ul></div>
+    </div>
   </section>
 
   <section id="evidence">
@@ -496,200 +536,231 @@
   function activeIdx() { return AXES.map(function (a, i) { return i; }).filter(function (i) { return state.extras || !AXES[i].extra; }); }
 
   /* ---------- radar geometry ---------- */
-  var NS = 'http://www.w3.org/2000/svg', svg = $('radar');
+  var NS = 'http://www.w3.org/2000/svg';
   var CX = 280, CY = 258, R = 168, MAX = 4;
   var R0 = 0.6 * R, K = 0.2 * R; // flipped view: AI ring radius, and radius per rung
-  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
   // The zone inside the capable-adult ring gets 40% of the radius; each ring beyond gets 20%.
   function rmap(v) { v = Math.max(0, Math.min(v, MAX)); return v <= 1 ? 0.4 * v : 0.4 + 0.2 * (v - 1); }
   function ang(j, n) { return j * 2 * Math.PI / n; }
   function xy(j, n, r) { var a = ang(j, n); return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
   function pts(radii) { var n = radii.length; return radii.map(function (r, j) { var p = xy(j, n, r); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
   function const_(n, v) { var a = []; for (var j = 0; j < n; j++) a.push(v); return a; }
-
-  var defs = el('defs', {});
-  var pat = el('pattern', { id: 'beyondHatch', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
-  var patLine = el('line', { x1: 0, y1: 0, x2: 0, y2: 7, 'class': 'beyond-line' }, pat);
-  var pat2 = el('pattern', { id: 'beyondHatch2', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
-  el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
-  var aiCut = el('mask', { id: 'aiCut', maskUnits: 'userSpaceOnUse', x: -500, y: -500, width: 1600, height: 1600 }, defs);
-  el('rect', { x: -500, y: -500, width: 1600, height: 1600, fill: '#fff' }, aiCut);
-  var aiCutPoly = el('polygon', { fill: '#000' }, aiCut);
-  el('clipPath', { id: 'chartClip' }, defs).appendChild(document.createElementNS(NS, 'circle'));
-  var clipC = svg.querySelector('#chartClip circle'); clipC.setAttribute('cx', CX); clipC.setAttribute('cy', CY); clipC.setAttribute('r', R + 1.5);
-  var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)', 'aria-hidden': 'true' });
-  // Ring labels are hidden from screen readers; the SVG's <desc> names the ladder instead.
-  var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', { 'aria-hidden': 'true' });
-  var humanFill = el('polygon', { 'class': 'human-fill', mask: 'url(#aiCut)', 'aria-hidden': 'true' });
-  var humanPoly = el('polygon', { 'class': 'human', 'aria-hidden': 'true' }), aiPoly = el('polygon', { 'class': 'ai', 'aria-hidden': 'true' });
-  // The score ring sits under the dots, so at "Weakest link only" the lowest points rest on it.
-  var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
-  var scoreRings = ['halo', 'edge'].map(function (c) { return el('circle', { cx: CX, cy: CY, r: 0, 'class': c }, gScore); });
-  var gDots = el('g', { 'aria-hidden': 'true' }), gLabels = el('g', {});
-  // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
-  var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
-  svg.insertBefore(gRingLbl, gFlipLbl);
-  var spokes = [], labels = [], dots = [], builtN = 0;
-
-  /* ---------- fitting the chart to its screen ---------- */
-  // The geometry stays in fixed chart units. Text, strokes, dots and tap targets are sized in screen
-  // pixels instead, and the viewBox is fitted around the labels. So a phone gets labels as readable
-  // as a desktop's, around a smaller chart.
-  var u = 1, axisFs = 13.5, ringFs = 12, fitKey = '';
-  var gMeasure = el('g', { visibility: 'hidden', 'aria-hidden': 'true' });
   var ALL = AXES.map(function (a, i) { return i; }), CORE = ALL.filter(function (i) { return !AXES[i].extra; });
-  // Axis labels at font size fs, in chart units. The offsets were tuned at 13.5 and scale with it.
-  function axisLabels(idx, parent, fs) {
-    var n = idx.length, lh = 1.12 * fs, lr = R + 6 + 0.6 * fs;
-    var groups = idx.map(function (i, j) {
-      var ax = AXES[i], a = ang(j, n), s = Math.sin(a), c = Math.cos(a), L = ax.lines.length;
-      var x = CX + lr * s, y = CY - lr * c, anchor = s > 0.2 ? 'start' : (s < -0.2 ? 'end' : 'middle');
-      var y0 = c > 0.5 ? y - (L - 1) * lh - 0.3 * fs : (c < -0.5 ? y + 0.95 * fs : y - (L - 1) * lh / 2 + 0.37 * fs);
-      var g = el('g', { 'class': 'axis' + (ax.extra ? ' extra' : '') }, parent);
-      var tx = el('text', { x: x.toFixed(1), y: y0.toFixed(1), 'text-anchor': anchor }, g);
-      ax.lines.forEach(function (line, li) { var ts = el('tspan', { x: x.toFixed(1), dy: li === 0 ? 0 : lh.toFixed(1) }, tx); ts.textContent = line; });
-      return g;
-    });
-    // On a small chart the labels are large beside it, so neighbours can collide.
-    // Push the one nearer the top or bottom further out.
-    var items = groups.map(function (g, j) { var b = g.firstChild.getBBox(); return { t: g.firstChild, c: Math.cos(ang(j, n)), x: b.x, y: b.y, w: b.width, h: b.height }; });
-    for (var pass = 0; pass < 3; pass++) items.forEach(function (p, j) {
-      var q = items[(j + 1) % n], up = p.y < q.y ? p : q, lo = up === p ? q : p;
-      var over = up.y + up.h + 0.25 * fs - lo.y;
-      if (over <= 0 || Math.min(p.x + p.w, q.x + q.w) <= Math.max(p.x, q.x)) return;
-      var m = Math.abs(p.c) > Math.abs(q.c) ? p : q, d = m.c > 0 ? -over : over;
-      m.y += d; m.t.setAttribute('y', (+m.t.getAttribute('y') + d).toFixed(1));
-    });
-    return groups;
-  }
-  // The viewBox that holds the plot and every label (with and without the extras) at font size fs.
-  function labelBox(fs) {
-    svg.style.setProperty('--axis-fs', fs + 'px');
-    axisLabels(ALL, gMeasure, fs); axisLabels(CORE, gMeasure, fs);
-    var b = gMeasure.getBBox(), pad = 0.5 * fs;
-    while (gMeasure.firstChild) gMeasure.removeChild(gMeasure.firstChild);
-    // Centred left to right, like the legend and score line under it.
-    var half = Math.max(CX - b.x, b.x + b.width - CX, R) + pad;
-    var top = Math.min(b.y, CY - R) - pad, bottom = Math.max(b.y + b.height, CY + R) + pad;
-    return [CX - half, top, 2 * half, bottom - top];
-  }
-  // Returns true when the fit changed, so the grid needs rebuilding.
-  function fitChart() {
-    var W = svg.parentNode.clientWidth, Hmax = parseFloat(getComputedStyle(svg).maxHeight) || Infinity;
-    if (!W || W + 'x' + Hmax === fitKey) return false;
-    fitKey = W + 'x' + Hmax;
-    var T = Math.min(W, 1.3 * Hmax) < 500 ? 12.5 : 13.5; // axis label size on screen, in px
-    // Bigger labels need a bigger viewBox, which draws everything smaller, so settle on a fixed point.
-    var fs = T, box, s;
-    for (var pass = 0; pass < 6; pass++) {
-      box = labelBox(fs); s = Math.min(W / box[2], Hmax / box[3]);
-      if (Math.abs(T / s - fs) < 0.1) break;
-      fs = T / s;
-    }
-    u = 1 / s; axisFs = fs; ringFs = (T - 1.5) * u;
-    svg.setAttribute('viewBox', box.map(function (v) { return v.toFixed(1); }).join(' '));
-    svg.style.setProperty('--u', u.toFixed(4));
-    svg.style.setProperty('--axis-fs', fs.toFixed(2) + 'px');
-    svg.style.setProperty('--ring-fs', ringFs.toFixed(2) + 'px');
-    pat.setAttribute('width', (7 * u).toFixed(2)); pat.setAttribute('height', (7 * u).toFixed(2));
-    patLine.setAttribute('y2', (7 * u).toFixed(2)); patLine.style.strokeWidth = u.toFixed(3);
-    builtN = 0;
-    return true;
-  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
 
-  function buildGrid(idx) {
-    var n = idx.length;
-    [gNormal, gRingLbl, gFlip, gFlipLbl, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
-    var outer = pts(const_(n, R)).split(' '), inner = pts(const_(n, R * rmap(3))).split(' ').reverse();
-    el('path', { d: 'M' + outer.join(' L') + ' Z M' + inner.join(' L') + ' Z', 'class': 'beyond', 'fill-rule': 'evenodd' }, gNormal);
-    [1, 2, 3, 4].forEach(function (k) {
-      var a = { points: pts(const_(n, R * rmap(k))), 'class': 'ring' };
-      if (k === 1) { a['class'] += ' one'; a['stroke-dasharray'] = (3 * u).toFixed(2); }
-      el('polygon', a, gNormal);
-    });
-    [-2, -1, 1].forEach(function (k) { el('polygon', { points: pts(const_(n, R0 + K * k)), 'class': 'ring' }, gFlip); });
-    spokes = idx.map(function (_, j) { var p = xy(j, n, R); return el('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), 'class': 'spoke' }, gSpokes); });
-    dots = idx.map(function () { return el('circle', { r: (3.2 * u).toFixed(2), 'class': 'dot' }, gDots); });
-    var boxes = [];
-    labels = axisLabels(idx, gLabels, axisFs).map(function (g, j) {
-      var i = idx[j], ax = AXES[i], tx = g.firstChild, b = tx.getBBox();
-      boxes.push(b);
-      // A transparent box behind each label makes a tap target of at least 44px.
-      var w = Math.max(b.width + 12 * u, 44 * u), h = Math.max(b.height + 12 * u, 44 * u);
-      g.insertBefore(el('rect', { x: (b.x + (b.width - w) / 2).toFixed(1), y: (b.y + (b.height - h) / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: (6 * u).toFixed(1), 'class': 'hit' }, g), tx);
-      g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details'); g.setAttribute('aria-pressed', 'false');
-      function pick() { state.sel = state.sel === i ? -1 : i; paintSel(); }
-      g.addEventListener('click', pick);
-      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-      return g;
-    });
+  /* ---------- a radar chart ---------- */
+  // The page draws two: the pinned chart, whose ability labels are buttons (opts.onPick) and which can flip
+  // (opts.flip), and the closing picture, a still image. opts.sfx keeps the two charts' ids apart.
+  function Radar(svg, opts) {
+    var sfx = opts.sfx || '', self = { svg: svg, n: 0, spokes: [], labels: [] };
+    function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+    var defs = el('defs', {});
+    var pat = el('pattern', { id: 'beyondHatch' + sfx, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
+    var patLine = el('line', { x1: 0, y1: 0, x2: 0, y2: 7, 'class': 'beyond-line' }, pat);
+    var aiCut = el('mask', { id: 'aiCut' + sfx, maskUnits: 'userSpaceOnUse', x: -500, y: -500, width: 1600, height: 1600 }, defs);
+    el('rect', { x: -500, y: -500, width: 1600, height: 1600, fill: '#fff' }, aiCut);
+    var aiCutPoly = el('polygon', { fill: '#000' }, aiCut);
+    el('circle', { cx: CX, cy: CY, r: R + 1.5 }, el('clipPath', { id: 'chartClip' + sfx }, defs));
+    var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip' + sfx + ')', 'aria-hidden': 'true' });
+    // Ring labels are hidden from screen readers; the SVG's <desc> names the ladder instead.
+    var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' + sfx }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', { 'aria-hidden': 'true' });
+    var humanFill = el('polygon', { 'class': 'human-fill', mask: 'url(#aiCut' + sfx + ')', 'aria-hidden': 'true' });
+    var humanPoly = el('polygon', { 'class': 'human', 'aria-hidden': 'true' }), aiPoly = el('polygon', { 'class': 'ai', 'aria-hidden': 'true' });
+    // The score ring sits under the dots, so at "Weakest link only" the lowest points rest on it.
+    var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
+    var scoreRings = ['halo', 'edge'].map(function (c) { return el('circle', { cx: CX, cy: CY, r: 0, 'class': c }, gScore); });
+    // A still chart's labels are part of its picture, which its <desc> puts into words.
+    var gDots = el('g', { 'aria-hidden': 'true' }), gLabels = el('g', opts.onPick ? {} : { 'aria-hidden': 'true' });
+    // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
+    var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
+    var gScoreLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
+    svg.insertBefore(gRingLbl, gFlipLbl);
+    var gMeasure = el('g', { visibility: 'hidden', 'aria-hidden': 'true' });
+    self.el = el; self.defs = defs;
+    self.gNormal = gNormal; self.gRingLbl = gRingLbl; self.gFlip = gFlip; self.gFlipLbl = gFlipLbl; self.gDots = gDots; self.gScore = gScore; self.gScoreLbl = gScoreLbl;
 
-    // Ring labels sit just right of the top spoke. If one would run into an axis label, a long name
-    // gives way to its short form, then the label slides left until it clears.
-    var a0 = Math.PI / n;
-    function clash(b) {
-      return boxes.reduce(function (m, a) {
-        var level = a.y < b.y + b.height && b.y < a.y + a.height;
-        return level && a.x > b.x ? Math.max(m, b.x + b.width + 0.4 * ringFs - a.x) : m;
-      }, 0);
+    /* fitting the chart to its screen */
+    // The geometry stays in fixed chart units. Text, strokes, dots and tap targets are sized in screen
+    // pixels instead, and the viewBox is fitted around the labels. So a phone gets labels as readable
+    // as a desktop's, around a smaller chart.
+    var u = 1, axisFs = 13.5, ringFs = 12, fitKey = '';
+    // Axis labels at font size fs, in chart units. The offsets were tuned at 13.5 and scale with it.
+    function axisLabels(idx, parent, fs) {
+      var n = idx.length, lh = 1.12 * fs, lr = R + 6 + 0.6 * fs;
+      var groups = idx.map(function (i, j) {
+        var ax = AXES[i], a = ang(j, n), s = Math.sin(a), c = Math.cos(a), L = ax.lines.length;
+        var x = CX + lr * s, y = CY - lr * c, anchor = s > 0.2 ? 'start' : (s < -0.2 ? 'end' : 'middle');
+        var y0 = c > 0.5 ? y - (L - 1) * lh - 0.3 * fs : (c < -0.5 ? y + 0.95 * fs : y - (L - 1) * lh / 2 + 0.37 * fs);
+        var g = el('g', { 'class': 'axis' + (ax.extra ? ' extra' : '') }, parent);
+        var tx = el('text', { x: x.toFixed(1), y: y0.toFixed(1), 'text-anchor': anchor }, g);
+        ax.lines.forEach(function (line, li) { var ts = el('tspan', { x: x.toFixed(1), dy: li === 0 ? 0 : lh.toFixed(1) }, tx); ts.textContent = line; });
+        return g;
+      });
+      // On a small chart the labels are large beside it, so neighbours can collide.
+      // Push the one nearer the top or bottom further out.
+      var items = groups.map(function (g, j) { var b = g.firstChild.getBBox(); return { t: g.firstChild, c: Math.cos(ang(j, n)), x: b.x, y: b.y, w: b.width, h: b.height }; });
+      for (var pass = 0; pass < 3; pass++) items.forEach(function (p, j) {
+        var q = items[(j + 1) % n], up = p.y < q.y ? p : q, lo = up === p ? q : p;
+        var over = up.y + up.h + 0.25 * fs - lo.y;
+        if (over <= 0 || Math.min(p.x + p.w, q.x + q.w) <= Math.max(p.x, q.x)) return;
+        var m = Math.abs(p.c) > Math.abs(q.c) ? p : q, d = m.c > 0 ? -over : over;
+        m.y += d; m.t.setAttribute('y', (+m.t.getAttribute('y') + d).toFixed(1));
+      });
+      return groups;
     }
-    function ringLabel(parent, r, text, short) {
-      var x = CX + r * Math.sin(a0) + 0.25 * ringFs, y = CY - r * Math.cos(a0) + 0.33 * ringFs;
-      var t = el('text', { x: x.toFixed(1), y: y.toFixed(1), 'class': 'ringlbl' }, parent);
+    // The viewBox that holds the plot and every label (with and without the extras) at font size fs.
+    function labelBox(fs) {
+      svg.style.setProperty('--axis-fs', fs + 'px');
+      axisLabels(ALL, gMeasure, fs); axisLabels(CORE, gMeasure, fs);
+      var b = gMeasure.getBBox(), pad = 0.5 * fs;
+      while (gMeasure.firstChild) gMeasure.removeChild(gMeasure.firstChild);
+      // Centred left to right, like the legend and score line under it.
+      var half = Math.max(CX - b.x, b.x + b.width - CX, R) + pad;
+      var top = Math.min(b.y, CY - R) - pad, bottom = Math.max(b.y + b.height, CY + R) + pad;
+      return [CX - half, top, 2 * half, bottom - top];
+    }
+    // Returns true when the fit changed, so the grid needs rebuilding. force refits at the same size,
+    // for when the web font arrives.
+    self.fit = function (force) {
+      var W = svg.parentNode.clientWidth, Hmax = parseFloat(getComputedStyle(svg).maxHeight) || Infinity;
+      if (!W || (!force && W + 'x' + Hmax === fitKey)) return false;
+      fitKey = W + 'x' + Hmax;
+      var T = Math.min(W, 1.3 * Hmax) < 500 ? 12.5 : 13.5; // axis label size on screen, in px
+      // Bigger labels need a bigger viewBox, which draws everything smaller, so settle on a fixed point.
+      var fs = T, box, s;
+      for (var pass = 0; pass < 6; pass++) {
+        box = labelBox(fs); s = Math.min(W / box[2], Hmax / box[3]);
+        if (Math.abs(T / s - fs) < 0.1) break;
+        fs = T / s;
+      }
+      u = 1 / s; axisFs = fs; ringFs = (T - 1.5) * u;
+      svg.setAttribute('viewBox', box.map(function (v) { return v.toFixed(1); }).join(' '));
+      svg.style.setProperty('--u', u.toFixed(4));
+      svg.style.setProperty('--axis-fs', fs.toFixed(2) + 'px');
+      svg.style.setProperty('--ring-fs', ringFs.toFixed(2) + 'px');
+      pat.setAttribute('width', (7 * u).toFixed(2)); pat.setAttribute('height', (7 * u).toFixed(2));
+      patLine.setAttribute('y2', (7 * u).toFixed(2)); patLine.style.strokeWidth = u.toFixed(3);
+      self.n = 0;
+      return true;
+    };
+
+    var boxes = [], dots = [];
+    // Ring labels sit just right of the top spoke (side 1), or just left of it (side -1). If one would run into
+    // an axis label, a long name gives way to its short form, then the label slides along until it clears.
+    function ringLabel(parent, r, text, short, side, cls) {
+      var a0 = (side || 1) * Math.PI / self.n, left = side === -1;
+      var x = CX + r * Math.sin(a0) + (left ? -0.25 : 0.25) * ringFs, y = CY - r * Math.cos(a0) + 0.33 * ringFs;
+      var t = el('text', { x: x.toFixed(1), y: y.toFixed(1), 'class': 'ringlbl' + (cls ? ' ' + cls : ''), 'text-anchor': left ? 'end' : 'start' }, parent);
+      function clash(b) {
+        return boxes.reduce(function (m, a) {
+          if (!(a.y < b.y + b.height && b.y < a.y + a.height)) return m;
+          if (left) return a.x + a.width < b.x + b.width ? Math.max(m, a.x + a.width + 0.4 * ringFs - b.x) : m;
+          return a.x > b.x ? Math.max(m, b.x + b.width + 0.4 * ringFs - a.x) : m;
+        }, 0);
+      }
       t.textContent = text;
       var over = clash(t.getBBox());
       if (over > 0 && short) { t.textContent = short; over = clash(t.getBBox()); }
-      if (over > 0) t.setAttribute('x', (x - over).toFixed(1));
-      return t.textContent === short;
+      if (over > 0) t.setAttribute('x', (x + (left ? over : -over)).toFixed(1));
+      return t;
     }
-    ringLabel(gRingLbl, R * rmap(1), 'Capable adult');
-    ringLabel(gRingLbl, R * rmap(2), 'Professional');
-    ringLabel(gRingLbl, R * rmap(3), 'Best human');
-    // The flipped view's two labels share one form, so they read as a pair.
-    var shortFlip = ringLabel(gFlipLbl, R0 + K, '1 rung above AI', '1 rung above');
-    ringLabel(gFlipLbl, R0 - K, shortFlip ? '1 rung below' : '1 rung below AI');
-    builtN = n;
-  }
 
-  /* ---------- drawing with tweened radii ---------- */
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur = { ai: [], hu: [] }, anim = null;
-  function setShapes(ai, hu) {
-    var pa = pts(ai), ph = pts(hu);
-    aiPoly.setAttribute('points', pa); aiCutPoly.setAttribute('points', pa);
-    humanPoly.setAttribute('points', ph); humanFill.setAttribute('points', ph);
-    dots.forEach(function (d, j) { var p = xy(j, ai.length, ai[j]); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
-    cur = { ai: ai, hu: hu };
-  }
-  function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
-  function draw(ai, hu, animate) {
-    if (anim) cancelAnimationFrame(anim); anim = null;
-    if (!animate || reduce || cur.ai.length !== ai.length) { setShapes(ai, hu); return; }
-    var fromA = cur.ai.slice(), fromH = cur.hu.slice(), t0 = performance.now(), dur = 750;
-    function step(now) {
-      var k = Math.min(1, (now - t0) / dur), e = ease(k);
-      setShapes(ai.map(function (v, j) { return fromA[j] + (v - fromA[j]) * e; }), hu.map(function (v, j) { return fromH[j] + (v - fromH[j]) * e; }));
-      if (k < 1) anim = requestAnimationFrame(step); else anim = null;
+    self.build = function (idx) {
+      var n = idx.length;
+      [gNormal, gRingLbl, gFlip, gFlipLbl, gScoreLbl, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
+      var outer = pts(const_(n, R)).split(' '), inner = pts(const_(n, R * rmap(3))).split(' ').reverse();
+      el('path', { d: 'M' + outer.join(' L') + ' Z M' + inner.join(' L') + ' Z', 'class': 'beyond', fill: 'url(#beyondHatch' + sfx + ')', 'fill-rule': 'evenodd' }, gNormal);
+      [1, 2, 3, 4].forEach(function (k) {
+        var a = { points: pts(const_(n, R * rmap(k))), 'class': 'ring' };
+        if (k === 1) { a['class'] += ' one'; a['stroke-dasharray'] = (3 * u).toFixed(2); }
+        el('polygon', a, gNormal);
+      });
+      self.spokes = idx.map(function (_, j) { var p = xy(j, n, R); return el('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), 'class': 'spoke' }, gSpokes); });
+      dots = idx.map(function () { return el('circle', { r: (3.2 * u).toFixed(2), 'class': 'dot' }, gDots); });
+      boxes = [];
+      self.labels = axisLabels(idx, gLabels, axisFs).map(function (g, j) {
+        var i = idx[j], ax = AXES[i], tx = g.firstChild, b = tx.getBBox();
+        boxes.push(b);
+        if (!opts.onPick) return g;
+        // A transparent box behind each label makes a tap target of at least 44px.
+        var w = Math.max(b.width + 12 * u, 44 * u), h = Math.max(b.height + 12 * u, 44 * u);
+        g.insertBefore(el('rect', { x: (b.x + (b.width - w) / 2).toFixed(1), y: (b.y + (b.height - h) / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: (6 * u).toFixed(1), 'class': 'hit' }, g), tx);
+        g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details'); g.setAttribute('aria-pressed', 'false');
+        g.addEventListener('click', function () { opts.onPick(i); });
+        g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.onPick(i); } });
+        return g;
+      });
+      self.n = n;
+      var ladder = [ringLabel(gRingLbl, R * rmap(1), 'Capable adult'), ringLabel(gRingLbl, R * rmap(2), 'Professional'), ringLabel(gRingLbl, R * rmap(3), 'Best human')];
+      // On a small chart the rings sit closer together than a label is tall. Then "Professional" gives way,
+      // so the labels for a capable adult and the best humans stay clear.
+      var lb = ladder.map(function (t) { return t.getBBox(); });
+      if (lb[1].y + lb[1].height > lb[0].y || lb[2].y + lb[2].height > lb[1].y) gRingLbl.removeChild(ladder[1]);
+      if (opts.flip) {
+        [-2, -1, 1].forEach(function (k) { el('polygon', { points: pts(const_(n, R0 + K * k)), 'class': 'ring' }, gFlip); });
+        // The flipped view's two labels share one form, so they read as a pair.
+        var shortFlip = ringLabel(gFlipLbl, R0 + K, '1 rung above AI', '1 rung above').textContent === '1 rung above';
+        ringLabel(gFlipLbl, R0 - K, shortFlip ? '1 rung below' : '1 rung below AI');
+      }
+    };
+    // Names the score ring where it rests, left of the top spoke. On a chart too small for it to clear the
+    // ladder's labels, it's left out and the legend names the ring instead.
+    self.labelScore = function (r, text) {
+      while (gScoreLbl.firstChild) gScoreLbl.removeChild(gScoreLbl.firstChild);
+      var b = ringLabel(gScoreLbl, r, text, null, -1, 'own').getBBox();
+      var hit = [].some.call(gRingLbl.childNodes, function (t) {
+        var a = t.getBBox();
+        return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      });
+      if (hit) gScoreLbl.removeChild(gScoreLbl.firstChild);
+    };
+
+    /* drawing with tweened radii */
+    var cur = { ai: [], hu: [] }, anim = null;
+    function setShapes(ai, hu) {
+      var pa = pts(ai), ph = pts(hu);
+      aiPoly.setAttribute('points', pa); aiCutPoly.setAttribute('points', pa);
+      humanPoly.setAttribute('points', ph); humanFill.setAttribute('points', ph);
+      dots.forEach(function (d, j) { var p = xy(j, ai.length, ai[j]); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
+      cur = { ai: ai, hu: hu };
     }
-    anim = requestAnimationFrame(step);
+    self.draw = function (ai, hu, animate) {
+      if (anim) cancelAnimationFrame(anim); anim = null;
+      if (!animate || reduce || cur.ai.length !== ai.length) { setShapes(ai, hu); return; }
+      var fromA = cur.ai.slice(), fromH = cur.hu.slice(), t0 = performance.now(), dur = 750;
+      function step(now) {
+        var k = Math.min(1, (now - t0) / dur), e = ease(k);
+        setShapes(ai.map(function (v, j) { return fromA[j] + (v - fromA[j]) * e; }), hu.map(function (v, j) { return fromH[j] + (v - fromH[j]) * e; }));
+        if (k < 1) anim = requestAnimationFrame(step); else anim = null;
+      }
+      anim = requestAnimationFrame(step);
+    };
+    var scoreR = 0, scoreAnim = null;
+    function setScore(r) { scoreR = r; scoreRings.forEach(function (c) { c.setAttribute('r', r.toFixed(1)); }); }
+    self.scoreR = function () { return scoreR; };
+    // done, if given, runs once the ring is at r.
+    self.drawScore = function (r, animate, done) {
+      if (scoreAnim) cancelAnimationFrame(scoreAnim); scoreAnim = null;
+      if (!animate || reduce) { setScore(r); if (done) done(); return; }
+      var from = scoreR, t0 = performance.now(), dur = 750;
+      function step(now) {
+        var k = Math.min(1, (now - t0) / dur);
+        setScore(from + (r - from) * ease(k));
+        if (k < 1) scoreAnim = requestAnimationFrame(step); else { scoreAnim = null; if (done) done(); }
+      }
+      scoreAnim = requestAnimationFrame(step);
+    };
+    return self;
   }
-  var scoreR = 0, scoreAnim = null;
-  function setScore(r) { scoreR = r; scoreRings.forEach(function (c) { c.setAttribute('r', r.toFixed(1)); }); }
-  function drawScore(r, animate) {
-    if (scoreAnim) cancelAnimationFrame(scoreAnim); scoreAnim = null;
-    if (!animate || reduce) { setScore(r); return; }
-    var from = scoreR, t0 = performance.now(), dur = 750;
-    function step(now) {
-      var k = Math.min(1, (now - t0) / dur);
-      setScore(from + (r - from) * ease(k));
-      if (k < 1) scoreAnim = requestAnimationFrame(step); else scoreAnim = null;
-    }
-    scoreAnim = requestAnimationFrame(step);
-  }
+  var main = Radar($('radar'), { flip: true, onPick: function (i) { state.sel = state.sel === i ? -1 : i; paintSel(); } });
+  // The evidence table's tracks use a finer hatch, kept in the pinned chart's defs.
+  var pat2 = main.el('pattern', { id: 'beyondHatch2', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, main.defs);
+  main.el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
 
   function render(animate) {
     var idx = activeIdx();
-    if (idx.length !== builtN) buildGrid(idx);
+    if (idx.length !== main.n) main.build(idx);
     var hv = person(state.person).v;
     var ai = idx.map(function (i) { return aiAt(state.t, i); }), hu = idx.map(function (i) { return hv[i]; });
     var flip = state.mode === 'flip', cap = state.mode === 'capped';
@@ -702,9 +773,9 @@
       rA = ai.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
       rH = hu.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
     }
-    draw(rA, rH, animate);
-    gNormal.classList.toggle('off', flip); gNormal.classList.toggle('zoomed', cap); gRingLbl.classList.toggle('off', flip || cap); gFlip.classList.toggle('off', !flip); gFlipLbl.classList.toggle('off', !flip);
-    gDots.style.opacity = flip ? 0 : 1;
+    main.draw(rA, rH, animate);
+    main.gNormal.classList.toggle('off', flip); main.gNormal.classList.toggle('zoomed', cap); main.gRingLbl.classList.toggle('off', flip || cap); main.gFlip.classList.toggle('off', !flip); main.gFlipLbl.classList.toggle('off', !flip);
+    main.gDots.style.opacity = flip ? 0 : 1;
 
     // legend
     var hl = person(state.person).label + (state.person === 'adult' ? '' : ' (sketch)'), onDial = state.step === 5;
@@ -719,9 +790,9 @@
     var wA = '<span class="n">' + words(sA) + '</span>';
     // The dial's ring. The capable adult is level everywhere, so their score is the amber shape itself.
     var weakest = onDial && p === -Infinity ? idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }) : [];
-    drawScore(R * rmap(sA), animate && onDial && !gScore.classList.contains('off'));
-    gScore.classList.toggle('off', !onDial);
-    labels.forEach(function (g, j) { g.classList.toggle('weak', weakest.indexOf(idx[j]) >= 0); });
+    main.drawScore(R * rmap(sA), animate && onDial && !main.gScore.classList.contains('off'));
+    main.gScore.classList.toggle('off', !onDial);
+    main.labels.forEach(function (g, j) { g.classList.toggle('weak', weakest.indexOf(idx[j]) >= 0); });
     if (flip) line = 'Same numbers, different ruler.';
     else if (cap) line = 'Scored like an AGI test, AI is ' + wA + '.';
     else if (weakest.length) line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.map(function (i) { return lower(AXES[i].name); }).join(' and ') + '.';
@@ -762,8 +833,8 @@
   function paintSel() {
     var idx = activeIdx();
     if (state.sel >= 0 && idx.indexOf(state.sel) < 0) state.sel = -1;
-    spokes.forEach(function (s, j) { s.classList.toggle('sel', idx[j] === state.sel); });
-    labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); g.setAttribute('aria-pressed', idx[j] === state.sel ? 'true' : 'false'); });
+    main.spokes.forEach(function (s, j) { s.classList.toggle('sel', idx[j] === state.sel); });
+    main.labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); g.setAttribute('aria-pressed', idx[j] === state.sel ? 'true' : 'false'); });
     if (state.sel < 0) { setNote('Pick an ability to see its evidence.'); return; }
     var ax = AXES[state.sel], snap = Math.round(state.t);
     setNote('<strong>' + ax.name + '.</strong> ' + (snap === 4 ? ax.where : YEARS[snap] + ': AI ' + words(aiAt(snap, state.sel)) + '.') + ' <a href="#row-' + ax.id + '" data-open="' + ax.id + '">Evidence ↓</a>');
@@ -784,7 +855,7 @@
       window.scrollTo(0, backTo.y);
       b.hidden = true;
       var j = activeIdx().indexOf(backTo.sel);
-      if (j >= 0 && labels[j]) labels[j].focus({ preventScroll: true });
+      if (j >= 0 && main.labels[j]) main.labels[j].focus({ preventScroll: true });
       backTo = null;
     }
   });
@@ -822,10 +893,10 @@
   window.addEventListener('resize', function () {
     if (resizing) return;
     resizing = true;
-    requestAnimationFrame(function () { resizing = false; watchSteps(); if (fitChart()) render(false); centreFigure(); });
+    requestAnimationFrame(function () { resizing = false; watchSteps(); if (main.fit()) render(false); if (still.fit()) renderClose(false); centreFigure(); });
   });
   // Labels are measured in the fallback font until the web font arrives, so fit again then.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitKey = ''; if (fitChart()) render(false); centreFigure(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (main.fit(true)) render(false); if (still.fit(true)) renderClose(false); centreFigure(); });
 
   /* hero time controls */
   var $t = $('t'), $play = $('play'), playing = false, raf = null, timer = null, last = 0;
@@ -858,6 +929,49 @@
   });
   /* dial (step 5) */
   $('dial').addEventListener('input', function () { applyStep(5, true); });
+
+  /* ---------- the closing picture ---------- */
+  // AI in Sept 2026 against a capable adult, on every ability including the extras, with AI's score at "Weak spots
+  // count more". Including the extras is the less flattering choice (the ten core abilities alone read "a little above a capable adult"),
+  // and it's what step 5 uses. The ring waits at its "Weakest link only" size until the chart is in view, then
+  // grows once to the score: the objection giving way to the verdict.
+  var still = Radar($('radarClose'), { sfx: '-close' });
+  var closeAI = ALL.map(function (i) { return AXES[i].ai[4]; });
+  var closeScore = genMean(closeAI, DIAL[1].p), closeWeak = genMean(closeAI, DIAL[2].p), closeSeen = false;
+  function renderClose(grow) {
+    if (still.n !== ALL.length) still.build(ALL);
+    still.draw(closeAI.map(function (v) { return R * rmap(v); }), const_(ALL.length, R * rmap(1)), false);
+    still.gScore.classList.remove('off');
+    still.labelScore(R * rmap(closeScore), 'AI\'s score');
+    if (!closeSeen) { still.drawScore(R * rmap(closeWeak), false); still.gScoreLbl.classList.add('off'); return; }
+    still.drawScore(R * rmap(closeScore), grow, function () { still.gScoreLbl.classList.remove('off'); });
+  }
+  // The caption claims "about the same score" only while AI's score and the capable adult's share their words.
+  var closeWords = words(closeScore);
+  $('closeLine').innerHTML = 'Even with weak spots counting more, AI scores <span class="n">' + closeWords + '</span>.' + (closeWords === words(1) ? ' About the same score, from a very different shape.' : '');
+  // The picture in words, for screen readers: the abilities grouped by where AI stands, highest first.
+  (function () {
+    var groups = {}, order = [];
+    ALL.slice().sort(function (a, b) { return closeAI[b] - closeAI[a]; }).forEach(function (i) {
+      var w = words(closeAI[i]);
+      if (!groups[w]) { groups[w] = []; order.push(w); }
+      groups[w].push(lower(AXES[i].name));
+    });
+    function and(a) { return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+    $('closeTitle').textContent += ', on ' + ALL.length + ' abilities';
+    $('closeDesc').textContent = 'Frontier AI is ' + order.map(function (w) { return w + ' at ' + and(groups[w]); }).join('; ') +
+      '. A capable adult is drawn as a circle on the first rung. With weak spots counting more, AI\'s score is ' + closeWords + '.';
+  })();
+  // The ring grows the first time the chart's middle is well inside the screen.
+  if (reduce || !('IntersectionObserver' in window)) closeSeen = true;
+  else {
+    var closeIO = new IntersectionObserver(function (es) {
+      var e = es[es.length - 1], b = e.boundingClientRect, mid = (b.top + b.height / 2) / window.innerHeight;
+      if (!e.isIntersecting || (e.intersectionRatio < 0.95 && (mid < 0.1 || mid > 0.8))) return;
+      closeIO.disconnect(); closeSeen = true; renderClose(true);
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1] });
+    closeIO.observe(still.svg);
+  }
 
   /* ---------- static content ---------- */
   MILESTONES.forEach(function (m) { m.s.forEach(cite); }); // hero citations come first
@@ -898,7 +1012,9 @@
   document.querySelectorAll('sup.cite[data-s]').forEach(function (s) { s.outerHTML = cites(s.dataset.s.split(' ')); });
   $('sourceList').innerHTML = srcOrder.map(function (k) { return '<li><a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a></li>'; }).join('');
 
-  fitChart();
+  main.fit();
+  still.fit();
+  renderClose(false);
   watchSteps();
   applyStep(0, false);
   centreFigure();

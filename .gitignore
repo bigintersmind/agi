@@ -8,3 +8,6 @@
 .impeccable/live/*
 !.impeccable/live/config.json
 .impeccable/config.local.json
+
+# Impeccable: per-session review captures
+.impeccable/review/

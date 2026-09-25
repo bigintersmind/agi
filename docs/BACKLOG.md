@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after shaping the closing picture. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after building the closing picture. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -16,10 +16,10 @@ What Ivan agreed after the critique:
 
 The second critique scored 28/40 ("Good"; heuristic 9 now counts, so the scale differs from the first). The report is `.impeccable/critique/2026-09-25T03-54-11Z__site-index-html.md`. It found no P0 issues and three P1s:
 1. The first number, "84%", was our generous re-scoring, and its unit changed at step 1. **Done in clarify (second pass).**
-2. The aha is never shown as a picture. **Shaped 2026-09-25; the build is Next #1.**
+2. The aha is never shown as a picture. **Done: the closing picture (see Done).**
 3. Holes a skeptic would find: Math drawn beyond any human against text saying "at the level of the best humans", two smaller mismatches between numbers and words, presets not labelled as sketches on the chart, and no Methods line on averaging a ranked ladder. **Done in clarify (second pass).**
 
-The snapshot stays open until P1 #2 and the P2s are done.
+The snapshot stays open until the P2s are done (Next #1 and #2).
 
 ## Done
 
@@ -171,63 +171,63 @@ The snapshot stays open until P1 #2 and the P2s are done.
     - Every step's score line and legend, all three dial settings, and a full Play run: no console errors, and no sideways scroll.
     - The detector shows only the 7 known false positives.
 
+- **Closing picture (critique P1 #2).** Built from the brief shaped and confirmed on 2026-09-25 (decisions under "Decided 2026-09-25, when shaping the closing picture").
+  - **The picture:**
+    - The closing section opens on a second, still radar: frontier AI in Sept 2026, on every ability including the extras, against a capable adult.
+    - AI's score ring is at "Weak spots count more". It rests just outside the amber ring, at 0.427R against 0.4R.
+  - **Everything comes from the data:**
+    - The caption reads "Even with weak spots counting more, AI scores about a capable adult. About the same score, from a very different shape." The second sentence shows only while the two scores share their ladder words.
+    - The chart's title (with its ability count) and its screen-reader description are generated too. The description groups the abilities by ladder words, highest first.
+  - **It works as a screenshot:**
+    - A byline sits under it: "Two jagged minds · Ivan Lay · Evidence as of September 2026".
+    - The legend has a key "*Italic*: outside the AGI test". The finish review added it so a shared picture doesn't show four unexplained italic abilities, two of which are AI's biggest spikes.
+  - **Layout:**
+    - The heading is 48px on desktop and 34px on phones, against 34px and 26px for other section headings.
+    - Side by side, the chart takes the pinned chart's column: at 1440×900 it's the same left edge and size (563×479). The heading and prose sit beside it, and the lists run full width below.
+    - On phones held upright, the heading, chart, caption and byline fit one screen: at 390×664 they end at 573px, and at 360×640 at 548px.
+    - Held sideways, the chart is capped at `100vh − 150px`, so the whole figure fits 844×390.
+  - **Motion:** the ring waits at its "Weakest link only" size and grows once, over 750ms, when the chart's middle is on screen. Its "AI's score" label fades in afterwards. With reduced motion, it's at rest from the start.
+  - **Order:**
+    - `#reverse` is gone. The "Easy for…" lists now end the argument, straight after "Ask what it's good at, and what we're good at".
+    - The objection follows the timeline directly, and citation numbers are renumbered in page order.
+  - **Code:**
+    - The chart drawing is now a `Radar(svg, opts)` factory. `opts` holds `sfx` for ids, `flip` and `onPick`. The pinned chart is `main` and the closing one is `still`.
+    - The code review compared the pinned chart's markup with the previous version at every step and size. Apart from the expected moves, it's byte-identical.
+    - In the CSS, `.radar` replaces `#radar`, and the pointer and hover styles apply only to `.axis[role=button]`.
+  - **Label collisions on small charts:**
+    - When the rings sit closer together than a label is tall, "Professional" gives way, so "Capable adult" and "Best human" stay clear.
+    - If the still chart's "AI's score" label would touch a ladder label, it's left out and the legend names the ring.
+    - Both happen only in the closing chart at 667×375. The pinned chart keeps every label at every size checked.
+  - **Without JavaScript, or if `data.js` fails:** the closing chart and lists are hidden, and the closing becomes one column.
+  - **Checked:**
+    - 1440×900 in light and dark, 1000×700, 768×1024, 390×664, 360×640 in dark, 844×390 and 667×375.
+    - Rotation refits both charts. Also reduced motion, JavaScript off, and `data.js` returning 404.
+    - All pinned steps, the dial, the chips, and Evidence ↓ / Back.
+    - No console errors and no sideways scroll. The detector shows only the 7 known false positives.
+  - **Reviews:**
+    - The finish reviewer's first verdict was "fix", with two material fixes: the italic key, and the 844×390 fit. Its verdict pass scored both resolved.
+    - It then raised the label overlap at 667×375. That was fixed as described above and checked by measurement (no overlapping labels at any size), not re-reviewed.
+    - The code reviewer found no issues at 80% confidence or above. Its four lower-confidence notes were all taken.
+  - `.impeccable/review/` (the review screenshots) is now gitignored.
+
 ## Next, in order
 
-### 1. Build the closing picture (critique P1 #2)
-Shaped in `/impeccable shape` and confirmed by Ivan on 2026-09-25. This is the brief to build from.
-
-- **What it's for:**
-  - Readers reach the closing after the chart story, the timeline and the objection's numbers. Today the conclusion is prose only, so the aha is never shown as a picture.
-  - The closing should show it as one picture that makes sense by itself, since that's what people will screenshot. This answers the critique's open question about what would make the chart the thing people share.
-  - Mode: Read. Being understood comes first.
-- **What the picture shows** (Ivan's call: AI against a capable adult):
-  - Frontier AI in Sept 2026, on all 14 abilities, against a capable adult, with AI's score ring at "Weak spots count more".
-  - That score is about a capable adult: 1.135 against 1.0. The thin blue ring sits about 4–5px outside the amber one.
-  - All 14 abilities is deliberately the less flattering choice: on the 10 core abilities alone, AI reads "a little above a capable adult". Step 5 also uses all 14.
-  - No sketched person. The capable adult is the yardstick AGI tests use.
-  - The caption is generated from the data, not typed in: "Even with weak spots counting more, AI scores about a capable adult. About the same score, from a very different shape." The second sentence shows only while AI's score and the capable adult's get the same words.
-- **Order and layout** (Ivan's call: a closing figure, not a seventh pinned step, plus the two lists):
-  - The page runs: pinned chart → *Superhuman things we stopped noticing* → *The strongest objection* → **the closing** → table → Methods → Sources. *Easy for one mind, hard for the other* is no longer its own section. Nothing links to `#reverse`.
-  - Inside the closing, in order:
-    1. The heading "A mind comparable to ours, shaped very differently", set clearly larger than any other section heading.
-    2. The chart, with its legend and caption, then a small line "Two jagged minds · Ivan Lay · Evidence as of September 2026", so a screenshot carries the title, author and date.
-    3. The three closing paragraphs, unchanged ("So, is it AGI?…"). The last one ends "Ask what it's good at, and what we're good at".
-    4. The two lists, amber and blue, which answer that line.
-  - **Wide screens** (the chart story's breakpoint: 920px, or sideways from 560px): the chart sits in the same left column as the pinned chart, with the heading and paragraphs beside it, so the picture visibly comes back to where it was. The lists run full width underneath, in two columns.
-  - **Phones held upright:** everything stacks in the order above, and the heading, chart and caption fit in one 390×664 screen. **Held sideways:** side by side, as in the chart story.
-- **The chart:**
-  - Drawn the same way as the pinned chart: the rings and their labels, the hatched band, the amber fill masked where AI covers it, the dots, and the haloed score ring. Same colours and type sizes, and nothing new visually.
-  - It's a picture, not a control: no ability buttons and nothing added to the tab order. Screen readers get one image with a description written from the data. The table after it stays the version without a radar.
-  - **Motion:** the first time the chart scrolls into view, AI's ring starts at its "Weakest link only" size and grows to its resting place, with the dial's 750ms ease. It shows the objection giving way to the verdict. It plays once; with reduced motion the ring is simply at rest.
-  - The ring is labelled "AI's score" if the label fits clear of the "Capable adult" ring label. Otherwise the legend carries it.
-- **What the code has to change:**
-  - The drawing code assumes a single chart, with fixed ids (`beyondHatch`, `aiCut`, `chartClip`), one `fitChart()` and one `--u`.
-  - It needs to draw a second copy that can't be clicked, sizes itself to its own width, and uses its own ids.
-  - Both charts re-fit on resize and when the fonts load.
-  - Without JavaScript, or if `data.js` fails, the closing chart is hidden, and the heading, paragraphs and lists still read on their own.
-- **Not in this pass:**
-  - Steps 0–5, the timeline and the objection's stat row stay as they are. The stat row is item 5 below.
-  - No sketched person, no hard-coded numbers, and no box, card or share button around the chart.
-  - The list items aren't tagged with their ability. That's a placement decision, so it waits on Ivan (see Open questions).
-- **Finished when:**
-  - The closing checks out at 1440×900, 768×1024, 390×664, 360×640 and 844×390, in light and dark.
-  - The caption's words match the table, and no ids are duplicated.
-  - The tab order has no new stops.
-  - There are no console errors and no sideways scroll.
-  - The detector shows only the 7 known false positives.
-
-### 2. `/impeccable animate`: spokes in step 2 (critique P2 #4)
+### 1. `/impeccable animate`: spokes in step 2 (critique P2 #4)
 - `draw()` skips the tween when the number of abilities changes, so all ten spokes jump to new angles and the four extras appear side by side.
 - Animate the new spokes in from zero, or spread out or flash the extras.
 
-### 3. `/impeccable adapt`: phones (critique P2 #5, plus what's left from polish)
+### 2. `/impeccable adapt`: phones (critique P2 #5, plus what's left from polish)
 - Tapping a chip made the page jump 47px, because the pinned figure grows when the score line wraps. Reserve the caption's height on phones.
 - The first phone screen has no instruction: at 390×664, the step 0 card starts at 600px and Play at 824px.
 - Step cards against the room under the chart at 390×664, after the second clarify pass (card/room, px): step 0 300/278, step 1 262/258, step 3 268/238. Steps 2, 4 and 5 fit. At 360×640, steps 0–4 are over; step 5 fits.
 - Hiding "Pick an ability to see its evidence" on phones until an ability is tapped would save about 23px but lose the hint.
 - A card that's too tall still works: it scrolls through under the chart as it's read.
+- **Phones held sideways at 667×375 (iPhone SE):**
+  - The closing picture's byline sits about 29px below the fold.
+  - The closing chart is small: it drops its "Professional" and "AI's score" labels to stay clear.
+  - The pinned chart's ring labels clear each other there by only 1–2px.
 
-### 4. Smaller items from the critiques, for a polish pass
+### 3. Smaller items from the critiques, for a polish pass
 - No skip link or jump links to the evidence, methods and sources (heuristic 7). The 10–14 chart buttons come before Play in tab order, and arrow keys don't move between abilities.
 - The hatched "beyond any human" band is hard to see (0.2 opacity), although step 1's text points to it.
 - Scrubbing the time slider draws in-between shapes but labels them with the rounded year.
@@ -235,7 +235,7 @@ Shaped in `/impeccable shape` and confirmed by Ivan on 2026-09-25. This is the b
 - "Low" confidence is a quiet grey chip, while "High" is blue.
 - Citation numbers are 9.5–9.9px (the detector's `undersized-ui-text`). The Methods list runs about 86 characters a line and the fine print about 98; 62ch would fix both.
 
-### 5. `/impeccable layout`: the objection's stat row
+### 4. `/impeccable layout`: the objection's stat row
 - The four big numbers (70.9%, 20.8%, 17 h / 3 h, −19 points) use the generic "hero metric" layout that the design floor refuses, and their meaning sits in muted 14.5px captions.
 - One idea from shaping: lead with the one contrast that matters, 70.9% of single tasks against 20.8% of whole projects.
 - Left out of the closing-picture build on purpose, so it can be judged with the picture in place.
@@ -245,7 +245,7 @@ Shaped in `/impeccable shape` and confirmed by Ivan on 2026-09-25. This is the b
 Decided 2026-09-25, when shaping the closing picture:
 - **Placement:** a closing figure at the end, after the objection's numbers, rather than a seventh pinned step. The objection is heard before the verdict.
 - **The claim:** AI against a capable adult on all 14 abilities, with AI's score ring at "Weak spots count more". No sketched person.
-- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #5).
+- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #4).
 
 Decided 2026-09-25, in the second clarify pass:
 - **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
@@ -280,7 +280,7 @@ These are worth deciding before or during polish. None of them is scheduled yet.
 - "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reaches 56% of it)?
 - ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on.
 - The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?
-- ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Planned 2026-09-25: the closing picture (Next #1) is built to be screenshotted, with its title, author and date under it.
+- ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
 - Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: the analog clock is Vision, tidying a kitchen is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Holding your ground when someone insists on something false" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
 
 ## How to resume
