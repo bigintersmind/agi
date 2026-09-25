@@ -62,13 +62,11 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
 - **Open decisions:**
   - The name. "Two jagged minds" is a working title.
   - The final person presets, and whether "place yourself" is worth its complexity.
-  - Hosting: GitHub Pages or a similar static host.
   - A second verification pass on the 2026 claims before publishing.
-  - How readers send corrections.
 
 ## Brand Commitments
 
-- **Signed by Ivan Lay, by name**, with a way to send corrections. The channel is undecided.
+- **Signed by Ivan Lay, by name**, with a way to send corrections: the repo's GitHub issues, linked from Sources. Hosted on GitHub Pages at https://ivanlay.com/agi/, from a public repo, so the research notes are readable too.
 - **Stance: argue the thesis, fairly.** The page takes the position that the whole shape is the better question. It gives the weakest-link objection its strongest form, with real numbers.
 - **Voice, from the current copy:** plain words for non-experts, short sentences, and no hype. Claims are hedged exactly as far as the evidence warrants. Citations are inline and numbered.
 

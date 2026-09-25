@@ -2,7 +2,9 @@
 
 A public explainer about jagged intelligence. AI and humans each have an uneven capability profile. The usual AGI question ("can AI match a person at everything?") scores AI by its weakest points and ignores where it already beats us.
 
-Original prototype: https://claude.ai/artifact/JWRzDqwgkKkGzYz2ddxwiS (created on claude.ai)
+Live at https://ivanlay.com/agi/, published by GitHub Pages from `site/` on every push to `main` (`.github/workflows/deploy.yml`).
+
+The original prototype was a private claude.ai artifact.
 
 ## Intent
 
@@ -26,10 +28,11 @@ Original prototype: https://claude.ai/artifact/JWRzDqwgkKkGzYz2ddxwiS (created o
 | `PRODUCT.md` | Product record: reader, stance, positioning, constraints, evidence |
 | `site/index.html` | The page: layout, chart and scroll logic |
 | `site/data.js` | All chart data, evidence and sources |
+| `.github/workflows/deploy.yml` | Publishes `site/` to GitHub Pages |
 
 ## Viewing
 
-Serve the `site/` folder with any static server, for example `python3 -m http.server -d site`, then open http://localhost:8000. There is no build step and no dependencies beyond Google Fonts.
+The published page is at https://ivanlay.com/agi/. To view it locally, serve the `site/` folder with any static server, for example `python3 -m http.server -d site`, then open http://localhost:8000. There is no build step and no dependencies beyond Google Fonts.
 
 ## Editing the data
 

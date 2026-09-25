@@ -1,0 +1,38 @@
+name: Deploy to GitHub Pages
+
+# Publishes the site/ folder as it is: there is no build step. The repo's Pages
+# source must be set to "GitHub Actions". Because bigintersmind.github.io carries
+# the ivanlay.com domain, this repo's site is served at https://ivanlay.com/agi/.
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push replaces one still in progress.
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Upload site/
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './site'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
