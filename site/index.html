@@ -61,6 +61,8 @@
   sup.cite a { text-decoration: none; padding: 12px 4px; margin-inline: -4px; }
   sup.cite a + a { margin-left: -2px; }
   /* Visually hidden, still read by screen readers. */
+  /* A model name like GPT-5.2 never breaks at its hyphen. */
+  .nowrap { white-space: nowrap; }
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   section { margin-top: 88px; }
 
@@ -263,11 +265,21 @@
   .pair li { font-size: 1.05rem; line-height: 1.45; padding: 10px 0; border-top: 1px solid var(--rule); }
   .pair li strong { font-weight: 600; }
 
-  /* stats */
-  .stats { display: grid; gap: 20px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .stat .big { font: 600 clamp(2.2rem, 5vw, 3rem)/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .stat p { font: 400 14.5px/1.45 var(--sans); color: var(--muted); margin: 6px 0 0; }
-  .stat p strong { color: var(--ink); font-weight: 600; }
+  /* The objection's one contrast: AI judged on single tasks and on whole projects, drawn on one scale in the
+     chart's colours for AI. Each number leads its own sentence, and the mark at half is where "most" begins. */
+  .contrast { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; row-gap: 28px; max-width: 760px; margin-top: 18px; }
+  .vs { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; row-gap: 6px; }
+  .vs .num { font: 600 clamp(2.2rem, 5vw, 3rem)/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .vs .bar { position: relative; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--rule); }
+  .vs .bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--ai-fill); border: 2px solid var(--ai); border-radius: 3px; }
+  .vs .bar::after { content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px; border-left: 1px solid var(--muted); }
+  .vs .half { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); font: 500 12px/1 var(--sans); color: var(--muted); }
+  .vs p { grid-column: 2; font-size: 1.06rem; line-height: 1.5; margin: 0; max-width: 56ch; }
+  .vs p strong { font-weight: 600; }
+  @media (max-width: 600px) { .contrast { column-gap: 14px; } .vs p { grid-column: 1 / -1; } }
+  @media (forced-colors: active) { .vs .bar { border: 1px solid CanvasText; } }
+  .findings { margin-top: 36px; }
+  .findings strong { font-weight: 600; }
 
   /* evidence table */
   /* Every row and the header share one set of fixed columns, so the tracks are the same width in every row
@@ -455,11 +467,21 @@
   <section id="objection">
     <h2>The strongest objection: maybe the weakest link is what matters</h2>
     <div class="prose"><p>When the steps of a job depend on each other, one weak step can sink it. Economists call this the O-ring problem, after the seal that failed on the Challenger.<sup class="cite" data-s="oring"></sup> Judged task by task, AI now matches professionals most of the time. Judged on whole projects, it still mostly falls short.</p></div>
-    <div class="stats">
-      <div class="stat"><div class="big">70.9%</div><p>of single, well-specified work tasks where GPT-5.2 matched or beat experienced professionals in blind grading (Dec 2025, reported by OpenAI).<sup class="cite" data-s="gpt52 gdpval"></sup></p></div>
-      <div class="stat"><div class="big">20.8%</div><p>of <strong>whole</strong> real freelance projects the best AI agent completed acceptably in Sept 2026, up from 2.5% a year earlier.<sup class="cite" data-s="rli rlipaper"></sup></p></div>
-      <div class="stat"><div class="big">17 h / 3 h</div><p>The best measured AI succeeds <strong>half</strong> the time on software tasks that take a skilled person about 17 hours. To succeed <strong>80%</strong> of the time, the tasks have to be about 3 hours or shorter.<sup class="cite" data-s="metr"></sup></p></div>
-      <div class="stat"><div class="big">−19 points</div><p>Consultants using AI on a task just outside its abilities were 19 percentage points less likely to get it right than those working without AI. The edge is invisible from inside.<sup class="cite" data-s="jagged"></sup></p></div>
+    <figure class="contrast">
+      <div class="vs">
+        <div class="num">70.9%</div>
+        <div class="bar" style="--v: 70.9%" aria-hidden="true"><span class="half">Half</span></div>
+        <p>of <strong>single</strong>, well-specified work tasks where <span class="nowrap">GPT-5.2</span> matched or beat experienced professionals in blind grading (Dec 2025, reported by OpenAI).<sup class="cite" data-s="gpt52 gdpval"></sup></p>
+      </div>
+      <div class="vs">
+        <div class="num">20.8%</div>
+        <div class="bar" style="--v: 20.8%" aria-hidden="true"></div>
+        <p>of <strong>whole</strong> real freelance projects the best AI agent completed acceptably in Sept 2026, up from 2.5% a year earlier.<sup class="cite" data-s="rli rlipaper"></sup></p>
+      </div>
+    </figure>
+    <div class="prose findings">
+      <p><strong>The longer the task, the less reliable.</strong> The best measured AI succeeds half the time on software tasks that take a skilled person about 17 hours. To succeed 80% of the time, the tasks have to be about 3 hours or shorter.<sup class="cite" data-s="metr"></sup></p>
+      <p><strong>The edge is invisible from inside.</strong> Consultants using AI on a task just outside its abilities were 19 percentage points less likely to get it right than those working without AI.<sup class="cite" data-s="jagged"></sup></p>
     </div>
   </section>
 

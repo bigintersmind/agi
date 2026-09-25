@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after the second polish pass. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after the layout pass on the objection. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -295,19 +295,34 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - The slider by keyboard, a full Play run (the stacked figure kept one height, 398px and 403px), and step 1 → 2 → 1 → 2 with "Professional" on either side.
     - No console errors. The detector shows only the 7 known false positives.
 
+- **Layout: the objection's contrast.** The four equal numbers (70.9%, 20.8%, 17 h / 3 h, −19 points) were the "hero metric" layout, in four different units, with their meaning in muted 14.5px sans captions.
+  - **The one contrast leads.** 70.9% of single tasks and 20.8% of whole projects are drawn as two bars on one 0–100% scale, in the chart's colours for AI (the legend swatch's fill and edge). A mark at half is labelled once, since the prose says "most of the time" and "mostly falls short".
+  - Each number leads its own sentence ("70.9% of **single**, well-specified work tasks…"), set in ink serif at 1.06rem instead of the muted captions. "Single" is now bold, to match "whole".
+  - **The other two are findings, not display numbers.** They became two prose paragraphs with plain-words lead-ins: "The longer the task, the less reliable." (METR) and "The edge is invisible from inside." (the jagged-frontier study; that sentence moved from the end to the front). The numbers are unchanged and stay in the text. "17 h / 3 h" meant nothing until you read its caption.
+  - **No numbers or claims changed.** The citations run in the same order, [23]–[29].
+  - **The judgment call:** drawing GDPval and RLI on one scale says the two are comparable. The prose already said so ("Judged task by task… Judged on whole projects…"), and each row's sentence says exactly what was measured.
+  - **Sizes:**
+    - At 1440×900 the numbers are 48px, the bars 604px wide, and the sentences 56ch.
+    - On phones the number and bar share a line, and the sentence runs full width under them.
+    - `GPT-5.2` no longer breaks at its hyphen (a new `.nowrap` class).
+  - **The cost: the section is taller.** At 1440×900 it's 674px, up from 370, because four columns became one. At 390×664 it's 863px, up from 785.
+  - **Checked:**
+    - 1440×900 light and dark, 844×390, 768×1024, 390×664 and 360×640 dark, with no sideways scroll.
+    - Screen-reader order: each number is read before its sentence, and the bars are hidden from screen readers.
+    - No console errors. The detector shows only the 7 known false positives.
+
 ## Next, in order
 
-### 1. `/impeccable layout`: the objection's stat row
-- The four big numbers (70.9%, 20.8%, 17 h / 3 h, −19 points) use the generic "hero metric" layout that the design floor refuses, and their meaning sits in muted 14.5px captions.
-- One idea from shaping: lead with the one contrast that matters, 70.9% of single tasks against 20.8% of whole projects.
-- Left out of the closing-picture build on purpose, so it can be judged with the picture in place.
+Nothing on the design side is scheduled. Suggested:
+1. A third `/impeccable critique`, to score the page with the closing picture, both polish passes and this layout in place.
+2. Before publishing, the fact-check of the nine flags below (Decision 2). It's the biggest risk left to the page's credibility.
 
 ## Decisions waiting on Ivan
 
 Decided 2026-09-25, when shaping the closing picture:
 - **Placement:** a closing figure at the end, after the objection's numbers, rather than a seventh pinned step. The objection is heard before the verdict.
 - **The claim:** AI against a capable adult on all 14 abilities, with AI's score ring at "Weak spots count more". No sketched person.
-- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #1).
+- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waited for its own pass, now done (see Done, "Layout: the objection's contrast").
 
 Decided 2026-09-25, in the second clarify pass:
 - **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
@@ -341,7 +356,7 @@ These are worth deciding before or during polish. None of them is scheduled yet.
 - Should the first viewport teach the ladder (capable adult → professional → best human → beyond) before any AI shape appears?
 - "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reaches 56% of it)?
 - ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on.
-- The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?
+- The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure? Now that the two are drawn as bars on one scale, the nine-month gap between them is easier to notice.
 - ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
 - Should the four extras stay grouped between Speed and Knowledge, or be spread among the ten? Grouped (as now), step 2's move opens one gap for them and shows exactly what was added. Spread, the 14-ability shape looks less like a block of hand-picked additions, but it changes every 14-ability view, including the closing picture. The animate pass kept them grouped.
 - **Play on the first phone screen.** When stacked, the time row (Play, slider, year) could move out of step 0's card and into the chart's caption, where Play controls what's pinned above it. Play would then be on the first screen, and step 0's card would fit under the chart. The cost: 14px less room for cards in every other step, and during a first-screen Play the year's milestone text is still below the fold. The adapt pass left it in the card.
