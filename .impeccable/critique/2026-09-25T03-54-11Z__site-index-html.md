@@ -10,6 +10,7 @@ target_fingerprint: "sha256:99595fed1ca5dd6495536b65e1ae6e1562ac38cbbbffe913aa35
 target_path: /Users/ivanlay/Documents/GitHub/agi/site/index.html
 timestamp: 2026-09-25T03-54-11Z
 slug: site-index-html
+closed: true
 ---
 Method: dual-agent (A: design review in own Playwright tab · B: detector CLI + headless rendered-URL scans; Chrome overlay unavailable, extension not connected)
 

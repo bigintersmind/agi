@@ -52,8 +52,10 @@
   h3 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 6px; }
   .lede { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0; text-wrap: pretty; }
   .byline { font: 500 14px/1.4 var(--sans); color: var(--muted); margin: 14px 0 0; }
+  .jump { font: 400 14px/1.4 var(--sans); color: var(--muted); margin: 4px 0 0; }
   .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
-  sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
+  /* Citation numbers never drop below 11px in small text, and a group of them stays together on one line. */
+  sup.cite { font: 500 0.68em var(--sans); font-size: max(0.68em, 11px); line-height: 0; white-space: nowrap; }
   /* Citation numbers are tiny, so each link's tap area reaches past its glyphs without moving the text,
      and neighbours like [5][4] get a hairline of space between them. */
   sup.cite a { text-decoration: none; padding: 12px 4px; margin-inline: -4px; }
@@ -80,7 +82,7 @@
   @media (max-width: 600px) {
     .wrap { padding-top: 18px; }
     .byline { margin-top: 10px; }
-    .scrolly { margin-top: 12px; }
+    .scrolly { margin-top: 6px; }
   }
 
   /* Side by side (desktops, and phones held sideways): the chart is pinned beside the text.
@@ -108,7 +110,7 @@
   /* Each chart's fit() sets --u to chart units per screen pixel, so strokes and text keep their on-screen size however large the chart is drawn. */
   .ring { fill: none; stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
   .ring.one { stroke: var(--muted); }
-  .beyond-line { stroke: var(--ai); stroke-width: 1; opacity: 0.2; }
+  .beyond-line { stroke: var(--ai); stroke-width: 1; opacity: 0.4; }
   .spoke { stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
   .spoke.sel { stroke: var(--ink); stroke-width: calc(var(--u, 1) * 1.5px); }
   .ringlbl { font: 500 var(--ring-fs, 12px) var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: calc(var(--u, 1) * 3.5px); stroke-linejoin: round; }
@@ -152,7 +154,8 @@
   .sw.h { background: var(--human-fill); border: 2px solid var(--human); }
   .sw.a { background: var(--ai-fill); border: 2px solid var(--ai); }
   .sw.r { border-radius: 50%; border: 1.5px solid var(--ai); }
-  .sw.b { border: 1px solid var(--rule); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--ai-soft) 3px 6px); }
+  /* The hatch as the charts draw it: thin lines leaning the same way. */
+  .sw.b { border: 1px solid var(--rule); background: repeating-linear-gradient(45deg, transparent 0 3.5px, var(--ai-fill) 3.5px 4.5px); background: repeating-linear-gradient(45deg, transparent 0 3.5px, color-mix(in srgb, var(--ai) 40%, transparent) 3.5px 4.5px); }
   .scoreline { font: 600 15px/1.35 var(--sans); text-align: center; margin: 8px 0 0; min-height: 1.35em; }
   .scoreline .n { font-variant-numeric: tabular-nums; color: var(--ai); border-radius: 3px; }
   /* Recounted, same words: a brief mark once the chart has settled (see recount()). */
@@ -239,6 +242,16 @@
     .close-text { margin-top: 6px; }
     #close .pair { margin-top: 56px; }
   }
+  /* Too short for the caption under the chart (phones held sideways): the heading goes above and the caption
+     beside, so the picture can take the screen's height and still share it with its words and byline. */
+  @media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+    #close { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "fig" "text" "pair"; }
+    .still { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 24px; align-items: center; }
+    .still .radar { max-height: calc(100vh - 24px); }
+    .still .legend { justify-content: flex-start; }
+    .still .scoreline, .still .provenance { text-align: left; margin-inline: 0; }
+    .close-text { margin-top: 28px; }
+  }
   /* The score ring's own label, in the closing picture. */
   .ringlbl.own { fill: var(--ai); font-weight: 600; }
 
@@ -302,7 +315,8 @@
     .row .body { margin-left: 0; }
   }
   .chip { display: inline-block; font: 600 11.5px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
-  .chip.high { border-color: var(--ai); color: var(--ai); }
+  /* Low confidence is the rating a careful reader most needs to notice, so it's the one that stands out. */
+  .chip.low { border-color: var(--control-edge); color: var(--ink); }
   /* track() places everything in percentages of the cell, the same positions as the scale's labels. */
   .track { display: block; width: 100%; height: 30px; overflow: visible; }
   .track .band { fill: url(#beyondHatch2); }
@@ -316,7 +330,9 @@
   .mk { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 
   /* methods */
+  /* The comparison table keeps the wider column; the text stays at a readable measure. */
   .methods { font: 400 15px/1.6 var(--sans); max-width: 72ch; }
+  .methods > ul, .methods > p { max-width: 62ch; }
   .methods h3 { margin-top: 22px; }
   .methods ul { padding-left: 18px; margin: 0; }
   .methods li { margin-bottom: 8px; }
@@ -330,6 +346,8 @@
   .sources { font: 400 13.5px/1.5 var(--sans); padding-left: 1.8em; }
   @media (min-width: 900px) { .sources { columns: 2; column-gap: 40px; } }
   .sources li { break-inside: avoid; margin-bottom: 4px; color: var(--muted); }
+  /* Browsers set list numbers in tabular figures, which in this font space out the period ("1 ."). */
+  .sources li::marker { font-variant-numeric: normal; }
   /* Without JavaScript, or when data.js fails, a note stands in for the chart and the dead controls go. */
   .fallback { display: none; margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; font: 400 15px/1.5 var(--sans); }
   .no-js .fallback { display: block; }
@@ -337,7 +355,7 @@
   .no-js .sticky { position: static; }
   .no-js #close { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "text"; }
   .no-js .step .step-card { opacity: 1; }
-  .fine { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px/1.55 var(--sans); color: var(--muted); max-width: 80ch; }
+  .fine { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px/1.55 var(--sans); color: var(--muted); max-width: 62ch; }
 </style>
 </head>
 <body>
@@ -346,6 +364,7 @@
     <h1>Two jagged minds</h1>
     <p class="lede">We keep asking whether AI can do everything we can. That question hides most of what it can do.</p>
     <p class="byline">By Ivan Lay · Evidence as of September 2026</p>
+    <nav class="jump" aria-label="Skip ahead">Skip to <a href="#evidence">the evidence</a>, <a href="#methods">methods</a> or <a href="#sources">sources</a></nav>
   </header>
 
   <div class="scrolly">
@@ -370,7 +389,7 @@
           <p>Each spoke is one ability. Blue is the best AI reported at each date. AGI tests ask if AI matches a capable adult (amber) at everything, so nothing past amber counts.</p>
           <div class="time-row">
             <button type="button" class="play" id="play">Play</button>
-            <input type="range" id="t" min="0" max="4" step="0.01" value="4" aria-label="Point in time, late 2022 to September 2026">
+            <input type="range" id="t" min="0" max="4" step="1" value="4" aria-label="Point in time, late 2022 to September 2026">
             <span class="year" id="year"></span>
           </div>
           <p class="milestone" id="milestone"></p>
@@ -533,7 +552,8 @@
     if (!(key in srcIndex)) { srcOrder.push(key); srcIndex[key] = srcOrder.length; }
     return '<a href="' + SRC[key][1] + '" target="_blank" rel="noopener" title="' + SRC[key][0].replace(/"/g, '&quot;') + '">[' + srcIndex[key] + ']</a>';
   }
-  function cites(keys) { return keys && keys.length ? '<sup class="cite">' + keys.map(cite).join('') + '</sup>' : ''; }
+  // The word joiner keeps a citation from starting a line on its own.
+  function cites(keys) { return keys && keys.length ? '<sup class="cite">\u2060' + keys.map(cite).join('') + '</sup>' : ''; }
   function ph(keys) { return keys && keys.length ? '<sup class="cite" data-s="' + keys.join(' ') + '"></sup>' : ''; }
 
   /* ---------- helpers ---------- */
@@ -608,7 +628,7 @@
     var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
     var scoreRings = ['halo', 'edge'].map(function (c) { return el('circle', { cx: CX, cy: CY, r: 0, 'class': c }, gScore); });
     // A still chart's labels are part of its picture, which its <desc> puts into words.
-    var gDots = el('g', { 'class': 'dots', 'aria-hidden': 'true' }), gLabels = el('g', opts.onPick ? {} : { 'aria-hidden': 'true' });
+    var gDots = el('g', { 'class': 'dots', 'aria-hidden': 'true' }), gLabels = el('g', opts.onPick ? { role: 'toolbar', 'aria-label': 'Abilities' } : { 'aria-hidden': 'true' });
     // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
     var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
     var gScoreLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
@@ -660,7 +680,8 @@
     // Returns true when the fit changed, so the grid needs rebuilding. force refits at the same size,
     // for when the web font arrives.
     self.fit = function (force) {
-      var W = svg.parentNode.clientWidth, Hmax = parseFloat(getComputedStyle(svg).maxHeight) || Infinity;
+      // The chart's own width: on a short sideways screen the closing picture's caption shares its figure.
+      var W = svg.getBoundingClientRect().width, Hmax = parseFloat(getComputedStyle(svg).maxHeight) || Infinity;
       if (!W || (!force && W + 'x' + Hmax === fitKey)) return false;
       fitKey = W + 'x' + Hmax;
       var T = Math.min(W, 1.3 * Hmax) < 500 ? 12.5 : 13.5; // axis label size on screen, in px
@@ -685,6 +706,14 @@
     // The grid's polygons (with the radius each is drawn at), the hatched band, and each ability's spoke and dot.
     // Their geometry is set by paint().
     var boxes = [], rings = [], band = null, spokeOf = {}, dotOf = {};
+    // The ability labels are one stop in the tab order, and the arrow keys move round the chart (a toolbar),
+    // so a keyboard reader reaches Play without passing every ability. rove is the ability that holds the stop.
+    var rove = -1;
+    function roveTo(j, focus) {
+      self.labels.forEach(function (g, k) { g.setAttribute('tabindex', k === j ? 0 : -1); });
+      rove = self.idx[j];
+      if (focus) self.labels[j].focus({ preventScroll: true });
+    }
     // Ring labels sit just right of the top spoke (side 1), or just left of it (side -1). If one would run into
     // an axis label, a long name gives way to its short form, then the label slides along until it clears.
     function ringLabel(parent, r, text, short, side, cls) {
@@ -725,19 +754,29 @@
         // A transparent box behind each label makes a tap target of at least 44px.
         var w = Math.max(b.width + 12 * u, 44 * u), h = Math.max(b.height + 12 * u, 44 * u);
         g.insertBefore(el('rect', { x: (b.x + (b.width - w) / 2).toFixed(1), y: (b.y + (b.height - h) / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: (6 * u).toFixed(1), 'class': 'hit' }, g), tx);
-        g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details'); g.setAttribute('aria-pressed', 'false');
+        g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details'); g.setAttribute('aria-pressed', 'false');
         g.addEventListener('click', function () { opts.onPick(i); });
-        g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.onPick(i); } });
+        g.addEventListener('focus', function () { roveTo(self.labels.indexOf(g)); });
+        g.addEventListener('keydown', function (e) {
+          var j = self.labels.indexOf(g), m = self.labels.length, to = { ArrowRight: j + 1, ArrowDown: j + 1, ArrowLeft: j - 1, ArrowUp: j - 1, Home: 0, End: m - 1 }[e.key];
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.onPick(i); }
+          else if (to != null) { e.preventDefault(); roveTo((to + m) % m, true); }
+        });
         return g;
       });
       self.n = n; self.idx = idx;
+      if (opts.onPick) roveTo(Math.max(0, idx.indexOf(rove)));
       // Rebuilding replaces the labels, so a keyboard user on one stays on that ability.
       if (had != null && idx.indexOf(had) >= 0) self.labels[idx.indexOf(had)].focus({ preventScroll: true });
       var ladder =[ringLabel(gRingLbl, R * rmap(1), 'Capable adult'), ringLabel(gRingLbl, R * rmap(2), 'Professional'), ringLabel(gRingLbl, R * rmap(3), 'Best human')];
       // On a small chart the rings sit closer together than a label is tall. Then "Professional" gives way,
-      // so the labels for a capable adult and the best humans stay clear.
-      var lb = ladder.map(function (t) { return t.getBBox(); });
-      if (lb[1].y + lb[1].height > lb[0].y || lb[2].y + lb[2].height > lb[1].y) gRingLbl.removeChild(ladder[1]);
+      // so the labels for a capable adult and the best humans stay clear. The pinned chart has room for it
+      // across the top spoke; the closing picture keeps that side for AI's score, so there it's left out.
+      var lb = ladder.map(function (t) { return t.getBBox(); }), gap = 0.4 * ringFs;
+      if (lb[1].y + lb[1].height + gap > lb[0].y || lb[2].y + lb[2].height + gap > lb[1].y) {
+        gRingLbl.removeChild(ladder[1]);
+        if (opts.flip) ringLabel(gRingLbl, R * rmap(2), 'Professional', null, -1);
+      }
       if (opts.flip) {
         [-2, -1, 1].forEach(function (k) { rings.push({ el: el('polygon', { 'class': 'ring' }, gFlip), r: R0 + K * k }); });
         // The flipped view's two labels share one form, so they read as a pair.
@@ -1027,8 +1066,8 @@
     paintSel();
   }
 
-  // Screen readers hear the score line from a quiet copy (#announce), and only when it changes. In step 0 the
-  // time moves continuously, so it speaks once per year, with the year, instead of every frame.
+  // Screen readers hear the score line from a quiet copy (#announce), and only when it changes. In step 0 it
+  // speaks once per year, with the year.
   var shownLine = '', shownStep = -1, saidKey = '', booted = false;
   // A step can recount the average without changing its words: adding or dropping the four abilities the
   // AGI test leaves out, in step 2. Then the words are marked briefly, so the reader sees it was counted again.
@@ -1039,7 +1078,7 @@
   }
   function announce(line) {
     if (!booted) return;
-    var yr = state.step !== 0 ? -1 : (playing ? Math.floor(state.heroT + 1e-9) : Math.round(state.heroT));
+    var yr = state.step !== 0 ? -1 : Math.round(state.heroT);
     var text = (yr >= 0 ? YEARS[yr] + '. ' : '') + line.replace(/<[^>]+>/g, '');
     var key = yr >= 0 ? '0/' + yr : text;
     if (key === saidKey) return;
@@ -1136,8 +1175,7 @@
     probe.innerHTML = '<div class="legend"></div><p class="scoreline"></p><p class="axisnote"></p>';
     figCap.appendChild(probe);
     STEPS.forEach(function (f, n) {
-      var vary = n === 0 ? [] : n === 3 ? PEOPLE.map(function (p) { return p.id; }) : n === 5 ? [0, 1, 2] : [null];
-      if (n === 0) for (var t = 0; t <= 400; t++) vary.push(t / 100);
+      var vary = n === 0 ? [0, 1, 2, 3, 4] : n === 3 ? PEOPLE.map(function (p) { return p.id; }) : n === 5 ? [0, 1, 2] : [null];
       vary.forEach(function (x) {
         var s = STEPS[n](); s.step = n;
         if (n === 0) s.t = x; if (n === 3) s.person = x; if (n === 5) s.dial = x;
@@ -1163,26 +1201,22 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (main.fit(true)) render(false); if (still.fit(true)) renderClose(false); reserveCaption(true); centreFigure(); });
 
   /* hero time controls */
-  var $t = $('t'), $play = $('play'), playing = false, raf = null, timer = null, last = 0;
-  $t.addEventListener('input', function () { stopPlay(); state.heroT = parseFloat($t.value); if (state.step !== 0) applyStep(0, false); else { state.t = state.heroT; render(false); } });
-  function stopPlay() { playing = false; if (raf) cancelAnimationFrame(raf); if (timer) clearTimeout(timer); raf = timer = null; $play.textContent = 'Play'; }
-  function tick(now) {
-    state.heroT = Math.min(4, state.heroT + Math.max(0, now - last) / 1500); last = now;
-    state.t = state.heroT; $t.value = state.heroT; render(false);
+  // The slider and Play go a year at a time, and the chart moves between years, so the shape it comes to rest
+  // on is always the one the year beside it describes.
+  var $t = $('t'), $play = $('play'), playing = false, timer = null;
+  $t.addEventListener('input', function () { stopPlay(); state.heroT = +$t.value; if (state.step !== 0) applyStep(0, false); else { state.t = state.heroT; render(true); } });
+  function stopPlay() { playing = false; clearTimeout(timer); timer = null; $play.textContent = 'Play'; }
+  function advance() {
+    state.heroT = Math.min(4, state.heroT + 1); state.t = state.heroT; render(true);
     if (state.heroT >= 4) { stopPlay(); return; }
-    raf = requestAnimationFrame(tick);
-  }
-  function stepReduced() {
-    state.heroT = Math.min(4, Math.floor(state.heroT + 1)); state.t = state.heroT; render(false);
-    if (state.heroT >= 4) { stopPlay(); return; }
-    timer = setTimeout(stepReduced, 1300);
+    timer = setTimeout(advance, 1500);
   }
   $play.addEventListener('click', function () {
     if (playing) { stopPlay(); return; }
     if (state.step !== 0) applyStep(0, false);
-    if (state.heroT >= 3.99) { state.heroT = 0; state.t = 0; render(false); }
+    if (state.heroT >= 4) { state.heroT = 0; state.t = 0; render(false); }
     playing = true; $play.textContent = 'Pause';
-    if (reduce) timer = setTimeout(stepReduced, 1300); else { last = performance.now(); raf = requestAnimationFrame(tick); }
+    timer = setTimeout(advance, 1300);
   });
 
   /* people chips (step 3) */
@@ -1256,7 +1290,7 @@
   // The track's two dots, in words, for screen readers.
   function said(k, v) { return YEARS[k].replace('Sept', 'September') + ': ' + words(v) + '.'; }
   $('table').innerHTML = AXES.map(function (ax, i) {
-    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : 'AGI test: ' + ax.hk) + '</small></span><span class="track-cell">' + track(i) + '<span class="sr-only">' + said(0, ax.ai[0]) + ' ' + said(4, ax.ai[4]) + '</span></span><span class="chip' + (ax.conf === 'High' ? ' high' : '') + '"><span class="sr-only">Confidence: </span>' + ax.conf + '</span></summary>' +
+    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : 'AGI test: ' + ax.hk) + '</small></span><span class="track-cell">' + track(i) + '<span class="sr-only">' + said(0, ax.ai[0]) + ' ' + said(4, ax.ai[4]) + '</span></span><span class="chip' + (ax.conf === 'Low' ? ' low' : '') + '"><span class="sr-only">Confidence: </span>' + ax.conf + '</span></summary>' +
       '<div class="body"><p class="where">' + ax.where + '</p><ul class="ev">' + ax.ev.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('') + '</ul><button type="button" class="back" hidden>Back to the chart ↑</button></div></details>';
   }).join('');
 
@@ -1271,8 +1305,10 @@
     $('cmp').innerHTML = rows + '<tr><th>Total</th><th>' + t[0] + '%</th><th>' + Math.round(t[1]) + '%</th><th>' + t[2] + '%</th><th>' + Math.round(t[3]) + '%</th></tr>';
   })();
 
-  // Number every citation placeholder in page order, then list the sources.
-  document.querySelectorAll('sup.cite[data-s]').forEach(function (s) { s.outerHTML = cites(s.dataset.s.split(' ')); });
+  // Number every citation placeholder in page order, then list the sources. The evidence table's rows are
+  // closed until opened, so their sources are numbered last, and the numbers in the text run on without a gap.
+  var marks = [].slice.call(document.querySelectorAll('sup.cite[data-s]')), inTable = function (s) { return !!s.closest('#table'); };
+  marks.filter(function (s) { return !inTable(s); }).concat(marks.filter(inTable)).forEach(function (s) { s.outerHTML = cites(s.dataset.s.split(' ')); });
   $('sourceList').innerHTML = srcOrder.map(function (k) { return '<li><a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a></li>'; }).join('');
 
   main.fit();

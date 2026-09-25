@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after the adapt pass on phones held upright. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after the second polish pass. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -19,7 +19,7 @@ The second critique scored 28/40 ("Good"; heuristic 9 now counts, so the scale d
 2. The aha is never shown as a picture. **Done: the closing picture (see Done).**
 3. Holes a skeptic would find: Math drawn beyond any human against text saying "at the level of the best humans", two smaller mismatches between numbers and words, presets not labelled as sketches on the chart, and no Methods line on averaging a ranked ladder. **Done in clarify (second pass).**
 
-Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second adapt pass. The snapshot can be marked closed.
+Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second adapt pass. The snapshot is marked closed.
 
 ## Done
 
@@ -273,20 +273,31 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - 1440×900 unchanged. No console errors. The detector shows only the 7 known false positives.
     - Not yet tried on a real phone.
 
+- **Polish, second pass.** It cleared the smaller items the critiques left.
+  - **Keyboard and skipping ahead.**
+    - A line under the byline: "Skip to the evidence, methods or sources", as a `nav`. It's the first thing Tab reaches.
+    - The chart's ability labels are one tab stop (a toolbar with a roving tabindex), so Tab goes from the chart to Play in one step. The arrow keys move round the chart, Home and End go to Knowledge and the last ability, and Enter or Space opens the note as before. A rebuild keeps the stop on the same ability.
+  - **The time slider goes a year at a time.** Before, it moved in steps of 0.01, so it could leave the chart on an in-between shape labelled with the nearest year, and the arrow keys needed 100 presses per year. Now the chart moves between years (0.75s) and always rests on the year shown. Play steps through the years the same way, 1.5s each, rather than gliding. With reduced motion the chart changes at once, as before.
+  - **The hatched "beyond any human" band** is twice as strong (line opacity 0.2 → 0.4). The legend swatch now draws the same thin lines, leaning the same way as on the charts (it leaned the other way before).
+  - **Citations.**
+    - The evidence table's sources are numbered last, so the numbers in the text run 1–47 with no gap, and Methods reads [45], [46], [47] instead of jumping from [44] to [75]. The table has 48–77.
+    - Citation numbers are never smaller than 11px (they were 9.5–10px in the stat captions, evidence and fine print). A word joiner and `nowrap` keep a citation from starting a line on its own (Methods had "AGI”:" at a line's end and "[75]" on the next).
+    - The sources list's numbers read "1." rather than "1 .": browsers set list numbers in tabular figures, which in this font space out the period.
+  - **Confidence chips.** "High" is no longer blue, a colour that means AI everywhere else. "Low" is the one that stands out, in ink with a stronger border, since it's the rating a careful reader most needs to see.
+  - **Measure.** Methods and the fine print are at 62ch (about 70 characters a line, from about 86 and 98). The comparison table keeps the wider column, so it doesn't scroll.
+  - **Phones held sideways.**
+    - Ring labels: when two would sit closer than 0.4 of a label's height, "Professional" moves across the top spoke on the pinned chart (360×640, 667×375, 844×390), and it's left out of the closing picture, which keeps that side for AI's score. At 390 and 414 wide all three still fit on one side.
+    - The closing picture, on screens that are wide and under 480px tall: the heading goes above, and the caption sits beside the chart. At 667×375 the chart is 352×276px, up from 225px tall, and the picture, caption and byline share one screen (the byline was 29px below it). At 844×390 the chart is 366px tall.
+  - **The trade-off:** the skip line costs 20px on phones, so the gap above the pinned chart went 12 → 6px there. Step 0's heading ends at 657px at 390×664 (inside the screen), but at 360×640 it now ends 13px below the fold. The card's top edge still shows.
+  - **Checked:**
+    - 360×640, 390×664, 414×736, 667×375, 844×390 and 1440×900, light and dark.
+    - Keyboard: tab order from the top, the arrows, Home and End, Enter and Space, and Tab out to the note's link and back.
+    - The slider by keyboard, a full Play run (the stacked figure kept one height, 398px and 403px), and step 1 → 2 → 1 → 2 with "Professional" on either side.
+    - No console errors. The detector shows only the 7 known false positives.
+
 ## Next, in order
 
-### 1. Smaller items from the critiques, for a polish pass
-- No skip link or jump links to the evidence, methods and sources (heuristic 7). The 10–14 chart buttons come before Play in tab order, and arrow keys don't move between abilities.
-- The hatched "beyond any human" band is hard to see (0.2 opacity), although step 1's text points to it.
-- Scrubbing the time slider draws in-between shapes but labels them with the rounded year.
-- Source numbers jump from [44] to [75] in Methods, because the collapsed table rows are numbered first.
-- "Low" confidence is a quiet grey chip, while "High" is blue.
-- Citation numbers are 9.5–9.9px (the detector's `undersized-ui-text`). The Methods list runs about 86 characters a line and the fine print about 98; 62ch would fix both.
-- **Phones held sideways at 667×375 (iPhone SE),** left from adapt:
-  - The closing picture's byline sits about 29px below the fold. Its legend takes 3 lines in the narrow column. Fitting all of it would shrink the chart to about 183px, and it already drops its "Professional" and "AI's score" labels.
-  - The pinned chart's ring labels clear each other there by only 1–2px.
-
-### 2. `/impeccable layout`: the objection's stat row
+### 1. `/impeccable layout`: the objection's stat row
 - The four big numbers (70.9%, 20.8%, 17 h / 3 h, −19 points) use the generic "hero metric" layout that the design floor refuses, and their meaning sits in muted 14.5px captions.
 - One idea from shaping: lead with the one contrast that matters, 70.9% of single tasks against 20.8% of whole projects.
 - Left out of the closing-picture build on purpose, so it can be judged with the picture in place.
@@ -296,7 +307,7 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
 Decided 2026-09-25, when shaping the closing picture:
 - **Placement:** a closing figure at the end, after the objection's numbers, rather than a seventh pinned step. The objection is heard before the verdict.
 - **The claim:** AI against a capable adult on all 14 abilities, with AI's score ring at "Weak spots count more". No sketched person.
-- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #2).
+- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #1).
 
 Decided 2026-09-25, in the second clarify pass:
 - **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
