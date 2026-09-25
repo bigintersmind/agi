@@ -15,7 +15,7 @@
     --bg: #E9EDF2; --panel: #F6F8FA; --ink: #162033; --muted: #55607A; --rule: #C4CBD8;
     --human: #A35F00; --human-fill: rgba(214, 138, 20, 0.26);
     --ai: #2A45CF; --ai-fill: rgba(42, 69, 207, 0.18); --ai-soft: rgba(42, 69, 207, 0.09);
-    --on-human: #FFFFFF; --control-edge: #7A8499;
+    --on-human: #FFFFFF; --control-edge: #7A8499; --shade: rgba(22, 32, 51, 0.3);
     --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
     --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
     color-scheme: light;
@@ -25,7 +25,7 @@
       --bg: #121928; --panel: #1A2235; --ink: #E6E9F1; --muted: #9AA3B9; --rule: #2F3A52;
       --human: #F2A93E; --human-fill: rgba(242, 169, 62, 0.24);
       --ai: #8398FF; --ai-fill: rgba(131, 152, 255, 0.22); --ai-soft: rgba(131, 152, 255, 0.11);
-      --on-human: #121928; --control-edge: #64708B;
+      --on-human: #121928; --control-edge: #64708B; --shade: rgba(0, 0, 0, 0.55);
       color-scheme: dark;
     }
   }
@@ -33,7 +33,7 @@
     --bg: #121928; --panel: #1A2235; --ink: #E6E9F1; --muted: #9AA3B9; --rule: #2F3A52;
     --human: #F2A93E; --human-fill: rgba(242, 169, 62, 0.24);
     --ai: #8398FF; --ai-fill: rgba(131, 152, 255, 0.22); --ai-soft: rgba(131, 152, 255, 0.11);
-    --on-human: #121928; --control-edge: #64708B;
+    --on-human: #121928; --control-edge: #64708B; --shade: rgba(0, 0, 0, 0.55);
     color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -50,7 +50,7 @@
   h1 { font-weight: 600; font-size: clamp(2.5rem, 8vw, 4.4rem); line-height: 0.95; letter-spacing: -0.025em; margin: 0 0 0.5rem; text-wrap: balance; }
   h2 { font-weight: 600; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; text-wrap: balance; }
   h3 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 6px; }
-  .lede { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0; }
+  .lede { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0; text-wrap: pretty; }
   .byline { font: 500 14px/1.4 var(--sans); color: var(--muted); margin: 14px 0 0; }
   .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
   sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
@@ -76,6 +76,12 @@
   .step h2 { font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin-bottom: 8px; }
   .step p { font-size: 1.1rem; line-height: 1.5; margin: 0 0 10px; }
   .step p:last-child { margin-bottom: 0; }
+  /* On a phone the header gives up some air, so the first screen reaches the first step's heading. */
+  @media (max-width: 600px) {
+    .wrap { padding-top: 18px; }
+    .byline { margin-top: 10px; }
+    .scrolly { margin-top: 12px; }
+  }
 
   /* Side by side (desktops, and phones held sideways): the chart is pinned beside the text.
      The script reads the column count to pick where a step takes over, so this query needs no copy there. */
@@ -155,6 +161,23 @@
   @media (prefers-reduced-motion: reduce) { .scoreline .n.recount { animation-delay: 0.1s; } }
   .axisnote { font: 400 13.5px/1.4 var(--sans); color: var(--muted); text-align: center; margin: 4px auto 0; max-width: 46ch; min-height: 1.4em; }
   .axisnote strong { color: var(--ink); font-weight: 600; }
+  /* Stacked (the script sets .stacked), the chart sits above the card being read, so nothing in its caption may
+     change the figure's height: reserveCaption() holds it at the tallest legend and score line there can be.
+     The hint shows in the first step, where the caption has room for it, and screen readers keep it after. */
+  .stacked .sticky figcaption { display: flow-root; }
+  .stacked .sticky:not([data-step="0"]) .note:not(.open) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* An ability's note opens under the score line, as it does side by side, but over the cards rather than
+     pushing them down. It closes with its button, by picking the ability again, or when the step changes. */
+  .note-close { display: none; }
+  .stacked .note.open { position: absolute; left: 0; right: 0; padding: 6px 40px 12px 0; background: var(--bg); border-bottom: 1px solid var(--rule); box-shadow: 0 12px 16px -12px var(--shade); animation: drop 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+  .stacked .note.open .axisnote { font-size: 14.5px; line-height: 1.45; text-align: left; margin: 0; max-width: none; }
+  .stacked .note.open .note-close { display: block; position: absolute; top: -4px; right: -10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+  .note-close::before, .note-close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; border-radius: 1px; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
+  .note-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  @media (hover: hover) { .note-close:hover { color: var(--ink); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .stacked .note.open { animation-name: fade; } }
+  @keyframes fade { from { opacity: 0; } }
 
   /* in-step controls */
   .time-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
@@ -333,7 +356,10 @@
         <div class="legend" id="legend"></div>
         <p class="scoreline" id="scoreline"></p>
         <p class="sr-only" id="announce" aria-live="polite"></p>
-        <p class="axisnote" id="axisnote" aria-live="polite"></p>
+        <div class="note" id="note">
+          <p class="axisnote" id="axisnote" aria-live="polite"></p>
+          <button type="button" class="note-close" id="noteClose" aria-label="Close the note"></button>
+        </div>
       </figcaption>
     </figure>
 
@@ -546,7 +572,7 @@
     function () { return { mode: 'flip', extras: true, person: 'adult', t: 4, dial: 0 }; },
     function () { return { mode: 'full', extras: true, person: 'adult', t: 4, dial: +$('dial').value }; }
   ];
-  function activeIdx() { return AXES.map(function (a, i) { return i; }).filter(function (i) { return state.extras || !AXES[i].extra; }); }
+  function activeIdx(s) { s = s || state; return AXES.map(function (a, i) { return i; }).filter(function (i) { return s.extras || !AXES[i].extra; }); }
 
   /* ---------- radar geometry ---------- */
   var NS = 'http://www.w3.org/2000/svg';
@@ -935,11 +961,38 @@
   var pat2 = main.el('pattern', { id: 'beyondHatch2', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, main.defs);
   main.el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
 
+  // What the chart shows in state s: the abilities in view, AI's and the person's values, and the caption.
+  function view(s) {
+    var idx = activeIdx(s), hv = person(s.person).v;
+    var ai = idx.map(function (i) { return aiAt(s.t, i); }), hu = idx.map(function (i) { return hv[i]; });
+    var flip = s.mode === 'flip', cap = s.mode === 'capped', onDial = s.step === 5;
+
+    // legend
+    var hl = person(s.person).label + (s.person === 'adult' ? '' : ' (sketch)');
+    var legend = flip
+      ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span>'
+      : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (onDial ? '<span class="key"><span class="sw r"></span>AI\'s score</span>' : '') + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
+
+    // score line: ladder words, not ratios or percentages, since the ladder is ranked rather than measured.
+    // In the capped view that also keeps our scoring and the published one on the same words (see Methods).
+    var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
+    var p = DIAL[s.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(s.person).label), line;
+    var wA = '<span class="n">' + words(sA) + '</span>';
+    // At "Weakest link only", the abilities that set AI's score.
+    var weakest = onDial && p === -Infinity ? idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }) : [];
+    if (flip) line = 'Same numbers, different ruler.';
+    else if (cap) line = 'Scored like an AGI test, AI is ' + wA + '.';
+    else if (weakest.length) line = DIAL[s.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.map(function (i) { return lower(AXES[i].name); }).join(' and ') + '.';
+    else if (onDial) line = DIAL[s.dial].label + ': AI averages ' + wA + '.';
+    else if (s.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';
+    else if (s.person === 'all') line = 'Counting everything, AI averages ' + wA + '. The best human at everything would be on the top human rung throughout.';
+    else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
+    else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
+    return { idx: idx, ai: ai, hu: hu, flip: flip, cap: cap, onDial: onDial, legend: legend, line: line, sA: sA, weakest: weakest };
+  }
+
   function render(animate) {
-    var idx = activeIdx();
-    var hv = person(state.person).v;
-    var ai = idx.map(function (i) { return aiAt(state.t, i); }), hu = idx.map(function (i) { return hv[i]; });
-    var flip = state.mode === 'flip', cap = state.mode === 'capped';
+    var v = view(state), idx = v.idx, ai = v.ai, hu = v.hu, flip = v.flip, cap = v.cap, onDial = v.onDial, line = v.line;
     var rA, rH;
     if (flip) {
       rA = const_(idx.length, R0);
@@ -952,31 +1005,12 @@
     main.draw(idx, rA, rH, animate);
     main.gNormal.classList.toggle('off', flip); main.gNormal.classList.toggle('zoomed', cap); main.gRingLbl.classList.toggle('off', flip || cap); main.gFlip.classList.toggle('off', !flip); main.gFlipLbl.classList.toggle('off', !flip);
     main.gDots.style.opacity = flip ? 0 : 1;
+    $('legend').innerHTML = v.legend;
 
-    // legend
-    var hl = person(state.person).label + (state.person === 'adult' ? '' : ' (sketch)'), onDial = state.step === 5;
-    $('legend').innerHTML = flip
-      ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span>'
-      : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (onDial ? '<span class="key"><span class="sw r"></span>AI\'s score</span>' : '') + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
-
-    // score line: ladder words, not ratios or percentages, since the ladder is ranked rather than measured.
-    // In the capped view that also keeps our scoring and the published one on the same words (see Methods).
-    var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
-    var p = DIAL[state.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(state.person).label), line;
-    var wA = '<span class="n">' + words(sA) + '</span>';
     // The dial's ring. The capable adult is level everywhere, so their score is the amber shape itself.
-    var weakest = onDial && p === -Infinity ? idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }) : [];
-    main.drawScore(R * rmap(sA), animate && onDial && !main.gScore.classList.contains('off'));
+    main.drawScore(R * rmap(v.sA), animate && onDial && !main.gScore.classList.contains('off'));
     main.gScore.classList.toggle('off', !onDial);
-    main.labels.forEach(function (g, j) { g.classList.toggle('weak', weakest.indexOf(idx[j]) >= 0); });
-    if (flip) line = 'Same numbers, different ruler.';
-    else if (cap) line = 'Scored like an AGI test, AI is ' + wA + '.';
-    else if (weakest.length) line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.map(function (i) { return lower(AXES[i].name); }).join(' and ') + '.';
-    else if (onDial) line = DIAL[state.dial].label + ': AI averages ' + wA + '.';
-    else if (state.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';
-    else if (state.person === 'all') line = 'Counting everything, AI averages ' + wA + '. The best human at everything would be on the top human rung throughout.';
-    else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
-    else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
+    main.labels.forEach(function (g, j) { g.classList.toggle('weak', v.weakest.indexOf(idx[j]) >= 0); });
     if (line !== shownLine) { shownLine = line; $('scoreline').innerHTML = line; }
     else if (animate && state.step !== shownStep) recount();
     shownStep = state.step;
@@ -1013,17 +1047,24 @@
     $('announce').textContent = text;
   }
 
-  var noteHTML = '';
+  var noteHTML = '', HINT = 'Pick an ability to see its evidence.';
   function setNote(html) { if (html !== noteHTML) { noteHTML = html; $('axisnote').innerHTML = html; } }
   function paintSel() {
     var idx = activeIdx();
     if (state.sel >= 0 && idx.indexOf(state.sel) < 0) state.sel = -1;
     main.spokes.forEach(function (s, j) { s.classList.toggle('sel', idx[j] === state.sel); });
     main.labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); g.setAttribute('aria-pressed', idx[j] === state.sel ? 'true' : 'false'); });
-    if (state.sel < 0) { setNote('Pick an ability to see its evidence.'); return; }
+    $('note').classList.toggle('open', state.sel >= 0);
+    if (state.sel < 0) { setNote(HINT); return; }
     var ax = AXES[state.sel], snap = Math.round(state.t);
     setNote('<strong>' + ax.name + '.</strong> ' + (snap === 4 ? ax.where : YEARS[snap] + ': AI ' + words(aiAt(snap, state.sel)) + '.') + ' <a href="#row-' + ax.id + '" data-open="' + ax.id + '">Evidence ↓</a>');
   }
+  // Closing the note leaves the reader on the ability it was about.
+  $('noteClose').addEventListener('click', function () {
+    var j = activeIdx().indexOf(state.sel);
+    state.sel = -1; paintSel();
+    if (j >= 0) main.labels[j].focus({ preventScroll: true });
+  });
   // "Evidence ↓" jumps far down the page, so the row it opens offers a way back to where the reader was.
   var backTo = null;
   document.addEventListener('click', function (e) {
@@ -1047,7 +1088,10 @@
 
   /* ---------- steps ---------- */
   function applyStep(n, animate) {
+    // Stacked, an open note covers the top of the cards, so it closes when the next step takes over.
+    if (stacked && n !== state.step) state.sel = -1;
     state.step = n;
+    sticky.setAttribute('data-step', n);
     var s = STEPS[n]();
     for (var k in s) state[k] = s[k];
     document.querySelectorAll('.step').forEach(function (el) { el.classList.toggle('active', +el.dataset.step === n); });
@@ -1058,8 +1102,10 @@
   // screen, so a step takes over once its card has risen a quarter of the way into view.
   function watchSteps() {
     var now = getComputedStyle(scrolly).gridTemplateColumns.split(' ').length < 2;
-    if (!('IntersectionObserver' in window) || now === stacked) return;
+    if (now === stacked) return;
     stacked = now;
+    document.documentElement.classList.toggle('stacked', stacked);
+    if (!('IntersectionObserver' in window)) return;
     if (io) io.disconnect();
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -1072,16 +1118,49 @@
   /* ---------- rotation and resizing ---------- */
   // Side by side, the CSS centres the pinned figure using its height. It's measured only when the layout changes,
   // not as the caption's text changes, so the chart never shifts while it's being read.
-  var sticky = document.querySelector('.sticky');
+  var sticky = document.querySelector('.sticky'), figCap = sticky.querySelector('figcaption');
   function centreFigure() { sticky.style.setProperty('--fig-h', sticky.offsetHeight + 'px'); }
+  // Stacked, the chart sits above the card being read, so a caption that changed height would move the card:
+  // tapping a chip, moving the dial, playing the years or reaching the next step. So the caption keeps the
+  // height of the tallest legend and score line it can show at this width, and in the first step its hint.
+  // Phone browsers fire resize as their toolbars slide in and out, so it's measured again only when the width changes.
+  var capKey = '';
+  function reserveCaption(force) {
+    var key = stacked + ':' + figCap.clientWidth;
+    if (key === capKey && !force) return;
+    capKey = key;
+    figCap.style.minHeight = '';
+    if (!stacked) return;
+    var probe = document.createElement('div'), seen = {}, most = 0;
+    probe.style.cssText = 'position:absolute;visibility:hidden;display:flow-root;width:' + figCap.clientWidth + 'px';
+    probe.innerHTML = '<div class="legend"></div><p class="scoreline"></p><p class="axisnote"></p>';
+    figCap.appendChild(probe);
+    STEPS.forEach(function (f, n) {
+      var vary = n === 0 ? [] : n === 3 ? PEOPLE.map(function (p) { return p.id; }) : n === 5 ? [0, 1, 2] : [null];
+      if (n === 0) for (var t = 0; t <= 400; t++) vary.push(t / 100);
+      vary.forEach(function (x) {
+        var s = STEPS[n](); s.step = n;
+        if (n === 0) s.t = x; if (n === 3) s.person = x; if (n === 5) s.dial = x;
+        var v = view(s), k = (n === 0 ? 'hint|' : '') + v.legend + '|' + v.line;
+        if (seen[k]) return;
+        seen[k] = true;
+        probe.children[0].innerHTML = v.legend; probe.children[1].innerHTML = v.line;
+        probe.children[2].textContent = HINT; probe.children[2].style.display = n === 0 ? '' : 'none';
+        most = Math.max(most, probe.offsetHeight);
+      });
+    });
+    figCap.removeChild(probe);
+    figCap.style.minHeight = most + 'px';
+  }
+  function relayout() { watchSteps(); if (main.fit()) render(false); if (still.fit()) renderClose(false); reserveCaption(); centreFigure(); }
   var resizing = false;
   window.addEventListener('resize', function () {
     if (resizing) return;
     resizing = true;
-    requestAnimationFrame(function () { resizing = false; watchSteps(); if (main.fit()) render(false); if (still.fit()) renderClose(false); centreFigure(); });
+    requestAnimationFrame(function () { resizing = false; relayout(); });
   });
   // Labels are measured in the fallback font until the web font arrives, so fit again then.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (main.fit(true)) render(false); if (still.fit(true)) renderClose(false); centreFigure(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (main.fit(true)) render(false); if (still.fit(true)) renderClose(false); reserveCaption(true); centreFigure(); });
 
   /* hero time controls */
   var $t = $('t'), $play = $('play'), playing = false, raf = null, timer = null, last = 0;
@@ -1201,6 +1280,7 @@
   renderClose(false);
   watchSteps();
   applyStep(0, false);
+  reserveCaption();
   centreFigure();
   booted = true;
 })();

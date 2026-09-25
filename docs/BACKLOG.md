@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after the animate pass on step 2's spokes. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after the adapt pass on phones held upright. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -19,7 +19,7 @@ The second critique scored 28/40 ("Good"; heuristic 9 now counts, so the scale d
 2. The aha is never shown as a picture. **Done: the closing picture (see Done).**
 3. Holes a skeptic would find: Math drawn beyond any human against text saying "at the level of the best humans", two smaller mismatches between numbers and words, presets not labelled as sketches on the chart, and no Methods line on averaging a ranked ladder. **Done in clarify (second pass).**
 
-Of its P2s, #4 (step 2's spokes) is done in animate. The snapshot stays open until #5, phones, is done (Next #1).
+Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second adapt pass. The snapshot can be marked closed.
 
 ## Done
 
@@ -246,28 +246,47 @@ Of its P2s, #4 (step 2's spokes) is done in animate. The snapshot stays open unt
     - In real time at 1440×900, frames take a median of 8.3ms (95th percentile 9.8ms).
     - No console errors. The detector shows only the 7 known false positives.
 
+- **Adapt, second pass: phones held upright (critique P2 #5).**
+  - **Nothing under the chart moves any more.**
+    - The pinned figure grew whenever its caption wrapped differently, which pushed the card being read. Before, at 390×664 it measured 364–425px depending on the step. Tapping a chip moved the card 20px, tapping an ability 19–38px, and the step changes 3 → 4 → 5 moved it by 61px.
+    - Now, when stacked, the caption keeps one height: that of the tallest legend and score line the page can show at that width (`reserveCaption()`). It works through every state, including every point in time during Play, every sketch and every dial setting. The figure is 398px at 360×640, 403px at 390×664, 423px at 414×736 and 561px at 768×1024, in every step.
+    - It's measured again only when the column width changes, so the resize events phone browsers fire as their toolbars slide don't redo it.
+    - Side by side, nothing changed: the steps sit in their own column, so the caption never moved them.
+  - **An ability's note drops over the cards instead of pushing them.**
+    - When stacked, the note opens under the score line as before, but on top of the cards. Its bottom edge has a rule and a soft shadow. It has a drawn close button (44px), which returns focus to the ability.
+    - It closes when the next step takes over, since it covers the top of the cards. Side by side, it stays as it was.
+    - It drops in over 0.22s, and with reduced motion it fades.
+  - **The hint "Pick an ability to see its evidence"** shows in step 0 when stacked, where the caption has room to spare. In later steps it's hidden from view but still read by screen readers, so its live region stays in place.
+  - **First screen:** the header gives up some air below 600px wide: top padding 28 → 18px, byline gap 14 → 10px, gap above the chart 20 → 12px. At 390×664 step 0's heading now ends at 639px, inside the screen (the card starts at 597px). Play is one short scroll down, at 767px. The lede no longer leaves "do." alone on its last line (`text-wrap: pretty`).
+  - **The trade-off:** a fixed caption means steps with short captions keep the empty space. At 390×664 there's room for 261px of card under the chart in every step. Before, it was 278 (step 0), 258 (steps 1, 2, 5), 238 (step 3) and 299 (step 4).
+    - Cards against that room at 390×664 (card/room, px): step 0 300/261, step 1 262/261, step 2 226/261, step 3 268/261, step 4 299/261, step 5 244/261.
+    - At 360×640 the room is 242: step 0 350, step 1 289, step 2 278, step 3 295, step 4 325, step 5 244.
+    - A card that's too tall scrolls under the chart as it's read, and nothing jumps while it does.
+  - **Code:**
+    - `render()`'s legend and score line moved into `view(s)`, which works for any state, so the reservation can measure every state without drawing it. `activeIdx(s)` takes a state too.
+    - The script sets `.stacked` on `<html>` from the same column count that picks where steps take over, and `data-step` on the pinned figure.
+    - A new token, `--shade`, for the note's shadow.
+  - **Checked:**
+    - 360×640 (dark), 390×664, 414×736 and 768×1024.
+    - Chips, all three dial settings, the time slider, a full Play run, and every ability label in every step. Each moved the card by 0px, and the figure kept one height.
+    - Scrolling through all steps both ways, reduced motion, and rotation to 844×390 and back (side by side drops the reserved height and the overlay, and they come back).
+    - 1440×900 unchanged. No console errors. The detector shows only the 7 known false positives.
+    - Not yet tried on a real phone.
+
 ## Next, in order
 
-### 1. `/impeccable adapt`: phones (critique P2 #5, plus what's left from polish)
-- Tapping a chip made the page jump 47px, because the pinned figure grows when the score line wraps. Reserve the caption's height on phones.
-- The first phone screen has no instruction: at 390×664, the step 0 card starts at 600px and Play at 824px.
-- Step cards against the room under the chart at 390×664, after the second clarify pass (card/room, px): step 0 300/278, step 1 262/258, step 3 268/238. Steps 2, 4 and 5 fit. At 360×640, steps 0–4 are over; step 5 fits.
-- Hiding "Pick an ability to see its evidence" on phones until an ability is tapped would save about 23px but lose the hint.
-- A card that's too tall still works: it scrolls through under the chart as it's read.
-- **Phones held sideways at 667×375 (iPhone SE):**
-  - The closing picture's byline sits about 29px below the fold.
-  - The closing chart is small: it drops its "Professional" and "AI's score" labels to stay clear.
-  - The pinned chart's ring labels clear each other there by only 1–2px.
-
-### 2. Smaller items from the critiques, for a polish pass
+### 1. Smaller items from the critiques, for a polish pass
 - No skip link or jump links to the evidence, methods and sources (heuristic 7). The 10–14 chart buttons come before Play in tab order, and arrow keys don't move between abilities.
 - The hatched "beyond any human" band is hard to see (0.2 opacity), although step 1's text points to it.
 - Scrubbing the time slider draws in-between shapes but labels them with the rounded year.
 - Source numbers jump from [44] to [75] in Methods, because the collapsed table rows are numbered first.
 - "Low" confidence is a quiet grey chip, while "High" is blue.
 - Citation numbers are 9.5–9.9px (the detector's `undersized-ui-text`). The Methods list runs about 86 characters a line and the fine print about 98; 62ch would fix both.
+- **Phones held sideways at 667×375 (iPhone SE),** left from adapt:
+  - The closing picture's byline sits about 29px below the fold. Its legend takes 3 lines in the narrow column. Fitting all of it would shrink the chart to about 183px, and it already drops its "Professional" and "AI's score" labels.
+  - The pinned chart's ring labels clear each other there by only 1–2px.
 
-### 3. `/impeccable layout`: the objection's stat row
+### 2. `/impeccable layout`: the objection's stat row
 - The four big numbers (70.9%, 20.8%, 17 h / 3 h, −19 points) use the generic "hero metric" layout that the design floor refuses, and their meaning sits in muted 14.5px captions.
 - One idea from shaping: lead with the one contrast that matters, 70.9% of single tasks against 20.8% of whole projects.
 - Left out of the closing-picture build on purpose, so it can be judged with the picture in place.
@@ -277,7 +296,7 @@ Of its P2s, #4 (step 2's spokes) is done in animate. The snapshot stays open unt
 Decided 2026-09-25, when shaping the closing picture:
 - **Placement:** a closing figure at the end, after the objection's numbers, rather than a seventh pinned step. The objection is heard before the verdict.
 - **The claim:** AI against a capable adult on all 14 abilities, with AI's score ring at "Weak spots count more". No sketched person.
-- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #3).
+- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #2).
 
 Decided 2026-09-25, in the second clarify pass:
 - **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
@@ -314,6 +333,7 @@ These are worth deciding before or during polish. None of them is scheduled yet.
 - The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?
 - ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
 - Should the four extras stay grouped between Speed and Knowledge, or be spread among the ten? Grouped (as now), step 2's move opens one gap for them and shows exactly what was added. Spread, the 14-ability shape looks less like a block of hand-picked additions, but it changes every 14-ability view, including the closing picture. The animate pass kept them grouped.
+- **Play on the first phone screen.** When stacked, the time row (Play, slider, year) could move out of step 0's card and into the chart's caption, where Play controls what's pinned above it. Play would then be on the first screen, and step 0's card would fit under the chart. The cost: 14px less room for cards in every other step, and during a first-screen Play the year's milestone text is still below the fold. The adapt pass left it in the card.
 - Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: the analog clock is Vision, tidying a kitchen is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Holding your ground when someone insists on something false" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
 
 ## How to resume
