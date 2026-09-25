@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after the layout pass on the objection. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after publishing to GitHub Pages. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -311,11 +311,18 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - Screen-reader order: each number is read before its sentence, and the bars are hidden from screen readers.
     - No console errors. The detector shows only the 7 known false positives.
 
+- **Hosting: GitHub Pages, public repo.** Live at https://ivanlay.com/agi/, from https://github.com/bigintersmind/agi.
+  - `.github/workflows/deploy.yml` uploads `site/` as it is on every push to `main`, so every commit here republishes the page. The repo's Pages source is "GitHub Actions".
+  - The address comes free: `bigintersmind.github.io` carries the ivanlay.com domain, so every project repo with Pages is served under it. `bigintersmind.github.io/agi/` redirects there. Renaming the repo would change the address, and Pages doesn't redirect the old one.
+  - **Skimmed before going public:** all 15 commits, every file ever tracked, and the history for keys, tokens, passwords and personal details. Nothing sensitive. Commits carry ivan.lay@gmail.com, which the public `bigintersmind.github.io` repo already shows. Two files show the local path `/Users/ivanlay/…` (a critique snapshot, and this file's detector command, now `~/`). The README's link to the claude.ai prototype was private, so it now just says so.
+  - **Sources fine print (Decision 3):** "research folder" links to the repo's `research/`, and "Corrections welcome on GitHub" links to its issues. README and PRODUCT.md record the hosting and the channel.
+  - **Checked live:** the served `index.html` and `data.js` match the commit byte for byte. At 1440×900 and 390×664, both fonts load, the chart draws, all 77 sources and 114 citation links render, there's no sideways scroll, and no console errors or failed requests.
+
 ## Next, in order
 
-Nothing on the design side is scheduled. Suggested:
-1. A third `/impeccable critique`, to score the page with the closing picture, both polish passes and this layout in place.
-2. Before publishing, the fact-check of the nine flags below (Decision 2). It's the biggest risk left to the page's credibility.
+The page is published but not yet shared. Ivan's plan: a deeper pass on factual correctness first, then share.
+1. **The factual pass, before sharing.** Start with the nine flags below (Decision 2), then go wider: every number and claim in `site/data.js` and the page copy against its source and the research notes. It's the biggest risk left to the page's credibility, and now the page is public.
+2. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes and the objection's layout in place.
 
 ## Decisions waiting on Ivan
 
@@ -342,8 +349,8 @@ Decided 2026-09-25, in the second clarify pass:
    7. **Reading & writing row:** "The edge disappeared" says more than the source. The notes say only the gap over coached elite debaters fell to zero at human speed and length.
    8. **Math row:** "AlphaProof scores 28/42" was AlphaProof and AlphaGeometry 2 together.
    9. **Coding row:** "about 61% on SWE-bench Pro" matches the cited leaderboard. Note 06 has a partly verified 69.2% for Opus 4.8. Not wrong; decide which to show.
-3. **Corrections channel.** The Sources fine print says "Corrections welcome" but gives no channel, and it points to "the project's research folder", which readers can't reach. Both need a real link (email, GitHub issues, or the published repo).
-4. **Hosting and a remote repo.** GitHub Pages or similar. There's no git remote yet.
+3. ~~**Corrections channel.**~~ Decided 2026-09-25: GitHub issues on the public repo, and "research folder" links to `research/` there. Done; see Done, "Hosting". Issues need a GitHub account, which many non-technical readers won't have. An email address would be friendlier, if Ivan wants one public.
+4. ~~**Hosting and a remote repo.**~~ Decided 2026-09-25: GitHub Pages from a public repo, at https://ivanlay.com/agi/. Done; see Done, "Hosting".
 5. ~~**Section labels above headings.**~~ Decided 2026-09-24: remove them all, folding the two that carry meaning into the text. Done in polish.
 6. **Navier–Stokes in the first-viewport caption.** It now lives only in the Math evidence. The plain version, if wanted back: "…OpenAI posts a computer-checked proof that a fluid pushed by an outside force can speed up without limit; experts are still reviewing it."
 7. **PLAN.md's thesis paragraph** still says the page "gives the reader a dial between them instead of picking for them". Ivan's confirmed stance is to argue the thesis, fairly (PRODUCT.md). Update PLAN.md to match.
@@ -366,5 +373,5 @@ These are worth deciding before or during polish. None of them is scheduled yet.
 
 - **Serve the page:** `python3 -m http.server -d site`. When checking with Playwright, disable the browser cache first (CDP `Network.setCacheDisabled`), or it serves stale `index.html` and `data.js`.
 - **Product context:** `PRODUCT.md` is the product record. There's no `DESIGN.md`, so the current CSS is the visual authority.
-- **Detector check:** after a block, run `/Users/ivanlay/.claude/skills/impeccable/scripts/impeccable detect --json site/index.html`. Seven findings are known false positives: 6 `cramped-padding` on `.step-card`, and 1 `repeating-stripes-gradient` on the "Beyond any human" legend swatch.
-- **Finishing a block:** commit it, move it to **Done** above, and update this file.
+- **Detector check:** after a block, run `~/.claude/skills/impeccable/scripts/impeccable detect --json site/index.html`. Seven findings are known false positives: 6 `cramped-padding` on `.step-card`, and 1 `repeating-stripes-gradient` on the "Beyond any human" legend swatch.
+- **Finishing a block:** commit it, move it to **Done** above, and update this file. Pushing to `main` republishes the live page, so push only what's ready to be seen.
