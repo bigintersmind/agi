@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two jagged minds</title>
+<meta name="description" content="Humans and AI are both jagged. Measure the whole shape of what each can do, not just where AI falls short of us, and the picture changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E9EDF2; --panel: #F6F8FA; --ink: #162033; --muted: #55607A; --rule: #C4CBD8;
+    --human: #A35F00; --human-fill: rgba(214, 138, 20, 0.26);
+    --ai: #2A45CF; --ai-fill: rgba(42, 69, 207, 0.18); --ai-soft: rgba(42, 69, 207, 0.09);
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121928; --panel: #1A2235; --ink: #E6E9F1; --muted: #9AA3B9; --rule: #2F3A52;
+      --human: #F2A93E; --human-fill: rgba(242, 169, 62, 0.24);
+      --ai: #8398FF; --ai-fill: rgba(131, 152, 255, 0.22); --ai-soft: rgba(131, 152, 255, 0.11);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121928; --panel: #1A2235; --ink: #E6E9F1; --muted: #9AA3B9; --rule: #2F3A52;
+    --human: #F2A93E; --human-fill: rgba(242, 169, 62, 0.24);
+    --ai: #8398FF; --ai-fill: rgba(131, 152, 255, 0.22); --ai-soft: rgba(131, 152, 255, 0.11);
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+  a { color: var(--ai); text-underline-offset: 2px; }
+  button { font-family: var(--sans); }
+  button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, .axis:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
+
+  h1 { font-weight: 600; font-size: clamp(2.5rem, 8vw, 4.4rem); line-height: 0.95; letter-spacing: -0.025em; margin: 0 0 0.5rem; text-wrap: balance; }
+  h2 { font-weight: 600; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 6px; }
+  .lede { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0; }
+  .eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
+  sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
+  sup.cite a { text-decoration: none; }
+  section { margin-top: 88px; }
+
+  /* ---------- scrollytelling ---------- */
+  figure { margin: 0; }
+  @media (max-width: 919px) { .axis text { font-size: 18px; } .ringlbl { font-size: 13px; } }
+  /* Phones: the chart is pinned to the top half, so step text sits low in each step and rises into the visible half. */
+  @media (max-width: 919px) { .step:not(:first-child) { justify-content: flex-end; min-height: 92vh; padding-bottom: 6vh; } }
+  .scrolly { display: grid; margin-top: 20px; }
+  .sticky { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 6px 10px; }
+  #radar { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; overflow: visible; }
+  .steps { position: relative; z-index: 1; }
+  .step { min-height: 78vh; padding-block: 24px; display: flex; flex-direction: column; justify-content: center; }
+  .step:first-child { min-height: 0; justify-content: flex-start; padding-top: 12px; padding-bottom: 38vh; }
+  .step-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; }
+  .step h2 { font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin-bottom: 8px; }
+  .step p { font-size: 1.1rem; line-height: 1.5; margin: 0 0 10px; }
+  .step p:last-child { margin-bottom: 0; }
+  .step .kicker { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+
+  @media (min-width: 920px) {
+    .scrolly { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+    .sticky { top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; padding: 0; }
+    #radar { max-height: 72vh; }
+    .step { min-height: 86vh; }
+    .step:first-child { padding-bottom: 28vh; }
+    .step-card { background: transparent; border: 0; padding: 0; transition: opacity 0.3s; }
+    .step:not(.active) .step-card { opacity: 0.35; }
+  }
+
+  /* chart */
+  .grid-layer { transition: opacity 0.45s; }
+  .grid-layer.off { opacity: 0; }
+  /* In the AGI-test view the chart is zoomed so the capable-adult ring is the edge; step 1 zooms out. */
+  #gNormal { transform-box: view-box; transform-origin: 280px 258px; transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.45s; }
+  #gNormal.zoomed { transform: scale(2.5); }
+  @media (prefers-reduced-motion: reduce) { .grid-layer, #gNormal { transition: none; } }
+  .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
+  .ring.one { stroke: var(--muted); stroke-dasharray: 3 3; }
+  .beyond { fill: url(#beyondHatch); }
+  .beyond-line { stroke: var(--ai); stroke-width: 1; opacity: 0.2; }
+  .spoke { stroke: var(--rule); stroke-width: 1; }
+  .spoke.sel { stroke: var(--ink); stroke-width: 1.5; }
+  .ringlbl { font: 500 10.5px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+  .human { fill: var(--human-fill); stroke: var(--human); stroke-width: 2.25; stroke-linejoin: round; }
+  .ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: 2.25; stroke-linejoin: round; }
+  .dot { fill: var(--ai); transition: opacity 0.3s; }
+  .axis { cursor: pointer; outline: none; }
+  .axis text { font: 500 13.5px var(--sans); fill: var(--ink); }
+  .axis.extra text { fill: var(--muted); font-style: italic; }
+  .axis:hover text, .axis:focus-visible text { fill: var(--ai); }
+  .axis.sel text { font-weight: 700; fill: var(--ai); font-style: normal; }
+
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font: 500 13.5px var(--sans); color: var(--muted); margin-top: 6px; }
+  .key { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+  .sw.h { background: var(--human-fill); border: 2px solid var(--human); }
+  .sw.a { background: var(--ai-fill); border: 2px solid var(--ai); }
+  .sw.b { border: 1px solid var(--rule); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--ai-soft) 3px 6px); }
+  .scoreline { font: 600 15px/1.35 var(--sans); text-align: center; margin: 8px 0 0; min-height: 1.35em; }
+  .scoreline .n { font-variant-numeric: tabular-nums; color: var(--ai); }
+  .axisnote { font: 400 13.5px/1.4 var(--sans); color: var(--muted); text-align: center; margin: 4px auto 0; max-width: 46ch; min-height: 1.4em; }
+  .axisnote strong { color: var(--ink); font-weight: 600; }
+
+  /* in-step controls */
+  .time-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .play { flex: none; font: 600 13.5px var(--sans); color: var(--ai); background: transparent; border: 1.5px solid var(--ai); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .year { font: 600 1.3rem var(--sans); font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: right; }
+  input[type="range"] { width: 100%; margin: 0; accent-color: var(--ai); }
+  .ticks { display: flex; justify-content: space-between; font: 400 12.5px var(--sans); color: var(--muted); margin-top: 4px; }
+  .milestone { font-size: 1.02rem !important; line-height: 1.45; color: var(--muted); margin-top: 10px !important; min-height: 4.4em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chips button { border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--human); border-color: var(--human); color: var(--bg); }
+  .dial-wrap { margin-top: 14px; }
+
+  /* timeline */
+  .timeline { list-style: none; padding: 0; margin: 22px 0 0; border-left: 2px solid var(--rule); max-width: 760px; }
+  .timeline li { position: relative; padding: 0 0 16px 22px; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 12px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ai); }
+  .timeline li.llm::before { background: var(--ai); }
+  .timeline .yr { font: 600 1rem var(--sans); font-variant-numeric: tabular-nums; }
+  .timeline .what { font-size: 1.06rem; line-height: 1.45; }
+  blockquote.pull { margin: 26px 0 0; padding: 0 0 0 18px; border-left: 3px solid var(--ai); font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.3; font-style: italic; max-width: 32ch; }
+  blockquote.pull footer { font: 400 14px/1.45 var(--sans); font-style: normal; color: var(--muted); margin-top: 8px; }
+
+  /* pairs */
+  .pair { display: grid; gap: 22px; margin-top: 22px; }
+  @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; gap: 36px; } }
+  .pair h3 { font: 600 1.25rem var(--serif); display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .pair ul { list-style: none; padding: 0; margin: 0; }
+  .pair li { font-size: 1.05rem; line-height: 1.45; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .pair li strong { font-weight: 600; }
+
+  /* stats */
+  .stats { display: grid; gap: 20px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .stat .big { font: 600 clamp(2.2rem, 5vw, 3rem)/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat p { font: 400 14.5px/1.45 var(--sans); color: var(--muted); margin: 6px 0 0; }
+  .stat p strong { color: var(--ink); font-weight: 600; }
+
+  /* evidence table */
+  .table { margin-top: 18px; border-top: 1px solid var(--rule); }
+  .row { border-bottom: 1px solid var(--rule); scroll-margin-top: 60px; }
+  .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; }
+  .row summary::-webkit-details-marker { display: none; }
+  .row .nm { font: 600 14.5px var(--sans); }
+  .row .nm small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .row .body { padding: 0 0 14px; }
+  .row .where { font: 500 14.5px var(--sans); margin: 0; }
+  .ev { margin: 8px 0 0; padding-left: 18px; font: 400 14.5px/1.5 var(--sans); }
+  .ev li { margin-bottom: 6px; }
+  @media (max-width: 560px) {
+    .row summary { grid-template-columns: minmax(0, 1fr) auto; }
+    .row summary .track-cell { grid-column: 1 / -1; grid-row: 2; }
+  }
+  .chip { display: inline-block; font: 600 11.5px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+  .chip.high { border-color: var(--ai); color: var(--ai); }
+  .track { display: block; width: 100%; height: auto; max-height: 34px; overflow: visible; }
+  .track .band { fill: url(#beyondHatch2); }
+  .track .tick { stroke: var(--rule); stroke-width: 1; }
+  .track .tick.one { stroke: var(--human); stroke-width: 2; }
+  .track .path { stroke: var(--ai); stroke-width: 2; opacity: 0.45; }
+  .track .old { fill: var(--bg); stroke: var(--ai); stroke-width: 1.5; }
+  .track .now { fill: var(--ai); }
+  .track-scale { display: flex; justify-content: space-between; font: 400 11.5px var(--sans); color: var(--muted); margin-top: 6px; }
+  .table-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 13px var(--sans); color: var(--muted); margin-top: 10px; }
+  .table-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .mk { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  /* methods */
+  .methods { font: 400 15px/1.6 var(--sans); max-width: 72ch; }
+  .methods h3 { margin-top: 22px; }
+  .methods ul { padding-left: 18px; margin: 0; }
+  .methods li { margin-bottom: 8px; }
+  .cmp { width: 100%; border-collapse: collapse; font: 400 14px var(--sans); margin-top: 8px; }
+  .cmp th, .cmp td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .cmp th { font-weight: 600; color: var(--muted); }
+  .scroll-x { overflow-x: auto; }
+  .sources { font: 400 13.5px/1.5 var(--sans); padding-left: 1.8em; }
+  @media (min-width: 900px) { .sources { columns: 2; column-gap: 40px; } }
+  .sources li { break-inside: avoid; margin-bottom: 4px; color: var(--muted); }
+  .fine { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px/1.55 var(--sans); color: var(--muted); max-width: 80ch; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Two jagged minds</h1>
+    <p class="lede">We keep asking whether AI can do everything we can. That question hides most of what it can do.</p>
+  </header>
+
+  <div class="scrolly">
+    <figure class="sticky">
+      <svg id="radar" viewBox="0 0 560 520" role="img" aria-labelledby="radarTitle"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a scale anchored to people</title></svg>
+      <figcaption>
+        <div class="legend" id="legend"></div>
+        <p class="scoreline" id="scoreline" aria-live="polite"></p>
+        <p class="axisnote" id="axisnote"></p>
+      </figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step" data-step="0">
+        <div class="step-card">
+          <p class="kicker">How we usually see it</p>
+          <p>Each ability is measured against a capable adult, the dashed ring. That's how AGI tests work, and nothing past the line counts. Press play to watch four years of progress.</p>
+          <div class="time-row">
+            <button type="button" class="play" id="play">Play</button>
+            <input type="range" id="t" min="0" max="4" step="0.01" value="4" aria-label="Point in time, late 2022 to September 2026">
+            <span class="year" id="year"></span>
+          </div>
+          <p class="milestone" id="milestone"></p>
+        </div>
+      </div>
+
+      <div class="step" data-step="1">
+        <div class="step-card">
+          <p class="kicker">Step 1</p>
+          <h2>Take the ceiling off</h2>
+          <p>Same data, with no cap at human level. The shaded outer band is ability no person has.</p>
+          <p>It's hard to appreciate an ability you don't have. So the parts of AI that reach furthest past us are the easiest to discount.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-card">
+          <p class="kicker">Step 2</p>
+          <h2>Count what the test leaves out</h2>
+          <p>AGI tests skip some abilities by design. Add four back, two where AI leads (languages, coding) and two where people do (physical skill, long projects). Both minds get more jagged.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-card">
+          <p class="kicker">Step 3</p>
+          <h2>Nobody is a circle</h2>
+          <p>The dashed ring is an average, not a person. Real people have spikes too. Pick one:</p>
+          <div class="chips" id="people" role="group" aria-label="Which person to compare with"></div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-card">
+          <p class="kicker">Step 4</p>
+          <h2>Flip the ruler</h2>
+          <p>Whoever you measure against looks like a perfect circle. Make AI the ruler instead, and people turn jagged: far ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
+          <p>Neither picture is the true one. They're two different kinds of mind.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="step-card">
+          <p class="kicker">Step 5</p>
+          <h2>Where it still breaks</h2>
+          <p>A total can hide a fatal flaw. An AI that can't learn on the job fails at its weakest point, however strong it is elsewhere. How much should weak spots count?</p>
+          <div class="dial-wrap">
+            <input type="range" id="dial" min="0" max="2" step="1" value="0" aria-label="How much weak spots count">
+            <div class="ticks"><span>Everything counts</span><span>Balanced</span><span>Weakest link</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="stopped">
+    <p class="eyebrow">Normalized</p>
+    <h2>Superhuman things we stopped noticing</h2>
+    <div class="prose"><p>Machines have been passing people for 80 years. Each time, the feat stopped counting as intelligence. In 2022, professional forecasters gave AI a 2.3% chance of Olympiad gold by 2025.<sup class="cite" data-s="forecast"></sup> It happened in July 2025.</p></div>
+    <ol class="timeline" id="timeline"></ol>
+    <blockquote class="pull">“Intelligence is whatever machines haven't done yet.”<footer>Larry Tesler, around 1970, in his own wording. The better-known version, “AI is whatever hasn't been done yet,” is Douglas Hofstadter's paraphrase.<sup class="cite" data-s="tesler aieffect"></sup></footer></blockquote>
+  </section>
+
+  <section id="reverse">
+    <p class="eyebrow">Reverse common sense</p>
+    <h2>Easy for one mind, hard for the other</h2>
+    <div class="pair">
+      <div><h3><span class="sw h"></span>Easy for you, hard for AI</h3><ul id="easyYou"></ul></div>
+      <div><h3><span class="sw a"></span>Easy for AI, hard for you</h3><ul id="easyAI"></ul></div>
+    </div>
+  </section>
+
+  <section id="objection">
+    <p class="eyebrow">The strongest objection</p>
+    <h2>Maybe the weakest link is what matters</h2>
+    <div class="prose"><p>When the steps of a job depend on each other, one weak step can sink it. Economists call this the O-ring problem, after the seal that failed on the Challenger.<sup class="cite" data-s="oring"></sup> Judged task by task, AI now matches professionals most of the time. Judged on whole projects, it still mostly falls short.</p></div>
+    <div class="stats">
+      <div class="stat"><div class="big">70.9%</div><p>of single, well-specified work tasks where GPT-5.2 matched or beat experienced professionals in blind grading (Dec 2025, reported by OpenAI).<sup class="cite" data-s="gpt52 gdpval"></sup></p></div>
+      <div class="stat"><div class="big">20.8%</div><p>of <strong>whole</strong> real freelance projects the best AI agent completed acceptably in Sept 2026, up from 2.5% a year earlier.<sup class="cite" data-s="rli rlipaper"></sup></p></div>
+      <div class="stat"><div class="big">17 h / 3 h</div><p>Length of software task (in skilled-human time) the best measured AI finishes <strong>half</strong> the time, against the length it finishes <strong>80%</strong> of the time.<sup class="cite" data-s="metr"></sup></p></div>
+      <div class="stat"><div class="big">−19 pts</div><p>Consultants using AI on a task just outside its abilities got the right answer less often than those without it. The edge is invisible from inside.<sup class="cite" data-s="jagged"></sup></p></div>
+    </div>
+  </section>
+
+  <section id="close" class="prose">
+    <p class="eyebrow">So, is it AGI?</p>
+    <h2>Maybe that's the wrong question</h2>
+    <p>AGI asks whether AI can stand in for a person across the board. By that test, 2026 AI still fails, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
+    <p>Meanwhile, in four years, a new kind of mind went from fumbling multiplication to research mathematics, and from reading nothing to reading a novel in seconds. Even Google DeepMind's 2026 AGI framework notes that AI “already possess[es] some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
+    <p>A better question than “is it as good as us yet?” is “what is it good at, and what are we good at?” The answer changes every few months.</p>
+  </section>
+
+  <section id="evidence">
+    <p class="eyebrow">The evidence</p>
+    <h2>Every ability, without the radar</h2>
+    <div class="prose"><p>Radar charts can mislead, so here is the same data as one line per ability. Open a row for its sources.</p></div>
+    <div class="table-legend">
+      <span><span class="mk" style="border:1.5px solid var(--ai)"></span>Frontier AI, late 2022</span>
+      <span><span class="mk" style="background:var(--ai)"></span>Frontier AI, Sept 2026</span>
+      <span><span class="mk" style="background:var(--human);border-radius:1px;width:3px;height:14px"></span>A capable adult</span>
+    </div>
+    <div class="table" id="table"></div>
+    <div class="track-scale"><span>0 · none</span><span>1 · capable adult</span><span>2 · professional</span><span>3 · best human</span><span>beyond</span></div>
+  </section>
+
+  <section id="methods">
+    <p class="eyebrow">How this was made</p>
+    <h2>Methods and limits</h2>
+    <div class="methods">
+      <ul>
+        <li><strong>The scale.</strong> A ladder anchored to people, adapted from Google DeepMind's “Levels of AGI”:<sup class="cite" data-s="levels"></sup> 1 is a capable, well-educated adult, 2 a professional, 3 the best humans alive; beyond 3 is ability no person has. The chart gives the zone inside the capable-adult ring extra room so gaps below human level are as visible as spikes above it.</li>
+        <li><strong>The abilities.</strong> The ten core abilities are the domains of Hendrycks et al., “A Definition of AGI” (2025).<sup class="cite" data-s="hendrycks"></sup> We didn't choose them, which makes cherry-picking harder. The four extras are ones that framework leaves out: two favoring AI, two favoring people.</li>
+        <li><strong>The placements</strong> are our judgment from the evidence above, each with a confidence rating. Reasonable people could move any of them by half a step. “Frontier AI” means the best publicly reported results at each point, across labs. Labs report internal models beyond these, so 2026 is probably an underestimate.</li>
+        <li><strong>The people</strong> other than “a capable adult” are illustrative sketches, not measurements. “The best human at everything” describes nobody who has lived.</li>
+        <li><strong>The flipped view</strong> draws AI as a circle and places each human ability by how many rungs it sits above or below AI. Same numbers, different ruler.</li>
+        <li><strong>Scores are averages, not areas.</strong> Drawn area grows with the square of the values and changes with axis order.<sup class="cite" data-s="radar"></sup> The dial uses a generalized mean: a plain average, the geometric mean, or the minimum, following Fourati (2025).<sup class="cite" data-s="fourati"></sup></li>
+      </ul>
+      <h3>Our AGI-test view against the published one</h3>
+      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes.</p>
+      <div class="scroll-x"><table class="cmp" id="cmp"></table></div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <p class="eyebrow">Sources</p>
+    <h2>Sources</h2>
+    <ol class="sources" id="sourceList"></ol>
+    <p class="fine">Prototype, September 2026. Several 2026 results are recent and under review, notably the Navier–Stokes construction, which the Clay Institute calls “apparently settled” but has not accepted. Research notes behind every number are in the project's research folder. Corrections welcome.</p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.TJM, SRC = D.SRC, AXES = D.AXES, PEOPLE = D.PEOPLE, YEARS = D.YEARS, MILESTONES = D.MILESTONES;
+
+  /* ---------- citations: numbered in order of first appearance ---------- */
+  var srcOrder = [], srcIndex = {};
+  function cite(key) {
+    if (!SRC[key]) return '';
+    if (!(key in srcIndex)) { srcOrder.push(key); srcIndex[key] = srcOrder.length; }
+    return '<a href="' + SRC[key][1] + '" target="_blank" rel="noopener" title="' + SRC[key][0].replace(/"/g, '&quot;') + '">[' + srcIndex[key] + ']</a>';
+  }
+  function cites(keys) { return keys && keys.length ? '<sup class="cite">' + keys.map(cite).join('') + '</sup>' : ''; }
+  function ph(keys) { return keys && keys.length ? '<sup class="cite" data-s="' + keys.join(' ') + '"></sup>' : ''; }
+
+  /* ---------- helpers ---------- */
+  var DIAL = [{ p: 1, label: 'everything counts' }, { p: 0, label: 'balanced' }, { p: -Infinity, label: 'weakest link only' }];
+  function $(id) { return document.getElementById(id); }
+  function aiAt(t, i) { var a = AXES[i].ai, k = Math.min(3, Math.floor(t)), f = t - k; return a[k] + (a[k + 1] - a[k]) * f; }
+  function genMean(vals, p) {
+    var v = vals.map(function (x) { return Math.max(x, 0.02); }), n = v.length;
+    if (p === -Infinity) return Math.min.apply(null, v);
+    if (p === 0) return Math.exp(v.reduce(function (s, x) { return s + Math.log(x); }, 0) / n);
+    return Math.pow(v.reduce(function (s, x) { return s + Math.pow(x, p); }, 0) / n, 1 / p);
+  }
+  function words(L) {
+    if (L < 0.5) return 'well below a capable adult';
+    if (L < 0.9) return 'below a capable adult';
+    if (L < 1.1) return 'about a capable adult';
+    if (L < 1.6) return 'between a capable adult and a professional';
+    if (L < 2.1) return 'about professional level';
+    if (L < 2.8) return 'between professional and the best humans';
+    if (L < 3.1) return 'about the best humans';
+    return 'beyond any human';
+  }
+  function person(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
+  function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+  /* ---------- state ---------- */
+  var state = { step: 0, t: 4, heroT: 4, mode: 'capped', extras: false, person: 'adult', pickPerson: 'math', dial: 0, sel: -1 };
+  var STEPS = [
+    function () { return { mode: 'capped', extras: false, person: 'adult', t: state.heroT, dial: 0 }; },
+    function () { return { mode: 'full', extras: false, person: 'adult', t: 4, dial: 0 }; },
+    function () { return { mode: 'full', extras: true, person: 'adult', t: 4, dial: 0 }; },
+    function () { return { mode: 'full', extras: true, person: state.pickPerson, t: 4, dial: 0 }; },
+    function () { return { mode: 'flip', extras: true, person: 'adult', t: 4, dial: 0 }; },
+    function () { return { mode: 'full', extras: true, person: 'adult', t: 4, dial: +$('dial').value }; }
+  ];
+  function activeIdx() { return AXES.map(function (a, i) { return i; }).filter(function (i) { return state.extras || !AXES[i].extra; }); }
+
+  /* ---------- radar geometry ---------- */
+  var NS = 'http://www.w3.org/2000/svg', svg = $('radar');
+  var CX = 280, CY = 258, R = 168, MAX = 4;
+  var R0 = 0.6 * R, K = 0.2 * R; // flipped view: AI ring radius, and radius per rung
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  // The zone inside the capable-adult ring gets 40% of the radius; each ring beyond gets 20%.
+  function rmap(v) { v = Math.max(0, Math.min(v, MAX)); return v <= 1 ? 0.4 * v : 0.4 + 0.2 * (v - 1); }
+  function ang(j, n) { return j * 2 * Math.PI / n; }
+  function xy(j, n, r) { var a = ang(j, n); return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
+  function pts(radii) { var n = radii.length; return radii.map(function (r, j) { var p = xy(j, n, r); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  function const_(n, v) { var a = []; for (var j = 0; j < n; j++) a.push(v); return a; }
+
+  var defs = el('defs', {});
+  var pat = el('pattern', { id: 'beyondHatch', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
+  el('line', { x1: 0, y1: 0, x2: 0, y2: 7, 'class': 'beyond-line' }, pat);
+  var pat2 = el('pattern', { id: 'beyondHatch2', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
+  el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
+  el('clipPath', { id: 'chartClip' }, defs).appendChild(document.createElementNS(NS, 'circle'));
+  var clipC = svg.querySelector('#chartClip circle'); clipC.setAttribute('cx', CX); clipC.setAttribute('cy', CY); clipC.setAttribute('r', R + 1.5);
+  var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)' });
+  var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer' }), gFlip = el('g', { 'class': 'grid-layer off' }), gSpokes = el('g', {});
+  var humanPoly = el('polygon', { 'class': 'human' }), aiPoly = el('polygon', { 'class': 'ai' }), gDots = el('g', {}), gLabels = el('g', {});
+  var spokes = [], labels = [], dots = [], builtN = 0;
+
+  var small = window.matchMedia('(max-width: 919px)').matches;
+  // Phones get a wider viewBox so the larger axis labels fit inside the screen.
+  if (small) svg.setAttribute('viewBox', '-45 20 650 490');
+  function buildGrid(idx) {
+    var n = idx.length;
+    [gNormal, gRingLbl, gFlip, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
+    var outer = pts(const_(n, R)).split(' '), inner = pts(const_(n, R * rmap(3))).split(' ').reverse();
+    el('path', { d: 'M' + outer.join(' L') + ' Z M' + inner.join(' L') + ' Z', 'class': 'beyond', 'fill-rule': 'evenodd' }, gNormal);
+    [1, 2, 3, 4].forEach(function (k) { el('polygon', { points: pts(const_(n, R * rmap(k))), 'class': 'ring' + (k === 1 ? ' one' : '') }, gNormal); });
+    [-2, -1, 1].forEach(function (k) { el('polygon', { points: pts(const_(n, R0 + K * k)), 'class': 'ring' }, gFlip); });
+    var a0 = Math.PI / n;
+    [['1', R * rmap(1)], ['2', R * rmap(2)], ['3', R * rmap(3)]].forEach(function (r) {
+      var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gRingLbl); t.textContent = r[0];
+    });
+    [['+1', R0 + K], ['−1', R0 - K], ['−2', R0 - 2 * K]].forEach(function (r) {
+      var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gFlip); t.textContent = r[0];
+    });
+    spokes = idx.map(function (_, j) { var p = xy(j, n, R); return el('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), 'class': 'spoke' }, gSpokes); });
+    dots = idx.map(function () { return el('circle', { r: 3.2, 'class': 'dot' }, gDots); });
+    labels = idx.map(function (i, j) {
+      var ax = AXES[i], a = ang(j, n), s = Math.sin(a), c = Math.cos(a), lr = R + 14, lh = small ? 19 : 15;
+      var x = CX + lr * s, y = CY - lr * c, anchor = s > 0.2 ? 'start' : (s < -0.2 ? 'end' : 'middle');
+      var L = ax.lines.length, y0 = c > 0.5 ? y - (L - 1) * lh - 4 : (c < -0.5 ? y + 13 : y - (L - 1) * lh / 2 + 5);
+      var g = el('g', { 'class': 'axis' + (ax.extra ? ' extra' : ''), tabindex: 0, role: 'button', 'aria-label': ax.name + ': show details' }, gLabels);
+      var tx = el('text', { x: x.toFixed(1), y: y0.toFixed(1), 'text-anchor': anchor }, g);
+      ax.lines.forEach(function (line, li) { var ts = el('tspan', { x: x.toFixed(1), dy: li === 0 ? 0 : lh }, tx); ts.textContent = line; });
+      function pick() { state.sel = state.sel === i ? -1 : i; paintSel(); }
+      g.addEventListener('click', pick);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      return g;
+    });
+    builtN = n;
+  }
+
+  /* ---------- drawing with tweened radii ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = { ai: [], hu: [] }, anim = null;
+  function setShapes(ai, hu) {
+    aiPoly.setAttribute('points', pts(ai)); humanPoly.setAttribute('points', pts(hu));
+    dots.forEach(function (d, j) { var p = xy(j, ai.length, ai[j]); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
+    cur = { ai: ai, hu: hu };
+  }
+  function draw(ai, hu, animate) {
+    if (anim) cancelAnimationFrame(anim); anim = null;
+    if (!animate || reduce || cur.ai.length !== ai.length) { setShapes(ai, hu); return; }
+    var fromA = cur.ai.slice(), fromH = cur.hu.slice(), t0 = performance.now(), dur = 750;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      setShapes(ai.map(function (v, j) { return fromA[j] + (v - fromA[j]) * e; }), hu.map(function (v, j) { return fromH[j] + (v - fromH[j]) * e; }));
+      if (k < 1) anim = requestAnimationFrame(step); else anim = null;
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  function render(animate) {
+    var idx = activeIdx();
+    if (idx.length !== builtN) buildGrid(idx);
+    var hv = person(state.person).v;
+    var ai = idx.map(function (i) { return aiAt(state.t, i); }), hu = idx.map(function (i) { return hv[i]; });
+    var flip = state.mode === 'flip', cap = state.mode === 'capped';
+    var rA, rH;
+    if (flip) {
+      rA = const_(idx.length, R0);
+      rH = hu.map(function (h, j) { return Math.max(0.04 * R, Math.min(1.03 * R, R0 + K * (h - ai[j]))); });
+    } else {
+      // Capped view is zoomed 2.5x: the capable-adult ring (0.4R) becomes the edge.
+      rA = ai.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
+      rH = hu.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
+    }
+    draw(rA, rH, animate);
+    gNormal.classList.toggle('off', flip); gNormal.classList.toggle('zoomed', cap); gRingLbl.classList.toggle('off', flip || cap); gFlip.classList.toggle('off', !flip);
+    gDots.style.opacity = flip ? 0 : 1;
+
+    // legend
+    var hl = person(state.person).label;
+    $('legend').innerHTML = flip
+      ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span><span class="key">Rings: rungs above or below AI</span>'
+      : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
+
+    // score line
+    var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
+    var p = DIAL[state.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), r = sA / sH, who = lower(person(state.person).label), line;
+    if (flip) line = 'Same numbers, different ruler.';
+    else if (cap) line = 'Scored like an AGI test: AI reaches <span class="n">' + Math.round(r * 100) + '%</span> of ' + who + '.';
+    else {
+      var lead = state.step === 5 ? 'With ' + DIAL[state.dial].label + ', ' : 'Counting everything, ';
+      var cmp = Math.abs(r - 1) < 0.05 ? 'about even with ' + who : (r > 1 ? '<span class="n">' + r.toFixed(1) + '×</span> ' + who : '<span class="n">' + Math.round(r * 100) + '%</span> of ' + who);
+      line = lead + 'AI scores ' + cmp + '.';
+      if (state.step === 5) line += ' <span style="font-weight:400;color:var(--muted)">(AI ' + sA.toFixed(2) + ' vs ' + sH.toFixed(2) + ')</span>';
+    }
+    $('scoreline').innerHTML = line;
+
+    // hero time readout
+    var snap = Math.round(state.heroT);
+    $('year').textContent = YEARS[snap];
+    $('milestone').innerHTML = MILESTONES[snap].t + cites(MILESTONES[snap].s);
+    if (document.activeElement !== $t) $t.value = state.heroT;
+    $('people').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === state.pickPerson ? 'true' : 'false'); });
+    paintSel();
+  }
+
+  function paintSel() {
+    var idx = activeIdx(), note = $('axisnote');
+    if (state.sel >= 0 && idx.indexOf(state.sel) < 0) state.sel = -1;
+    spokes.forEach(function (s, j) { s.classList.toggle('sel', idx[j] === state.sel); });
+    labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); });
+    if (state.sel < 0) { note.textContent = 'Tap an ability for details.'; return; }
+    var ax = AXES[state.sel], v = aiAt(state.t, state.sel);
+    note.innerHTML = '<strong>' + ax.name + '.</strong> ' + (state.t >= 3.99 ? ax.where : YEARS[Math.round(state.t)] + ': AI ' + words(v) + '.') + ' <a href="#row-' + ax.id + '" data-open="' + ax.id + '">Evidence ↓</a>';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-open]');
+    if (a) { var d = $('row-' + a.dataset.open); if (d) d.open = true; }
+  });
+
+  /* ---------- steps ---------- */
+  function applyStep(n, animate) {
+    state.step = n;
+    var s = STEPS[n]();
+    for (var k in s) state[k] = s[k];
+    document.querySelectorAll('.step').forEach(function (el) { el.classList.toggle('active', +el.dataset.step === n); });
+    render(animate);
+  }
+  var stepEls = document.querySelectorAll('.step');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var n = +en.target.dataset.step; if (n !== state.step) { stopPlay(); applyStep(n, true); } }
+      });
+    }, { rootMargin: '-55% 0px -44% 0px' });
+    stepEls.forEach(function (s) { io.observe(s); });
+  }
+
+  /* hero time controls */
+  var $t = $('t'), $play = $('play'), playing = false, raf = null, timer = null, last = 0;
+  $t.addEventListener('input', function () { stopPlay(); state.heroT = parseFloat($t.value); if (state.step !== 0) applyStep(0, false); else { state.t = state.heroT; render(false); } });
+  function stopPlay() { playing = false; if (raf) cancelAnimationFrame(raf); if (timer) clearTimeout(timer); raf = timer = null; $play.textContent = 'Play'; }
+  function tick(now) {
+    state.heroT = Math.min(4, state.heroT + (now - last) / 1500); last = now;
+    state.t = state.heroT; $t.value = state.heroT; render(false);
+    if (state.heroT >= 4) { stopPlay(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function stepReduced() {
+    state.heroT = Math.min(4, Math.floor(state.heroT + 1)); state.t = state.heroT; render(false);
+    if (state.heroT >= 4) { stopPlay(); return; }
+    timer = setTimeout(stepReduced, 1300);
+  }
+  $play.addEventListener('click', function () {
+    if (playing) { stopPlay(); return; }
+    if (state.step !== 0) applyStep(0, false);
+    if (state.heroT >= 3.99) { state.heroT = 0; state.t = 0; render(false); }
+    playing = true; $play.textContent = 'Pause';
+    if (reduce) timer = setTimeout(stepReduced, 1300); else { last = performance.now(); raf = requestAnimationFrame(tick); }
+  });
+
+  /* people chips (step 3) */
+  PEOPLE.forEach(function (p) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.dataset.id = p.id;
+    b.addEventListener('click', function () { state.pickPerson = p.id; applyStep(3, true); });
+    $('people').appendChild(b);
+  });
+  /* dial (step 5) */
+  $('dial').addEventListener('input', function () { applyStep(5, true); });
+
+  /* ---------- static content ---------- */
+  MILESTONES.forEach(function (m) { m.s.forEach(cite); }); // hero citations come first
+  $('timeline').innerHTML = D.TIMELINE.map(function (e) { return '<li' + (e.llm ? ' class="llm"' : '') + '><span class="yr">' + e.y + '</span><span class="what">' + e.t + ph(e.s) + '</span></li>'; }).join('');
+  $('easyYou').innerHTML = D.EASY_YOU.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('');
+  $('easyAI').innerHTML = D.EASY_AI.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('');
+
+  function track(i) {
+    var W = 400, H = 30, x = function (L) { return 8 + (W - 16) * Math.min(L, 4) / 4; }, a = AXES[i].ai;
+    var s = '<svg class="track" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">';
+    s += '<rect class="band" x="' + x(3) + '" y="4" width="' + (x(4) - x(3)) + '" height="' + (H - 8) + '"></rect>';
+    [0, 1, 2, 3, 4].forEach(function (k) { s += '<line class="tick' + (k === 1 ? ' one' : '') + '" x1="' + x(k) + '" x2="' + x(k) + '" y1="5" y2="' + (H - 5) + '"></line>'; });
+    s += '<line class="path" x1="' + x(a[0]) + '" x2="' + x(a[4]) + '" y1="15" y2="15"></line>';
+    s += '<circle class="old" cx="' + x(a[0]) + '" cy="15" r="5"></circle><circle class="now" cx="' + x(a[4]) + '" cy="15" r="6"></circle>';
+    return s + '</svg>';
+  }
+  $('table').innerHTML = AXES.map(function (ax, i) {
+    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : ax.hk) + '</small></span><span class="track-cell">' + track(i) + '</span><span class="chip' + (ax.conf === 'High' ? ' high' : '') + '">' + ax.conf + '</span></summary>' +
+      '<div class="body"><p class="where">' + ax.where + '</p><ul class="ev">' + ax.ev.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('') + '</ul></div></details>';
+  }).join('');
+
+  (function () {
+    var hk = { K: [8, 9], RW: [6, 10], M: [4, 10], R: [0, 7], WM: [2, 4], MS: [0, 0], MR: [4, 4], V: [0, 4], A: [0, 6], S: [3, 3] };
+    var rows = '<tr><th>Ability</th><th>Theirs: GPT-4</th><th>Ours: 2023</th><th>Theirs: GPT-5</th><th>Ours: 2025</th></tr>', t = [0, 0, 0, 0];
+    AXES.filter(function (a) { return !a.extra; }).forEach(function (a) {
+      var h = hk[a.id], o3 = Math.min(a.ai[1], 1) * 10, o5 = Math.min(a.ai[3], 1) * 10;
+      t[0] += h[0]; t[1] += o3; t[2] += h[1]; t[3] += o5;
+      rows += '<tr><td>' + a.name + '</td><td>' + h[0] + '</td><td>' + o3.toFixed(1) + '</td><td>' + h[1] + '</td><td>' + o5.toFixed(1) + '</td></tr>';
+    });
+    $('cmp').innerHTML = rows + '<tr><th>Total</th><th>' + t[0] + '%</th><th>' + Math.round(t[1]) + '%</th><th>' + t[2] + '%</th><th>' + Math.round(t[3]) + '%</th></tr>';
+  })();
+
+  // Number every citation placeholder in page order, then list the sources.
+  document.querySelectorAll('sup.cite[data-s]').forEach(function (s) { s.outerHTML = cites(s.dataset.s.split(' ')); });
+  $('sourceList').innerHTML = srcOrder.map(function (k) { return '<li><a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a></li>'; }).join('');
+
+  applyStep(0, false);
+})();
+</script>
+</body>
+</html>

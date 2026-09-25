@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Browser automation screenshots and logs
+.playwright-mcp/
+
+# Impeccable: keep project config and critique snapshots, ignore per-session live state
+.impeccable/live/*
+!.impeccable/live/config.json
+.impeccable/config.local.json
