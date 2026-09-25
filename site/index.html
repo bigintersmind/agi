@@ -148,7 +148,9 @@
   .play { flex: none; font: 600 13.5px var(--sans); color: var(--ai); background: transparent; border: 1.5px solid var(--ai); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
   .year { font: 600 1.3rem var(--sans); font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: right; }
   input[type="range"] { width: 100%; margin: 0; accent-color: var(--ai); }
-  .ticks { display: flex; justify-content: space-between; font: 400 12.5px var(--sans); color: var(--muted); margin-top: 4px; }
+  .ticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font: 400 12.5px/1.3 var(--sans); color: var(--muted); margin-top: 4px; text-wrap: balance; }
+  .ticks span:nth-child(2) { text-align: center; }
+  .ticks span:last-child { text-align: right; }
   .step .milestone { font-size: 1.02rem; line-height: 1.45; color: var(--muted); margin-top: 10px; min-height: 4.4em; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .chips button { border: 1px solid var(--control-edge); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
@@ -162,7 +164,7 @@
   @media (any-pointer: coarse) {
     .play, .chips button { min-height: 44px; }
     input[type="range"] { height: 44px; }
-    .scoreline a, .axisnote a { padding-block: 10px; }
+    .axisnote a { padding-block: 10px; }
   }
   .dial-wrap { margin-top: 14px; }
 
@@ -205,6 +207,10 @@
   .row .track-cell { padding-inline: 6px; }
   .scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
   .scale span:first-child { transform: none; }
+  .scale span:last-child { transform: translateX(-100%); }
+  /* The hatched band's label needs room beside "Best human"; on a narrow scale the legend above names it instead. */
+  .thead .scale { container-type: inline-size; }
+  @container (max-width: 330px) { .scale span:last-child { display: none; } }
   .row { border-bottom: 1px solid var(--rule); scroll-margin-top: 60px; }
   .row summary { list-style: none; cursor: pointer; padding: 10px 0; }
   .row summary::-webkit-details-marker { display: none; }
@@ -294,7 +300,7 @@
       <div class="step" data-step="0">
         <div class="step-card">
           <h2>How we usually see it</h2>
-          <p>Each spoke is one ability. The amber outline is a capable adult, and the blue shape is the best AI reported at each date. AGI tests stop at the amber line: nothing past it counts. Press play to watch four years of progress.</p>
+          <p>Each spoke is one ability. Blue is the best AI reported at each date. AGI tests ask if AI matches a capable adult (amber) at everything, so nothing past amber counts.</p>
           <div class="time-row">
             <button type="button" class="play" id="play">Play</button>
             <input type="range" id="t" min="0" max="4" step="0.01" value="4" aria-label="Point in time, late 2022 to September 2026">
@@ -307,8 +313,8 @@
       <div class="step" data-step="1">
         <div class="step-card">
           <h2>Take the ceiling off</h2>
-          <p>Same data, with no cap at human level. The rings now climb a ladder of people: capable adult, professional, best human. The hatched outer band is ability no person has.</p>
-          <p>It's hard to appreciate an ability you don't have. So the parts of AI that reach furthest past us are the easiest to discount.</p>
+          <p>Same data, no cap. Each ring is now a rung on a ladder of people: capable adult, professional, best human. The hatched outer band is ability no person has.</p>
+          <p>It's hard to appreciate an ability you don't have, so AI's biggest leads are the easiest to discount.</p>
         </div>
       </div>
 
@@ -322,7 +328,7 @@
       <div class="step" data-step="3">
         <div class="step-card">
           <h2>Nobody is a circle</h2>
-          <p>The capable-adult ring is an average, and nobody is average at everything. Real people have spikes too. Pick one:</p>
+          <p>The capable-adult ring is an average, and nobody is average at everything. Real people have spikes too. Pick a sketch:</p>
           <div class="chips" id="people" role="group" aria-label="Who to compare AI with"></div>
         </div>
       </div>
@@ -330,8 +336,8 @@
       <div class="step" data-step="4">
         <div class="step-card">
           <h2>Flip the ruler</h2>
-          <p>Whoever you measure against looks like a perfect circle. So make AI the ruler instead. The blue circle is AI, and each ring in or out is one rung of the ladder, such as capable adult to professional.</p>
-          <p>Now people turn jagged: far ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
+          <p>Whoever you measure against looks like a perfect circle. So make AI the ruler. It's the blue circle; each ring in or out is one rung.</p>
+          <p>Now people turn jagged: ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
           <p>Neither picture is the true one. They're two different kinds of mind.</p>
         </div>
       </div>
@@ -339,10 +345,10 @@
       <div class="step" data-step="5">
         <div class="step-card">
           <h2>Where it still breaks</h2>
-          <p>A total can hide a fatal flaw. An AI that can't learn on the job fails at its weakest point, however strong it is elsewhere. The thin blue ring is AI's score. How much should weak spots count?</p>
+          <p>A total can hide a fatal flaw: an AI that can't learn on the job fails at its weakest point. The thin blue ring is AI's score. How much should weak spots count?</p>
           <div class="dial-wrap">
             <input type="range" id="dial" min="0" max="2" step="1" value="0" aria-label="How much weak spots count">
-            <div class="ticks"><span>Everything counts</span><span>Balanced</span><span>Weakest link only</span></div>
+            <div class="ticks"><span>Everything counts</span><span>Weak spots count more</span><span>Weakest link only</span></div>
           </div>
         </div>
       </div>
@@ -397,7 +403,7 @@
     <div class="table">
       <div class="thead" aria-hidden="true">
         <span>Ability</span>
-        <span class="scale"><span style="left:0">None</span><span style="left:25%">Capable adult</span><span style="left:50%">Professional</span><span style="left:75%">Best human</span></span>
+        <span class="scale"><span style="left:0">None</span><span style="left:25%">Capable adult</span><span style="left:50%">Professional</span><span style="left:75%">Best human</span><span style="left:100%">Beyond</span></span>
         <span class="conf">Confidence</span>
       </div>
       <div id="table"></div>
@@ -409,14 +415,15 @@
     <div class="methods">
       <ul>
         <li><strong>The scale.</strong> A ladder anchored to people, adapted from Google DeepMind's “Levels of AGI”:<sup class="cite" data-s="levels"></sup> 1 is a capable, well-educated adult, 2 a professional, 3 the best humans alive; beyond 3 is ability no person has. The chart gives the zone inside the capable-adult ring extra room so gaps below human level are as visible as spikes above it.</li>
+        <li><strong>The rungs are ranked, not measured.</strong> Nobody knows whether the step from capable adult to professional is as big as the step from professional to best human. Averaging treats them as equal, so the page gives averages in ladder words rather than exact numbers.</li>
         <li><strong>The abilities.</strong> The ten core abilities are the domains of Hendrycks et al., “A Definition of AGI” (2025).<sup class="cite" data-s="hendrycks"></sup> We didn't choose them, which makes cherry-picking harder. The four extras are ones that framework leaves out: two favoring AI, two favoring people.</li>
         <li><strong>The placements</strong> are our judgment from the evidence above, each with a confidence rating. Reasonable people could move any of them by half a step. “Frontier AI” means the best publicly reported results at each point, across labs. Labs report internal models beyond these, so 2026 is probably an underestimate.</li>
         <li><strong>The people</strong> other than “a capable adult” are illustrative sketches, not measurements. “The best human at everything” describes nobody who has lived.</li>
         <li><strong>The flipped view</strong> draws AI as a circle and places each human ability by how many rungs it sits above or below AI. Same numbers, different ruler.</li>
-        <li><strong>Scores are averages, not areas.</strong> Drawn area grows with the square of the values and changes with axis order.<sup class="cite" data-s="radar"></sup> The dial uses a generalized mean: a plain average, the geometric mean, or the minimum, following Fourati (2025).<sup class="cite" data-s="fourati"></sup></li>
+        <li><strong>Scores are averages, not areas.</strong> Drawn area grows with the square of the values and changes with axis order.<sup class="cite" data-s="radar"></sup> The dial uses a generalized mean, following Fourati (2025):<sup class="cite" data-s="fourati"></sup> “Everything counts” is a plain average, “Weak spots count more” the geometric mean, and “Weakest link only” the minimum.</li>
       </ul>
       <h3 id="vs-published">Our AGI-test view against the published one</h3>
-      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes.</p>
+      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes. The chart gives the capped score in ladder words rather than as a percentage, and on those words the two scorings agree: well below a capable adult in 2023, and below one in 2025.</p>
       <div class="scroll-x"><table class="cmp" id="cmp"></table></div>
     </div>
   </section>
@@ -451,7 +458,7 @@
   function ph(keys) { return keys && keys.length ? '<sup class="cite" data-s="' + keys.join(' ') + '"></sup>' : ''; }
 
   /* ---------- helpers ---------- */
-  var DIAL = [{ p: 1, label: 'Everything counts' }, { p: 0, label: 'Balanced' }, { p: -Infinity, label: 'Weakest link only' }];
+  var DIAL = [{ p: 1, label: 'Everything counts' }, { p: 0, label: 'Weak spots count more' }, { p: -Infinity, label: 'Weakest link only' }];
   function $(id) { return document.getElementById(id); }
   function aiAt(t, i) { t = Math.max(0, Math.min(4, t)); var a = AXES[i].ai, k = Math.min(3, Math.floor(t)), f = t - k; return a[k] + (a[k + 1] - a[k]) * f; }
   function genMean(vals, p) {
@@ -700,12 +707,13 @@
     gDots.style.opacity = flip ? 0 : 1;
 
     // legend
-    var hl = person(state.person).label, onDial = state.step === 5;
+    var hl = person(state.person).label + (state.person === 'adult' ? '' : ' (sketch)'), onDial = state.step === 5;
     $('legend').innerHTML = flip
       ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span>'
       : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (onDial ? '<span class="key"><span class="sw r"></span>AI\'s score</span>' : '') + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
 
-    // score line: ladder words, not ratios, since the ladder is ranked rather than measured
+    // score line: ladder words, not ratios or percentages, since the ladder is ranked rather than measured.
+    // In the capped view that also keeps our scoring and the published one on the same words (see Methods).
     var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
     var p = DIAL[state.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(state.person).label), line;
     var wA = '<span class="n">' + words(sA) + '</span>';
@@ -715,7 +723,7 @@
     gScore.classList.toggle('off', !onDial);
     labels.forEach(function (g, j) { g.classList.toggle('weak', weakest.indexOf(idx[j]) >= 0); });
     if (flip) line = 'Same numbers, different ruler.';
-    else if (cap) line = 'Scored like an AGI test, AI reaches <span class="n">' + Math.round(sA / sH * 100) + '%</span> of a capable adult, <a href="#vs-published">by our count</a>.';
+    else if (cap) line = 'Scored like an AGI test, AI is ' + wA + '.';
     else if (weakest.length) line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.map(function (i) { return lower(AXES[i].name); }).join(' and ') + '.';
     else if (onDial) line = DIAL[state.dial].label + ': AI averages ' + wA + '.';
     else if (state.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';

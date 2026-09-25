@@ -121,7 +121,7 @@
       ] },
     { id: 'M', name: 'Math', lines: ['Math'], hk: 'Mathematical ability', extra: false,
       desc: 'From arithmetic to research mathematics: solving problems and proving things.',
-      ai: [0.3, 0.4, 2.0, 2.9, 3.2], conf: 'High',
+      ai: [0.3, 0.4, 2.0, 2.9, 3.0], conf: 'High',
       where: 'At the level of the best humans in competition math, with a handful of genuine research results.',
       ev: [
         { t: 'Late 2022: AI language models still failed at multi-digit multiplication.', s: ['faith'] },
@@ -183,7 +183,7 @@
     { id: 'A', name: 'Hearing & speech', lines: ['Hearing &', 'speech'], hk: 'Auditory processing', extra: false,
       desc: 'Recognizing speech, sounds, rhythm and music.',
       ai: [0.05, 0.1, 0.45, 0.6, 0.8], conf: 'Low',
-      where: 'Near a capable adult. Our least-researched ability.',
+      where: 'Below a capable adult, and closing in. Our least-researched ability.',
       ev: [
         { t: 'Machine transcription matched professional transcribers on a standard test of recorded phone calls back in 2016–17.', s: ['mssr'] },
         { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 0/10 (it had no audio input) and GPT-5 6/10.', s: ['hendrycks'] },
@@ -229,7 +229,7 @@
       ] },
     { id: 'LP', name: 'Long projects', lines: ['Long', 'projects'], hk: null, extra: true,
       desc: 'Staying reliable over long, messy work that takes days or weeks.',
-      ai: [0.02, 0.05, 0.15, 0.3, 0.5], conf: 'Medium',
+      ai: [0.02, 0.05, 0.15, 0.3, 0.45], conf: 'Medium',
       where: 'Rising fast, but still well below a capable adult on reliability.',
       ev: [
         { t: 'METR, an AI evaluation group, measures how long a software task takes a skilled person. It then asks how long a task AI can finish half the time: about 4 minutes for GPT-4 (2023), 39 minutes for OpenAI’s o1 (late 2024), 5 hours for Claude Opus 4.5 (late 2025) and about 17 hours for Claude Mythos Preview (2026). At 80% success, the latest figure drops to about 3 hours.', s: ['metr'] },

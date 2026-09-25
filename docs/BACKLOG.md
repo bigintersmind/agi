@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-24, after the polish pass. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after the second clarify pass. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -13,6 +13,13 @@ What Ivan agreed after the critique:
 - Fix all five priority issues.
 - **Stay within the current look.** Fix function, clarity and accessibility; don't restyle.
 - Nothing is off-limits, and copy changes don't need sign-off.
+
+The second critique scored 28/40 ("Good"; heuristic 9 now counts, so the scale differs from the first). The report is `.impeccable/critique/2026-09-25T03-54-11Z__site-index-html.md`. It found no P0 issues and three P1s:
+1. The first number, "84%", was our generous re-scoring, and its unit changed at step 1. **Done in clarify (second pass).**
+2. The aha is never shown as a picture. **Open; see Next.**
+3. Holes a skeptic would find: Math drawn beyond any human against text saying "at the level of the best humans", two smaller mismatches between numbers and words, presets not labelled as sketches on the chart, and no Methods line on averaging a ranked ladder. **Done in clarify (second pass).**
+
+The snapshot stays open until P1 #2 and the P2s are done.
 
 ## Done
 
@@ -128,23 +135,74 @@ What Ivan agreed after the critique:
     - No sideways scroll at 360.
     - The detector shows only the 7 known false positives.
 
+- **Clarify, second pass.** It took on critique P1s #1 and #3. Ivan made the three factual calls.
+  - **Step 0's score line** gives ladder words, like every later step: "Scored like an AGI test, AI is below a capable adult." Our 84% and its "by our count" link are gone.
+    - During Play the line reads "well below" for late 2022 and 2023, then "below".
+    - The unit no longer changes at step 1, so the jump shows: from "below a capable adult" with the cap to "a little below professional level" without it.
+    - Methods says the two scorings agree on these words: well below a capable adult in 2023 (27% theirs, 39% ours) and below one in 2025 (57%, 69%).
+  - **Data (`data.js`):**
+    - Math in Sept 2026 is 3.2 → 3.0. It now reads "about the best humans", matching its text and the table's screen-reader words, and ties the best-mathematician sketch.
+    - Long projects is 0.5 → 0.45, which reads "well below", as its text says.
+    - Hearing's text is now "Below a capable adult, and closing in."
+    - No score line changed its words. The "Weak spots count more" average moved from 1.15 to 1.135, which still reads "about a capable adult".
+  - **The presets are sketches** in three places: "(sketch)" in the chart legend for every person except the capable adult, "Pick a sketch:" in step 3, and Methods, as before.
+  - **Methods:**
+    - A new item, "The rungs are ranked, not measured": averaging treats the steps as equal, which is why the page gives averages in words.
+    - The dial item names which mean each setting uses.
+  - **Terms explained where they're first used:**
+    - Step 0 defines AGI tests: they "ask if AI matches a capable adult (amber) at everything".
+    - Step 1 introduces "rung", so step 4 no longer needs "such as capable adult to professional".
+    - The dial's middle setting, "Balanced", is now "Weak spots count more". The tick labels sit in three columns, so the middle one is centred under the slider and wraps on phones.
+  - **Step 4:** people lead AI by less than one rung, so they're "ahead on learning and physical skill", not "far ahead".
+  - **Evidence table:** the pinned header labels the hatched band "Beyond" wherever the scale is wider than 330px. At 360 and 768 it's hidden, and the legend above names the band.
+  - **Shorter cards on phones.** At 390×664 the steps measure, before → after (px):
+
+    | Step | Before | After | Room |
+    |---|---|---|---|
+    | 0 | 353 | 300 | 278 |
+    | 1 | 262 | 262 | 258 |
+    | 3 | 268 | 268 | 238 |
+    | 4 | 352 | 299 | 299 |
+    | 5 | 253 | 244 | 258 |
+
+    "Press play to watch four years of progress" is cut, because the Play button sits beside it.
+  - **Checked:**
+    - 1440×900, 768×1024, 390×664 and 360×640.
+    - Every step's score line and legend, all three dial settings, and a full Play run: no console errors, and no sideways scroll.
+    - The detector shows only the 7 known false positives.
+
 ## Next, in order
 
-### 1. Re-run `/impeccable critique site/index.html`
-- Compare with the first score, 23/36.
-- Things the first critique raised that no pass has taken on yet:
-  - No skip link or jump links to the evidence, methods and sources (heuristic 7).
-  - The four-number stat grid in "The strongest objection" is a generic pattern (the design floor's "hero-metric template").
+### 1. `/impeccable shape`: a closing picture of the two minds (critique P1 #2)
+- The pinned story ends on "Weakest link only: well below a capable adult", and the thesis arrives only as text, after the objection's stat row.
+- The critique suggests a final pinned step or closing figure, "Two jagged minds": AI and a real person side by side, the dial on "Weak spots count more", and the aha sentence set large.
+- After step 5 the page falls back to generic parts: the dotted timeline, two lists, the four-number stat grid (the design floor's "hero-metric template") and a closing that is all prose. The critique's question: could they use the chart's own language?
 
-### 2. Phone step cards (carried over from polish)
-- At 390×664 the pinned figure is 385px, leaving about 279px. The step 0 card is 353px and step 4 is 352px. At 360×640 step 1 (315px) is over too.
-- Both need copy trimmed, or a shorter pinned caption on phones. Some options:
-  - Step 4: "such as capable adult to professional" repeats step 1's ladder.
-  - Step 0: "Press play to watch four years of progress" sits next to the Play button.
-  - Hide "Pick an ability to see its evidence" on phones until an ability is tapped. It saves about 23px but loses the hint.
+### 2. `/impeccable animate`: spokes in step 2 (critique P2 #4)
+- `draw()` skips the tween when the number of abilities changes, so all ten spokes jump to new angles and the four extras appear side by side.
+- Animate the new spokes in from zero, or spread out or flash the extras.
+
+### 3. `/impeccable adapt`: phones (critique P2 #5, plus what's left from polish)
+- Tapping a chip made the page jump 47px, because the pinned figure grows when the score line wraps. Reserve the caption's height on phones.
+- The first phone screen has no instruction: at 390×664, the step 0 card starts at 600px and Play at 824px.
+- Step cards against the room under the chart at 390×664, after the second clarify pass (card/room, px): step 0 300/278, step 1 262/258, step 3 268/238. Steps 2, 4 and 5 fit. At 360×640, steps 0–4 are over; step 5 fits.
+- Hiding "Pick an ability to see its evidence" on phones until an ability is tapped would save about 23px but lose the hint.
 - A card that's too tall still works: it scrolls through under the chart as it's read.
 
+### 4. Smaller items from the critiques, for a polish pass
+- No skip link or jump links to the evidence, methods and sources (heuristic 7). The 10–14 chart buttons come before Play in tab order, and arrow keys don't move between abilities.
+- The hatched "beyond any human" band is hard to see (0.2 opacity), although step 1's text points to it.
+- Scrubbing the time slider draws in-between shapes but labels them with the rounded year.
+- Source numbers jump from [44] to [75] in Methods, because the collapsed table rows are numbered first.
+- "Low" confidence is a quiet grey chip, while "High" is blue.
+- Citation numbers are 9.5–9.9px (the detector's `undersized-ui-text`). The Methods list runs about 86 characters a line and the fine print about 98; 62ch would fix both.
+
 ## Decisions waiting on Ivan
+
+Decided 2026-09-25, in the second clarify pass:
+- **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
+- **Math placement** in Sept 2026: 3.2 → 3.0 ("about the best humans"), matching the text and research note 01 §1.3.
+- **Mismatches between numbers and words:** each goes to the reading that flatters AI less. Long projects 0.5 → 0.45, so it reads "well below" as written. Hearing's text changed from "Near a capable adult" to "Below a capable adult, and closing in", and its 0.8 is unchanged.
 
 1. ~~**Dial treatment.**~~ Decided 2026-09-24: circles, with a ring for AI only. Built; see Done.
 2. **Nine factual flags from the `data.js` pass.** They need a fact-check, not a rewrite:
@@ -172,7 +230,7 @@ What Ivan agreed after the critique:
 These are worth deciding before or during polish. None of them is scheduled yet.
 - Should the first viewport teach the ladder (capable adult → professional → best human → beyond) before any AI shape appears?
 - "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reaches 56% of it)?
-- Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) and then show where our scoring differs, instead of opening with our own 84%?
+- ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on.
 - The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?
 - If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?
 
