@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-24, after building the dial circles. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-24, after the evidence table layout. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -41,7 +41,7 @@ What Ivan agreed after the critique:
   - **Side effect on desktop:** the chart is about 14% larger (plot 338 → 387px at 1440×900), because the old viewBox had unused margin.
   - **Checked** in Chromium emulation at 390×664, 360×640, 844×390, 768×1024, 1000×700 and 1440×900. Not yet tested on a real iPhone or Android phone.
 
-- **Dial circles (step 5).** Planned in `/impeccable shape`.
+- **Dial circles, step 5 (`1045e3c`).** Planned in `/impeccable shape`.
   - **The ring:**
     - A thin blue ring shows AI's score, at radius `R * rmap(genMean(values, p))`.
     - It has a halo in the background colour, so it breaks the lines it crosses.
@@ -60,21 +60,24 @@ What Ivan agreed after the critique:
     - Weakest link only: 15 / 8px.
   - **Checked** at 1440×900 light and dark, 390×664, and rotation to 844×390 and back. Also checked scrolling back to step 4 and reduced motion.
 
+- **Evidence table layout ("Every ability, without the radar").**
+  - **Shared columns:** the rows and a new header use the same fixed columns: name 14.5rem, track, confidence 5.75rem, and a chevron.
+  - **Tracks:** `track()` draws in percentages of its cell, with no viewBox, so the dots stay round. Ticks now line up exactly from row to row (0px spread, down from 12px) and with the scale labels (0px off, down from as much as 361px off).
+  - **Pinned header:**
+    - The ladder scale moved from below the table into a header row that stays pinned while the rows scroll: None, Capable adult, Professional, Best human.
+    - The header also names the "Ability" and "Confidence" columns.
+    - On phones only the scale stays pinned, and the column names scroll away above it.
+  - **Legend:** the orange-tick key became a hatched "Beyond any human" key, because the header now labels the capable-adult tick.
+  - **Open rows:**
+    - A drawn chevron shows that a row opens, and points up when it's open.
+    - The evidence hangs under the track column on desktop, capped at 68ch. It was 145–165 characters per line.
+    - More space between the lines of the lead sentence, and wider gaps between bullets.
+  - **Name column:** no row wraps now. Three subtitles used to wrap on desktop.
+  - **Checked** at 1440×900, 768×1024, 390×664, and 360×640 in dark mode. No overflow, and "Evidence ↓" lands the row just below the pinned header. The narrowest scale-label gap is 6px, at 768 and 360.
+
 ## Next, in order
 
-### 1. `/impeccable layout`: evidence table ("Every ability, without the radar")
-- **Tick positions shift up to 12px from row to row.**
-  - The cause: each `<summary>` is its own grid with an auto-width chip column, and the track SVG is capped at `max-height: 34px`, so it shrinks and centres in its cell.
-  - The fix: use fixed columns (e.g. `11rem 1fr 6.5rem`) and let the track fill its cell (`preserveAspectRatio="none"` plus `vector-effect: non-scaling-stroke`).
-- **The scale labels don't line up with the ticks.** `.track-scale` sits only below the table and uses `space-between`. Put it at the top and position it with the same `x()` function as `track()`.
-- The evidence bullets and `.where` lines run about 146–149 characters per line. Cap them at about 70ch.
-- Long subtitles wrap to three lines in the name column (e.g. "AGI test: On-the-spot reasoning").
-- **Found in adapt:**
-  - On a phone in Safari (390×664) the pinned chart takes about 380–400px, leaving about 260–290px for step text.
-  - The step 0 card (342px) and step 4 card (373px) are taller than that, so they scroll through as they're read.
-  - Workable, but a shorter figure caption on phones, or tighter step copy, would let each card sit whole under the chart.
-
-### 2. `/impeccable harden`: accessibility and robustness
+### 1. `/impeccable harden`: accessibility and robustness
 - **The table's tracks are `aria-hidden` with no text equivalent.** Add visually hidden text to each row, e.g. "Late 2022: well below a capable adult. Sept 2026: about the best humans." PLAN.md commits to this table as the non-radar version of the data.
 - **Selecting an axis announces nothing.** `#axisnote` isn't a live region, and the axis buttons have no `aria-pressed`/`aria-expanded`.
 - **`#scoreline` (`aria-live="polite"`, about line 208) is rewritten every animation frame during Play.** Announce only when the year snaps.
@@ -84,8 +87,9 @@ What Ivan agreed after the critique:
   - Chip borders (`--rule` on `--bg`) are 1.39:1; they need 3:1.
 - There's no `<noscript>`. The chart, timeline, pairs, table and sources are all script-rendered.
 - The "Evidence ↓" link jumps about 7,700px to the table row, with no way back to the chart.
+- **Citation links are narrow tap targets:** 15–22px wide. Neighbours like [5][4] touch with no gap, because `sup.cite a` pads only the outer edges. This was found in the layout pass.
 
-### 3. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
+### 2. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
 - **The six section labels above headings** ("THE STRONGEST OBJECTION" and the rest) are a flat ban on the design skill's quality floor. Folding them into the headings changes the look, so Ivan needs to agree (see below).
 - **`blockquote.pull` has a 3px coloured left border** (about line 134). The quality floor bans coloured left borders over 1px. Replace it within the current look.
 - Where the amber and blue fills overlap in the capped view they turn a muddy mauve.
@@ -93,6 +97,10 @@ What Ivan agreed after the critique:
 - The Methods table's tabular numerals render with wide gaps ("10 . 0").
 - The score line reads "the best human at everything averages about the best humans", which is circular.
 - `favicon.ico` returns a 404.
+- **Phone step cards (carried over from adapt):**
+  - On a phone in Safari (390×664) the pinned chart takes about 380–400px, leaving about 260–290px for step text.
+  - The step 0 card (342px) and step 4 card (373px) are taller than that, so they scroll through as they're read. Step 5 is one line taller now, with the ring sentence.
+  - A shorter figure caption on phones, or tighter step copy, would let each card sit whole under the chart.
 
 ## Decisions waiting on Ivan
 
