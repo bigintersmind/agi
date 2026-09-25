@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.remove('no-js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Two jagged minds</title>
 <meta name="description" content="Humans and AI are both jagged. Measure the whole shape of what each can do, not just where AI falls short of us, and the picture changes.">
@@ -13,6 +14,7 @@
     --bg: #E9EDF2; --panel: #F6F8FA; --ink: #162033; --muted: #55607A; --rule: #C4CBD8;
     --human: #A35F00; --human-fill: rgba(214, 138, 20, 0.26);
     --ai: #2A45CF; --ai-fill: rgba(42, 69, 207, 0.18); --ai-soft: rgba(42, 69, 207, 0.09);
+    --on-human: #FFFFFF; --control-edge: #7A8499;
     --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
     --sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
     color-scheme: light;
@@ -22,6 +24,7 @@
       --bg: #121928; --panel: #1A2235; --ink: #E6E9F1; --muted: #9AA3B9; --rule: #2F3A52;
       --human: #F2A93E; --human-fill: rgba(242, 169, 62, 0.24);
       --ai: #8398FF; --ai-fill: rgba(131, 152, 255, 0.22); --ai-soft: rgba(131, 152, 255, 0.11);
+      --on-human: #121928; --control-edge: #64708B;
       color-scheme: dark;
     }
   }
@@ -29,6 +32,7 @@
     --bg: #121928; --panel: #1A2235; --ink: #E6E9F1; --muted: #9AA3B9; --rule: #2F3A52;
     --human: #F2A93E; --human-fill: rgba(242, 169, 62, 0.24);
     --ai: #8398FF; --ai-fill: rgba(131, 152, 255, 0.22); --ai-soft: rgba(131, 152, 255, 0.11);
+    --on-human: #121928; --control-edge: #64708B;
     color-scheme: dark;
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -49,10 +53,12 @@
   .eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
   .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
   sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
-  /* Citation numbers are tiny, so each link's tap area reaches past its glyphs without moving the text. */
-  sup.cite a { text-decoration: none; padding-block: 12px; }
-  sup.cite a:first-child { padding-left: 4px; margin-left: -4px; }
-  sup.cite a:last-child { padding-right: 4px; margin-right: -4px; }
+  /* Citation numbers are tiny, so each link's tap area reaches past its glyphs without moving the text,
+     and neighbours like [5][4] get a hairline of space between them. */
+  sup.cite a { text-decoration: none; padding: 12px 4px; margin-inline: -4px; }
+  sup.cite a + a { margin-left: -2px; }
+  /* Visually hidden, still read by screen readers. */
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   section { margin-top: 88px; }
 
   /* ---------- scrollytelling ---------- */
@@ -112,6 +118,7 @@
   .axis { cursor: pointer; outline: none; }
   .axis text { font: 500 var(--axis-fs, 13.5px) var(--sans); fill: var(--ink); }
   .axis .hit { fill: transparent; }
+  .axis:focus-visible .hit { stroke: var(--ai); stroke-width: calc(var(--u, 1) * 2px); }
   .axis.extra text { fill: var(--muted); font-style: italic; }
   .axis:hover text, .axis:focus-visible text { fill: var(--ai); }
   /* At "Weakest link only", the abilities that set the score turn blue as the ring reaches them. */
@@ -139,8 +146,9 @@
   .ticks { display: flex; justify-content: space-between; font: 400 12.5px var(--sans); color: var(--muted); margin-top: 4px; }
   .milestone { font-size: 1.02rem !important; line-height: 1.45; color: var(--muted); margin-top: 10px !important; min-height: 4.4em; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .chips button { border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
-  .chips button[aria-pressed="true"] { background: var(--human); border-color: var(--human); color: var(--bg); }
+  .chips button { border: 1px solid var(--control-edge); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: var(--human); border-color: var(--human); color: var(--on-human); }
+  @media (forced-colors: active) { .chips button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; } }
   /* Touch screens: controls get finger-sized targets. */
   @media (any-pointer: coarse) {
     .play, .chips button { min-height: 44px; }
@@ -203,6 +211,8 @@
   .ev { margin: 10px 0 0; padding-left: 18px; font: 400 14.5px/1.55 var(--sans); }
   .ev li { margin-bottom: 8px; }
   .ev li:last-child { margin-bottom: 0; }
+  .back { display: block; margin-top: 6px; padding: 10px 0; font: 500 14px var(--sans); color: var(--ai); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .back[hidden] { display: none; }
   @media (max-width: 560px) {
     .thead, .row summary { grid-template-columns: minmax(0, 1fr) auto 0.75rem; column-gap: 12px; }
     .thead .scale, .row summary .track-cell { grid-column: 1 / -1; grid-row: 2; }
@@ -238,6 +248,12 @@
   .sources { font: 400 13.5px/1.5 var(--sans); padding-left: 1.8em; }
   @media (min-width: 900px) { .sources { columns: 2; column-gap: 40px; } }
   .sources li { break-inside: avoid; margin-bottom: 4px; color: var(--muted); }
+  /* Without JavaScript, or when data.js fails, a note stands in for the chart and the dead controls go. */
+  .fallback { display: none; margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; font: 400 15px/1.5 var(--sans); }
+  .no-js .fallback { display: block; }
+  .no-js #radar, .no-js figcaption, .no-js .time-row, .no-js .chips, .no-js .dial-wrap, .no-js .table-legend, .no-js #evidence .table { display: none; }
+  .no-js .sticky { position: static; }
+  .no-js .step .step-card { opacity: 1; }
   .fine { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--rule); font: 400 13px/1.55 var(--sans); color: var(--muted); max-width: 80ch; }
 </style>
 </head>
@@ -251,11 +267,13 @@
 
   <div class="scrolly">
     <figure class="sticky">
-      <svg id="radar" viewBox="0 0 560 520" role="img" aria-labelledby="radarTitle" aria-describedby="radarDesc"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a ladder anchored to people</title><desc id="radarDesc">Each spoke is one ability. Rings mark a capable adult, a professional and the best humans; the hatched outer band is ability beyond any human. The same data is listed in the table “Every ability, without the radar” further down.</desc></svg>
+      <p class="fallback" id="fallback">The chart, the evidence table and the source list need JavaScript, which isn't running in this browser. The text still makes the argument on its own.</p>
+      <svg id="radar" viewBox="0 0 560 520" role="group" aria-labelledby="radarTitle" aria-describedby="radarDesc"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a ladder anchored to people</title><desc id="radarDesc">Each spoke is one ability. Rings mark a capable adult, a professional and the best humans; the hatched outer band is ability beyond any human. The same data is listed in the table “Every ability, without the radar” further down.</desc></svg>
       <figcaption>
         <div class="legend" id="legend"></div>
-        <p class="scoreline" id="scoreline" aria-live="polite"></p>
-        <p class="axisnote" id="axisnote"></p>
+        <p class="scoreline" id="scoreline"></p>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+        <p class="axisnote" id="axisnote" aria-live="polite"></p>
       </figcaption>
     </figure>
 
@@ -413,6 +431,12 @@
 <script>
 (function () {
   'use strict';
+  // If data.js didn't load, show the fallback note rather than an empty chart and table.
+  if (!window.TJM) {
+    document.documentElement.classList.add('no-js');
+    document.getElementById('fallback').textContent = "The chart, the evidence table and the source list didn't load. Reload the page to try again.";
+    return;
+  }
   var D = window.TJM, SRC = D.SRC, AXES = D.AXES, PEOPLE = D.PEOPLE, YEARS = D.YEARS, MILESTONES = D.MILESTONES;
 
   /* ---------- citations: numbered in order of first appearance ---------- */
@@ -428,7 +452,7 @@
   /* ---------- helpers ---------- */
   var DIAL = [{ p: 1, label: 'Everything counts' }, { p: 0, label: 'Balanced' }, { p: -Infinity, label: 'Weakest link only' }];
   function $(id) { return document.getElementById(id); }
-  function aiAt(t, i) { var a = AXES[i].ai, k = Math.min(3, Math.floor(t)), f = t - k; return a[k] + (a[k + 1] - a[k]) * f; }
+  function aiAt(t, i) { t = Math.max(0, Math.min(4, t)); var a = AXES[i].ai, k = Math.min(3, Math.floor(t)), f = t - k; return a[k] + (a[k + 1] - a[k]) * f; }
   function genMean(vals, p) {
     var v = vals.map(function (x) { return Math.max(x, 0.02); }), n = v.length;
     if (p === -Infinity) return Math.min.apply(null, v);
@@ -479,14 +503,14 @@
   el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
   el('clipPath', { id: 'chartClip' }, defs).appendChild(document.createElementNS(NS, 'circle'));
   var clipC = svg.querySelector('#chartClip circle'); clipC.setAttribute('cx', CX); clipC.setAttribute('cy', CY); clipC.setAttribute('r', R + 1.5);
-  var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)' });
+  var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)', 'aria-hidden': 'true' });
   // Ring labels are hidden from screen readers; the SVG's <desc> names the ladder instead.
-  var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', {});
-  var humanPoly = el('polygon', { 'class': 'human' }), aiPoly = el('polygon', { 'class': 'ai' });
+  var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', { 'aria-hidden': 'true' });
+  var humanPoly = el('polygon', { 'class': 'human', 'aria-hidden': 'true' }), aiPoly = el('polygon', { 'class': 'ai', 'aria-hidden': 'true' });
   // The score ring sits under the dots, so at "Weakest link only" the lowest points rest on it.
   var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
   var scoreRings = ['halo', 'edge'].map(function (c) { return el('circle', { cx: CX, cy: CY, r: 0, 'class': c }, gScore); });
-  var gDots = el('g', {}), gLabels = el('g', {});
+  var gDots = el('g', { 'aria-hidden': 'true' }), gLabels = el('g', {});
   // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
   var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
   svg.insertBefore(gRingLbl, gFlipLbl);
@@ -577,8 +601,8 @@
       boxes.push(b);
       // A transparent box behind each label makes a tap target of at least 44px.
       var w = Math.max(b.width + 12 * u, 44 * u), h = Math.max(b.height + 12 * u, 44 * u);
-      g.insertBefore(el('rect', { x: (b.x + (b.width - w) / 2).toFixed(1), y: (b.y + (b.height - h) / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), 'class': 'hit' }, g), tx);
-      g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details');
+      g.insertBefore(el('rect', { x: (b.x + (b.width - w) / 2).toFixed(1), y: (b.y + (b.height - h) / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: (6 * u).toFixed(1), 'class': 'hit' }, g), tx);
+      g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details'); g.setAttribute('aria-pressed', 'false');
       function pick() { state.sel = state.sel === i ? -1 : i; paintSel(); }
       g.addEventListener('click', pick);
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
@@ -687,7 +711,8 @@
     else if (state.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';
     else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
     else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
-    $('scoreline').innerHTML = line;
+    if (line !== shownLine) { shownLine = line; $('scoreline').innerHTML = line; }
+    announce(line);
 
     // hero time readout
     var snap = Math.round(state.heroT);
@@ -700,18 +725,49 @@
     paintSel();
   }
 
+  // Screen readers hear the score line from a quiet copy (#announce), and only when it changes. In step 0 the
+  // time moves continuously, so it speaks once per year, with the year, instead of every frame.
+  var shownLine = '', saidKey = '', booted = false;
+  function announce(line) {
+    if (!booted) return;
+    var yr = state.step !== 0 ? -1 : (playing ? Math.floor(state.heroT + 1e-9) : Math.round(state.heroT));
+    var text = (yr >= 0 ? YEARS[yr] + '. ' : '') + line.replace(/<[^>]+>/g, '');
+    var key = yr >= 0 ? '0/' + yr : text;
+    if (key === saidKey) return;
+    saidKey = key;
+    $('announce').textContent = text;
+  }
+
+  var noteHTML = '';
+  function setNote(html) { if (html !== noteHTML) { noteHTML = html; $('axisnote').innerHTML = html; } }
   function paintSel() {
-    var idx = activeIdx(), note = $('axisnote');
+    var idx = activeIdx();
     if (state.sel >= 0 && idx.indexOf(state.sel) < 0) state.sel = -1;
     spokes.forEach(function (s, j) { s.classList.toggle('sel', idx[j] === state.sel); });
-    labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); });
-    if (state.sel < 0) { note.textContent = 'Pick an ability to see its evidence.'; return; }
-    var ax = AXES[state.sel], v = aiAt(state.t, state.sel);
-    note.innerHTML = '<strong>' + ax.name + '.</strong> ' + (state.t >= 3.99 ? ax.where : YEARS[Math.round(state.t)] + ': AI ' + words(v) + '.') + ' <a href="#row-' + ax.id + '" data-open="' + ax.id + '">Evidence ↓</a>';
+    labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); g.setAttribute('aria-pressed', idx[j] === state.sel ? 'true' : 'false'); });
+    if (state.sel < 0) { setNote('Pick an ability to see its evidence.'); return; }
+    var ax = AXES[state.sel], snap = Math.round(state.t);
+    setNote('<strong>' + ax.name + '.</strong> ' + (snap === 4 ? ax.where : YEARS[snap] + ': AI ' + words(aiAt(snap, state.sel)) + '.') + ' <a href="#row-' + ax.id + '" data-open="' + ax.id + '">Evidence ↓</a>');
   }
+  // "Evidence ↓" jumps far down the page, so the row it opens offers a way back to where the reader was.
+  var backTo = null;
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-open]');
-    if (a) { var d = $('row-' + a.dataset.open); if (d) d.open = true; }
+    var a = e.target.closest && e.target.closest('a[data-open]'), b = e.target.closest && e.target.closest('.back');
+    if (a) {
+      var d = $('row-' + a.dataset.open); if (!d) return;
+      d.open = true;
+      backTo = { y: window.scrollY, sel: state.sel };
+      document.querySelectorAll('.row .back').forEach(function (x) { x.hidden = true; });
+      d.querySelector('.back').hidden = false;
+      setTimeout(function () { d.querySelector('summary').focus({ preventScroll: true }); }, 0);
+    }
+    if (b && backTo) {
+      window.scrollTo(0, backTo.y);
+      b.hidden = true;
+      var j = activeIdx().indexOf(backTo.sel);
+      if (j >= 0 && labels[j]) labels[j].focus({ preventScroll: true });
+      backTo = null;
+    }
   });
 
   /* ---------- steps ---------- */
@@ -753,7 +809,7 @@
   $t.addEventListener('input', function () { stopPlay(); state.heroT = parseFloat($t.value); if (state.step !== 0) applyStep(0, false); else { state.t = state.heroT; render(false); } });
   function stopPlay() { playing = false; if (raf) cancelAnimationFrame(raf); if (timer) clearTimeout(timer); raf = timer = null; $play.textContent = 'Play'; }
   function tick(now) {
-    state.heroT = Math.min(4, state.heroT + (now - last) / 1500); last = now;
+    state.heroT = Math.min(4, state.heroT + Math.max(0, now - last) / 1500); last = now;
     state.t = state.heroT; $t.value = state.heroT; render(false);
     if (state.heroT >= 4) { stopPlay(); return; }
     raf = requestAnimationFrame(tick);
@@ -797,9 +853,11 @@
     s += '<circle class="old" cx="' + x(a[0]) + '" cy="15" r="5"></circle><circle class="now" cx="' + x(a[4]) + '" cy="15" r="6"></circle>';
     return s + '</svg>';
   }
+  // The track's two dots, in words, for screen readers.
+  function said(k, v) { return YEARS[k].replace('Sept', 'September') + ': ' + words(v) + '.'; }
   $('table').innerHTML = AXES.map(function (ax, i) {
-    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : 'AGI test: ' + ax.hk) + '</small></span><span class="track-cell">' + track(i) + '</span><span class="chip' + (ax.conf === 'High' ? ' high' : '') + '">' + ax.conf + '</span></summary>' +
-      '<div class="body"><p class="where">' + ax.where + '</p><ul class="ev">' + ax.ev.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('') + '</ul></div></details>';
+    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : 'AGI test: ' + ax.hk) + '</small></span><span class="track-cell">' + track(i) + '<span class="sr-only">' + said(0, ax.ai[0]) + ' ' + said(4, ax.ai[4]) + '</span></span><span class="chip' + (ax.conf === 'High' ? ' high' : '') + '"><span class="sr-only">Confidence: </span>' + ax.conf + '</span></summary>' +
+      '<div class="body"><p class="where">' + ax.where + '</p><ul class="ev">' + ax.ev.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('') + '</ul><button type="button" class="back" hidden>Back to the chart ↑</button></div></details>';
   }).join('');
 
   (function () {
@@ -820,6 +878,7 @@
   fitChart();
   watchSteps();
   applyStep(0, false);
+  booted = true;
 })();
 </script>
 </body>

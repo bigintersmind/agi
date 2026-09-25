@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-24, after the evidence table layout. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-24, after the harden pass. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -75,21 +75,36 @@ What Ivan agreed after the critique:
   - **Name column:** no row wraps now. Three subtitles used to wrap on desktop.
   - **Checked** at 1440×900, 768×1024, 390×664, and 360×640 in dark mode. No overflow, and "Evidence ↓" lands the row just below the pinned header. The narrowest scale-label gap is 6px, at 768 and 360.
 
+- **Harden (accessibility and robustness).**
+  - **Screen readers:**
+    - The chart SVG is now a labelled group rather than an image, so its ability buttons are exposed. Its decorative layers are `aria-hidden`.
+    - The ability buttons report `aria-pressed`. `#axisnote` is a polite live region that's written only when its text changes, and it now gives the snapped year's placement, so it changes once per year during Play.
+    - `#scoreline` is no longer live. A hidden copy (`#announce`) speaks it when it changes. In step 0 that's once per year, with the year, so Play gives five announcements instead of one every frame.
+    - Each table row reads its track in words, e.g. "Late 2022: well below a capable adult. September 2026: beyond any human.", then "Confidence: High".
+  - **Contrast:**
+    - Pressed chip text uses `--on-human` (white in light mode): 5.0:1, up from 4.26:1.
+    - Chip edges use `--control-edge`: 3.2:1 on the page, up from 1.39:1.
+    - In forced colours (Windows high contrast), the pressed chip keeps a Highlight fill.
+  - **Keyboard:** the chart's ability labels show a focus ring around their tap target.
+  - **Getting back from evidence:**
+    - "Evidence ↓" now moves focus to the opened row.
+    - That row shows "Back to the chart ↑", which returns to the same scroll position and focuses the ability again.
+  - **Citations:** adjacent links like [5][4] now have 2px between them, and each tap area is about 26×38px.
+  - **Without JavaScript:**
+    - `<html class="no-js">` is cleared by an inline script in `<head>`.
+    - Without it, a note stands in for the chart, and the controls, empty legends and table are hidden.
+    - The pinned figure stops pinning, and the steps show at full opacity.
+    - If `data.js` fails to load, the same note appears with a "Reload the page" message.
+  - **Fixed along the way:** the first Play frame could land a hair before late 2022 and draw `NaN` (console errors). The time step and `aiAt()` now clamp.
+  - **Checked:**
+    - 1440×900 and 390×664, plus a 720×450 window to stand in for 200% zoom (no overflow).
+    - JavaScript off, `data.js` returning 404, and forced colours.
+    - Two Play runs.
+    - Not yet tested with a real screen reader (VoiceOver or NVDA).
+
 ## Next, in order
 
-### 1. `/impeccable harden`: accessibility and robustness
-- **The table's tracks are `aria-hidden` with no text equivalent.** Add visually hidden text to each row, e.g. "Late 2022: well below a capable adult. Sept 2026: about the best humans." PLAN.md commits to this table as the non-radar version of the data.
-- **Selecting an axis announces nothing.** `#axisnote` isn't a live region, and the axis buttons have no `aria-pressed`/`aria-expanded`.
-- **`#scoreline` (`aria-live="polite"`, about line 208) is rewritten every animation frame during Play.** Announce only when the year snaps.
-- The axis buttons sit inside an SVG with `role="img"`. Check how screen readers expose them.
-- **Contrast failures:**
-  - Pressed chip text (`--bg` on `--human`, about line 124) is 4.26:1; it needs 4.5:1.
-  - Chip borders (`--rule` on `--bg`) are 1.39:1; they need 3:1.
-- There's no `<noscript>`. The chart, timeline, pairs, table and sources are all script-rendered.
-- The "Evidence ↓" link jumps about 7,700px to the table row, with no way back to the chart.
-- **Citation links are narrow tap targets:** 15–22px wide. Neighbours like [5][4] touch with no gap, because `sup.cite a` pads only the outer edges. This was found in the layout pass.
-
-### 2. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
+### 1. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
 - **The six section labels above headings** ("THE STRONGEST OBJECTION" and the rest) are a flat ban on the design skill's quality floor. Folding them into the headings changes the look, so Ivan needs to agree (see below).
 - **`blockquote.pull` has a 3px coloured left border** (about line 134). The quality floor bans coloured left borders over 1px. Replace it within the current look.
 - Where the amber and blue fills overlap in the capped view they turn a muddy mauve.
