@@ -44,6 +44,7 @@
   h2 { font-weight: 600; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; text-wrap: balance; }
   h3 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 6px; }
   .lede { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0; }
+  .byline { font: 500 14px/1.4 var(--sans); color: var(--muted); margin: 14px 0 0; }
   .eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
   .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
   sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
@@ -90,7 +91,7 @@
   .beyond-line { stroke: var(--ai); stroke-width: 1; opacity: 0.2; }
   .spoke { stroke: var(--rule); stroke-width: 1; }
   .spoke.sel { stroke: var(--ink); stroke-width: 1.5; }
-  .ringlbl { font: 500 10.5px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+  .ringlbl { font: 500 12px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; stroke-linejoin: round; }
   .human { fill: var(--human-fill); stroke: var(--human); stroke-width: 2.25; stroke-linejoin: round; }
   .ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: 2.25; stroke-linejoin: round; }
   .dot { fill: var(--ai); transition: opacity 0.3s; }
@@ -196,11 +197,12 @@
   <header>
     <h1>Two jagged minds</h1>
     <p class="lede">We keep asking whether AI can do everything we can. That question hides most of what it can do.</p>
+    <p class="byline">By Ivan Lay · Evidence as of September 2026</p>
   </header>
 
   <div class="scrolly">
     <figure class="sticky">
-      <svg id="radar" viewBox="0 0 560 520" role="img" aria-labelledby="radarTitle"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a scale anchored to people</title></svg>
+      <svg id="radar" viewBox="0 0 560 520" role="img" aria-labelledby="radarTitle" aria-describedby="radarDesc"><title id="radarTitle">Radar chart of a person's and frontier AI's abilities, on a ladder anchored to people</title><desc id="radarDesc">Each spoke is one ability. Rings mark a capable adult, a professional and the best humans; the hatched outer band is ability beyond any human. The same data is listed in the table “Every ability, without the radar” further down.</desc></svg>
       <figcaption>
         <div class="legend" id="legend"></div>
         <p class="scoreline" id="scoreline" aria-live="polite"></p>
@@ -212,7 +214,7 @@
       <div class="step" data-step="0">
         <div class="step-card">
           <p class="kicker">How we usually see it</p>
-          <p>Each ability is measured against a capable adult, the dashed ring. That's how AGI tests work, and nothing past the line counts. Press play to watch four years of progress.</p>
+          <p>Each spoke is one ability. The amber outline is a capable adult, and the blue shape is the best AI reported at each date. AGI tests stop at the amber line: nothing past it counts. Press play to watch four years of progress.</p>
           <div class="time-row">
             <button type="button" class="play" id="play">Play</button>
             <input type="range" id="t" min="0" max="4" step="0.01" value="4" aria-label="Point in time, late 2022 to September 2026">
@@ -226,7 +228,7 @@
         <div class="step-card">
           <p class="kicker">Step 1</p>
           <h2>Take the ceiling off</h2>
-          <p>Same data, with no cap at human level. The shaded outer band is ability no person has.</p>
+          <p>Same data, with no cap at human level. The rings now climb a ladder of people: capable adult, professional, best human. The hatched outer band is ability no person has.</p>
           <p>It's hard to appreciate an ability you don't have. So the parts of AI that reach furthest past us are the easiest to discount.</p>
         </div>
       </div>
@@ -235,7 +237,7 @@
         <div class="step-card">
           <p class="kicker">Step 2</p>
           <h2>Count what the test leaves out</h2>
-          <p>AGI tests skip some abilities by design. Add four back, two where AI leads (languages, coding) and two where people do (physical skill, long projects). Both minds get more jagged.</p>
+          <p>AGI tests skip some abilities by design. Add four back, two where AI leads (languages, coding) and two where people do (physical skill, long projects). The average barely moves, because the gains and losses cancel out. But both minds get more jagged.</p>
         </div>
       </div>
 
@@ -243,8 +245,8 @@
         <div class="step-card">
           <p class="kicker">Step 3</p>
           <h2>Nobody is a circle</h2>
-          <p>The dashed ring is an average, not a person. Real people have spikes too. Pick one:</p>
-          <div class="chips" id="people" role="group" aria-label="Which person to compare with"></div>
+          <p>The capable-adult ring is an average, and nobody is average at everything. Real people have spikes too. Pick one:</p>
+          <div class="chips" id="people" role="group" aria-label="Who to compare AI with"></div>
         </div>
       </div>
 
@@ -252,7 +254,8 @@
         <div class="step-card">
           <p class="kicker">Step 4</p>
           <h2>Flip the ruler</h2>
-          <p>Whoever you measure against looks like a perfect circle. Make AI the ruler instead, and people turn jagged: far ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
+          <p>Whoever you measure against looks like a perfect circle. So make AI the ruler instead. The blue circle is AI, and each ring in or out is one rung of the ladder, such as capable adult to professional.</p>
+          <p>Now people turn jagged: far ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
           <p>Neither picture is the true one. They're two different kinds of mind.</p>
         </div>
       </div>
@@ -264,7 +267,7 @@
           <p>A total can hide a fatal flaw. An AI that can't learn on the job fails at its weakest point, however strong it is elsewhere. How much should weak spots count?</p>
           <div class="dial-wrap">
             <input type="range" id="dial" min="0" max="2" step="1" value="0" aria-label="How much weak spots count">
-            <div class="ticks"><span>Everything counts</span><span>Balanced</span><span>Weakest link</span></div>
+            <div class="ticks"><span>Everything counts</span><span>Balanced</span><span>Weakest link only</span></div>
           </div>
         </div>
       </div>
@@ -275,6 +278,10 @@
     <p class="eyebrow">Normalized</p>
     <h2>Superhuman things we stopped noticing</h2>
     <div class="prose"><p>Machines have been passing people for 80 years. Each time, the feat stopped counting as intelligence. In 2022, professional forecasters gave AI a 2.3% chance of Olympiad gold by 2025.<sup class="cite" data-s="forecast"></sup> It happened in July 2025.</p></div>
+    <div class="table-legend">
+      <span><span class="mk" style="border:2px solid var(--ai)"></span>Other machines</span>
+      <span><span class="mk" style="background:var(--ai)"></span>Language models, the kind of AI in the chart</span>
+    </div>
     <ol class="timeline" id="timeline"></ol>
     <blockquote class="pull">“Intelligence is whatever machines haven't done yet.”<footer>Larry Tesler, around 1970, in his own wording. The better-known version, “AI is whatever hasn't been done yet,” is Douglas Hofstadter's paraphrase.<sup class="cite" data-s="tesler aieffect"></sup></footer></blockquote>
   </section>
@@ -295,17 +302,17 @@
     <div class="stats">
       <div class="stat"><div class="big">70.9%</div><p>of single, well-specified work tasks where GPT-5.2 matched or beat experienced professionals in blind grading (Dec 2025, reported by OpenAI).<sup class="cite" data-s="gpt52 gdpval"></sup></p></div>
       <div class="stat"><div class="big">20.8%</div><p>of <strong>whole</strong> real freelance projects the best AI agent completed acceptably in Sept 2026, up from 2.5% a year earlier.<sup class="cite" data-s="rli rlipaper"></sup></p></div>
-      <div class="stat"><div class="big">17 h / 3 h</div><p>Length of software task (in skilled-human time) the best measured AI finishes <strong>half</strong> the time, against the length it finishes <strong>80%</strong> of the time.<sup class="cite" data-s="metr"></sup></p></div>
-      <div class="stat"><div class="big">−19 pts</div><p>Consultants using AI on a task just outside its abilities got the right answer less often than those without it. The edge is invisible from inside.<sup class="cite" data-s="jagged"></sup></p></div>
+      <div class="stat"><div class="big">17 h / 3 h</div><p>The best measured AI succeeds <strong>half</strong> the time on software tasks that take a skilled person about 17 hours. To succeed <strong>80%</strong> of the time, the tasks have to be about 3 hours or shorter.<sup class="cite" data-s="metr"></sup></p></div>
+      <div class="stat"><div class="big">−19 points</div><p>Consultants using AI on a task just outside its abilities were 19 percentage points less likely to get it right than those working without AI. The edge is invisible from inside.<sup class="cite" data-s="jagged"></sup></p></div>
     </div>
   </section>
 
   <section id="close" class="prose">
     <p class="eyebrow">So, is it AGI?</p>
-    <h2>Maybe that's the wrong question</h2>
-    <p>AGI asks whether AI can stand in for a person across the board. By that test, 2026 AI still fails, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
-    <p>Meanwhile, in four years, a new kind of mind went from fumbling multiplication to research mathematics, and from reading nothing to reading a novel in seconds. Even Google DeepMind's 2026 AGI framework notes that AI “already possess[es] some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
-    <p>A better question than “is it as good as us yet?” is “what is it good at, and what are we good at?” The answer changes every few months.</p>
+    <h2>A mind comparable to ours, shaped very differently</h2>
+    <p>By the AGI test, not yet. AGI asks whether AI can stand in for a person across the board, and 2026 AI still can't, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
+    <p>But judge it by the whole shape of what it can do, not by its weakest point, and AI is already a mind comparable to ours. In four years it went from fumbling multiplication to research mathematics, and from reading nothing to reading a novel in seconds. Even Google DeepMind's 2026 AGI framework notes that AI “already possess[es] some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
+    <p>So “is it as good as us yet?” is the wrong question. Ask what it's good at, and what we're good at. The answer changes every few months.</p>
   </section>
 
   <section id="evidence">
@@ -333,7 +340,7 @@
         <li><strong>The flipped view</strong> draws AI as a circle and places each human ability by how many rungs it sits above or below AI. Same numbers, different ruler.</li>
         <li><strong>Scores are averages, not areas.</strong> Drawn area grows with the square of the values and changes with axis order.<sup class="cite" data-s="radar"></sup> The dial uses a generalized mean: a plain average, the geometric mean, or the minimum, following Fourati (2025).<sup class="cite" data-s="fourati"></sup></li>
       </ul>
-      <h3>Our AGI-test view against the published one</h3>
+      <h3 id="vs-published">Our AGI-test view against the published one</h3>
       <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes.</p>
       <div class="scroll-x"><table class="cmp" id="cmp"></table></div>
     </div>
@@ -341,7 +348,7 @@
 
   <section id="sources">
     <p class="eyebrow">Sources</p>
-    <h2>Sources</h2>
+    <h2>Where every number comes from</h2>
     <ol class="sources" id="sourceList"></ol>
     <p class="fine">Prototype, September 2026. Several 2026 results are recent and under review, notably the Navier–Stokes construction, which the Clay Institute calls “apparently settled” but has not accepted. Research notes behind every number are in the project's research folder. Corrections welcome.</p>
   </section>
@@ -364,7 +371,7 @@
   function ph(keys) { return keys && keys.length ? '<sup class="cite" data-s="' + keys.join(' ') + '"></sup>' : ''; }
 
   /* ---------- helpers ---------- */
-  var DIAL = [{ p: 1, label: 'everything counts' }, { p: 0, label: 'balanced' }, { p: -Infinity, label: 'weakest link only' }];
+  var DIAL = [{ p: 1, label: 'Everything counts' }, { p: 0, label: 'Balanced' }, { p: -Infinity, label: 'Weakest link only' }];
   function $(id) { return document.getElementById(id); }
   function aiAt(t, i) { var a = AXES[i].ai, k = Math.min(3, Math.floor(t)), f = t - k; return a[k] + (a[k + 1] - a[k]) * f; }
   function genMean(vals, p) {
@@ -418,8 +425,12 @@
   el('clipPath', { id: 'chartClip' }, defs).appendChild(document.createElementNS(NS, 'circle'));
   var clipC = svg.querySelector('#chartClip circle'); clipC.setAttribute('cx', CX); clipC.setAttribute('cy', CY); clipC.setAttribute('r', R + 1.5);
   var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)' });
-  var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer' }), gFlip = el('g', { 'class': 'grid-layer off' }), gSpokes = el('g', {});
+  // Ring labels are hidden from screen readers; the SVG's <desc> names the ladder instead.
+  var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', {});
   var humanPoly = el('polygon', { 'class': 'human' }), aiPoly = el('polygon', { 'class': 'ai' }), gDots = el('g', {}), gLabels = el('g', {});
+  // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
+  var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
+  svg.insertBefore(gRingLbl, gFlipLbl);
   var spokes = [], labels = [], dots = [], builtN = 0;
 
   var small = window.matchMedia('(max-width: 919px)').matches;
@@ -427,17 +438,17 @@
   if (small) svg.setAttribute('viewBox', '-45 20 650 490');
   function buildGrid(idx) {
     var n = idx.length;
-    [gNormal, gRingLbl, gFlip, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
+    [gNormal, gRingLbl, gFlip, gFlipLbl, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
     var outer = pts(const_(n, R)).split(' '), inner = pts(const_(n, R * rmap(3))).split(' ').reverse();
     el('path', { d: 'M' + outer.join(' L') + ' Z M' + inner.join(' L') + ' Z', 'class': 'beyond', 'fill-rule': 'evenodd' }, gNormal);
     [1, 2, 3, 4].forEach(function (k) { el('polygon', { points: pts(const_(n, R * rmap(k))), 'class': 'ring' + (k === 1 ? ' one' : '') }, gNormal); });
     [-2, -1, 1].forEach(function (k) { el('polygon', { points: pts(const_(n, R0 + K * k)), 'class': 'ring' }, gFlip); });
     var a0 = Math.PI / n;
-    [['1', R * rmap(1)], ['2', R * rmap(2)], ['3', R * rmap(3)]].forEach(function (r) {
+    [['Capable adult', R * rmap(1)], ['Professional', R * rmap(2)], ['Best human', R * rmap(3)]].forEach(function (r) {
       var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gRingLbl); t.textContent = r[0];
     });
-    [['+1', R0 + K], ['−1', R0 - K], ['−2', R0 - 2 * K]].forEach(function (r) {
-      var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gFlip); t.textContent = r[0];
+    [['1 rung above AI', R0 + K], ['1 rung below AI', R0 - K]].forEach(function (r) {
+      var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gFlipLbl); t.textContent = r[0];
     });
     spokes = idx.map(function (_, j) { var p = xy(j, n, R); return el('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), 'class': 'spoke' }, gSpokes); });
     dots = idx.map(function () { return el('circle', { r: 3.2, 'class': 'dot' }, gDots); });
@@ -492,31 +503,36 @@
       rH = hu.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
     }
     draw(rA, rH, animate);
-    gNormal.classList.toggle('off', flip); gNormal.classList.toggle('zoomed', cap); gRingLbl.classList.toggle('off', flip || cap); gFlip.classList.toggle('off', !flip);
+    gNormal.classList.toggle('off', flip); gNormal.classList.toggle('zoomed', cap); gRingLbl.classList.toggle('off', flip || cap); gFlip.classList.toggle('off', !flip); gFlipLbl.classList.toggle('off', !flip);
     gDots.style.opacity = flip ? 0 : 1;
 
     // legend
     var hl = person(state.person).label;
     $('legend').innerHTML = flip
-      ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span><span class="key">Rings: rungs above or below AI</span>'
+      ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span>'
       : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
 
-    // score line
+    // score line: ladder words, not ratios, since the ladder is ranked rather than measured
     var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
-    var p = DIAL[state.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), r = sA / sH, who = lower(person(state.person).label), line;
+    var p = DIAL[state.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(state.person).label), line;
+    var wA = '<span class="n">' + words(sA) + '</span>';
     if (flip) line = 'Same numbers, different ruler.';
-    else if (cap) line = 'Scored like an AGI test: AI reaches <span class="n">' + Math.round(r * 100) + '%</span> of ' + who + '.';
-    else {
-      var lead = state.step === 5 ? 'With ' + DIAL[state.dial].label + ', ' : 'Counting everything, ';
-      var cmp = Math.abs(r - 1) < 0.05 ? 'about even with ' + who : (r > 1 ? '<span class="n">' + r.toFixed(1) + '×</span> ' + who : '<span class="n">' + Math.round(r * 100) + '%</span> of ' + who);
-      line = lead + 'AI scores ' + cmp + '.';
-      if (state.step === 5) line += ' <span style="font-weight:400;color:var(--muted)">(AI ' + sA.toFixed(2) + ' vs ' + sH.toFixed(2) + ')</span>';
+    else if (cap) line = 'Scored like an AGI test, AI reaches <span class="n">' + Math.round(sA / sH * 100) + '%</span> of a capable adult, <a href="#vs-published">by our count</a>.';
+    else if (state.step === 5 && p === -Infinity) {
+      var weakest = idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }).map(function (i) { return lower(AXES[i].name); });
+      line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.join(' and ') + '.';
     }
+    else if (state.step === 5) line = DIAL[state.dial].label + ': AI averages ' + wA + '.';
+    else if (state.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';
+    else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
+    else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
     $('scoreline').innerHTML = line;
 
     // hero time readout
     var snap = Math.round(state.heroT);
     $('year').textContent = YEARS[snap];
+    $t.setAttribute('aria-valuetext', YEARS[snap]);
+    $('dial').setAttribute('aria-valuetext', DIAL[+$('dial').value].label);
     $('milestone').innerHTML = MILESTONES[snap].t + cites(MILESTONES[snap].s);
     if (document.activeElement !== $t) $t.value = state.heroT;
     $('people').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === state.pickPerson ? 'true' : 'false'); });
@@ -528,7 +544,7 @@
     if (state.sel >= 0 && idx.indexOf(state.sel) < 0) state.sel = -1;
     spokes.forEach(function (s, j) { s.classList.toggle('sel', idx[j] === state.sel); });
     labels.forEach(function (g, j) { g.classList.toggle('sel', idx[j] === state.sel); });
-    if (state.sel < 0) { note.textContent = 'Tap an ability for details.'; return; }
+    if (state.sel < 0) { note.textContent = 'Pick an ability to see its evidence.'; return; }
     var ax = AXES[state.sel], v = aiAt(state.t, state.sel);
     note.innerHTML = '<strong>' + ax.name + '.</strong> ' + (state.t >= 3.99 ? ax.where : YEARS[Math.round(state.t)] + ': AI ' + words(v) + '.') + ' <a href="#row-' + ax.id + '" data-open="' + ax.id + '">Evidence ↓</a>';
   }
@@ -603,7 +619,7 @@
     return s + '</svg>';
   }
   $('table').innerHTML = AXES.map(function (ax, i) {
-    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : ax.hk) + '</small></span><span class="track-cell">' + track(i) + '</span><span class="chip' + (ax.conf === 'High' ? ' high' : '') + '">' + ax.conf + '</span></summary>' +
+    return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : 'AGI test: ' + ax.hk) + '</small></span><span class="track-cell">' + track(i) + '</span><span class="chip' + (ax.conf === 'High' ? ' high' : '') + '">' + ax.conf + '</span></summary>' +
       '<div class="body"><p class="where">' + ax.where + '</p><ul class="ev">' + ax.ev.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('') + '</ul></div></details>';
   }).join('');
 
