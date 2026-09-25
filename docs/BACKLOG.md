@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after building the closing picture. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-25, after the animate pass on step 2's spokes. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -19,7 +19,7 @@ The second critique scored 28/40 ("Good"; heuristic 9 now counts, so the scale d
 2. The aha is never shown as a picture. **Done: the closing picture (see Done).**
 3. Holes a skeptic would find: Math drawn beyond any human against text saying "at the level of the best humans", two smaller mismatches between numbers and words, presets not labelled as sketches on the chart, and no Methods line on averaging a ranked ladder. **Done in clarify (second pass).**
 
-The snapshot stays open until the P2s are done (Next #1 and #2).
+Of its P2s, #4 (step 2's spokes) is done in animate. The snapshot stays open until #5, phones, is done (Next #1).
 
 ## Done
 
@@ -210,13 +210,45 @@ The snapshot stays open until the P2s are done (Next #1 and #2).
     - The code reviewer found no issues at 80% confidence or above. Its four lower-confidence notes were all taken.
   - `.impeccable/review/` (the review screenshots) is now gitignored.
 
+- **Animate: step 2's new abilities (critique P2 #4).**
+  - **What was wrong:** when step 2 added the four abilities the AGI test leaves out, `draw()` skipped its tween because the number of abilities changed. All ten spokes jumped to new angles, and the four extras appeared at once.
+  - **The move (1.1s):**
+    - The ten spokes turn to their new angles over the first 0.66s, opening a gap between Speed and Knowledge.
+    - The four new spokes grow into that gap from the middle.
+    - The new abilities arrive from the straight edge across the gap and keep that radius while it opens. From 0.33s they take their values: Languages and Coding stay out as spikes, and Physical skill and Long projects drop in, so the amber shows past AI there.
+    - Their labels fade in over the last half-second.
+    - The capable adult's corners move with the grid's, so the amber shape stays on the capable-adult ring throughout.
+  - **Going back (0.8s):** the four labels fade first, then the abilities sink back into the edge and the gap closes.
+  - **Every label rides its spoke.**
+    - `spot()` is a continuous version of `axisLabels()` placement. The small differences at either end, from anchor steps and pushes, blend across.
+    - Visible labels in flight are pushed apart by the same rule as at rest.
+    - The chart draws past its box while it moves, since a label can pass up to 7px outside the fitted viewBox on small charts.
+    - The ring labels slide with the first sector.
+  - **Recount mark:** when a step recounts the average and its words don't change (step 1 ↔ 2), the words get a soft blue mark for 1.2s once the chart settles, to show it was counted again. That's the critique's "the average barely moves rests on an unchanged line".
+  - **Reduced motion:** the chart changes at once and the four new labels fade in over 0.4s. The recount mark stays, since it's colour, not movement.
+  - **Kept together, not spread:**
+    - The critique offered "spread or flash the extras". They stay grouped, as in `data.js`, so the gap they open is the picture of "what the test leaves out", and a skeptic can see exactly which spikes were added.
+    - Spreading them would change every 14-ability view and the closing picture. It's Ivan's call if he wants it (see Open questions).
+  - **Code:**
+    - `Radar()` now has `paint(slots)`, one entry per ability with angle, radii, grid-corner and spoke factors, and dot opacity. It's used at rest and in every frame, and the drawing is the same as before at rest.
+    - `draw(idx, ai, hu, animate)` builds when the layout changes and moves from what's on screen (`vis`), so a step change in the middle of a move carries on from where things are.
+    - Departing labels are faded copies (`.ghost`, hidden from screen readers and not focusable). Departing spokes and dots are temporary, and `settle()` clears them at the end.
+    - Unused `xy()` and `pts()` are gone.
+  - **From the code review:**
+    - Nothing at 80% confidence or above. The review traced moves interrupted in both directions, a resize mid-move, the gap that wraps past Knowledge, and cleanup of the departing copies.
+    - Two older issues from its lower-confidence notes are fixed:
+      - A rebuild keeps keyboard focus on the same ability. Before, focus dropped to the page.
+      - AI's dots fade with the grid when the chart flips in step 4. The fade was on each dot, but the flip changes the dots' group, so before they snapped.
+  - **Checked:**
+    - Frame by frame with a frozen clock at 1440×900 (light and dark), 390×664, 360×640, 844×390 and 667×375.
+    - No position jump at the start, no overlapping labels in flight, and clean end states: no copies, offsets or inline styles left.
+    - Interruptions: 1→2→1→2 mid-move, and a step 3 chip mid-move. Also a jump from step 0 straight to step 2, and reduced motion.
+    - In real time at 1440×900, frames take a median of 8.3ms (95th percentile 9.8ms).
+    - No console errors. The detector shows only the 7 known false positives.
+
 ## Next, in order
 
-### 1. `/impeccable animate`: spokes in step 2 (critique P2 #4)
-- `draw()` skips the tween when the number of abilities changes, so all ten spokes jump to new angles and the four extras appear side by side.
-- Animate the new spokes in from zero, or spread out or flash the extras.
-
-### 2. `/impeccable adapt`: phones (critique P2 #5, plus what's left from polish)
+### 1. `/impeccable adapt`: phones (critique P2 #5, plus what's left from polish)
 - Tapping a chip made the page jump 47px, because the pinned figure grows when the score line wraps. Reserve the caption's height on phones.
 - The first phone screen has no instruction: at 390×664, the step 0 card starts at 600px and Play at 824px.
 - Step cards against the room under the chart at 390×664, after the second clarify pass (card/room, px): step 0 300/278, step 1 262/258, step 3 268/238. Steps 2, 4 and 5 fit. At 360×640, steps 0–4 are over; step 5 fits.
@@ -227,7 +259,7 @@ The snapshot stays open until the P2s are done (Next #1 and #2).
   - The closing chart is small: it drops its "Professional" and "AI's score" labels to stay clear.
   - The pinned chart's ring labels clear each other there by only 1–2px.
 
-### 3. Smaller items from the critiques, for a polish pass
+### 2. Smaller items from the critiques, for a polish pass
 - No skip link or jump links to the evidence, methods and sources (heuristic 7). The 10–14 chart buttons come before Play in tab order, and arrow keys don't move between abilities.
 - The hatched "beyond any human" band is hard to see (0.2 opacity), although step 1's text points to it.
 - Scrubbing the time slider draws in-between shapes but labels them with the rounded year.
@@ -235,7 +267,7 @@ The snapshot stays open until the P2s are done (Next #1 and #2).
 - "Low" confidence is a quiet grey chip, while "High" is blue.
 - Citation numbers are 9.5–9.9px (the detector's `undersized-ui-text`). The Methods list runs about 86 characters a line and the fine print about 98; 62ch would fix both.
 
-### 4. `/impeccable layout`: the objection's stat row
+### 3. `/impeccable layout`: the objection's stat row
 - The four big numbers (70.9%, 20.8%, 17 h / 3 h, −19 points) use the generic "hero metric" layout that the design floor refuses, and their meaning sits in muted 14.5px captions.
 - One idea from shaping: lead with the one contrast that matters, 70.9% of single tasks against 20.8% of whole projects.
 - Left out of the closing-picture build on purpose, so it can be judged with the picture in place.
@@ -245,7 +277,7 @@ The snapshot stays open until the P2s are done (Next #1 and #2).
 Decided 2026-09-25, when shaping the closing picture:
 - **Placement:** a closing figure at the end, after the objection's numbers, rather than a seventh pinned step. The objection is heard before the verdict.
 - **The claim:** AI against a capable adult on all 14 abilities, with AI's score ring at "Weak spots count more". No sketched person.
-- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #4).
+- **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waits (Next #3).
 
 Decided 2026-09-25, in the second clarify pass:
 - **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
@@ -281,6 +313,7 @@ These are worth deciding before or during polish. None of them is scheduled yet.
 - ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on.
 - The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?
 - ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
+- Should the four extras stay grouped between Speed and Knowledge, or be spread among the ten? Grouped (as now), step 2's move opens one gap for them and shows exactly what was added. Spread, the 14-ability shape looks less like a block of hand-picked additions, but it changes every 14-ability view, including the closing picture. The animate pass kept them grouped.
 - Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: the analog clock is Vision, tidying a kitchen is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Holding your ground when someone insists on something false" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
 
 ## How to resume

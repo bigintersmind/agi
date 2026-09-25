@@ -118,7 +118,9 @@
   .score circle { fill: none; }
   .score .halo { stroke: var(--bg); stroke-width: calc(var(--u, 1) * 4.5px); }
   .score .edge { stroke: var(--ai); stroke-width: calc(var(--u, 1) * 1.5px); }
-  .dot { fill: var(--ai); transition: opacity 0.3s; }
+  .dot { fill: var(--ai); }
+  /* AI's dots leave with the grid when the chart flips, and come back with it. */
+  .dots { transition: opacity 0.3s; }
   .axis { outline: none; }
   .axis[role="button"] { cursor: pointer; }
   .axis text { font: 500 var(--axis-fs, 13.5px) var(--sans); fill: var(--ink); }
@@ -129,7 +131,14 @@
   /* At "Weakest link only", the abilities that set the score turn blue as the ring reaches them. */
   .axis.weak text { font-weight: 600; fill: var(--ai); transition: fill 0.3s 0.45s; }
   .axis.sel text { font-weight: 700; fill: var(--ai); font-style: normal; }
-  @media (prefers-reduced-motion: reduce) { .score, .score.off, .axis.weak text { transition: none; } }
+  /* Departing abilities' labels, fading while the chart closes the gap they leave. A label on its way round
+     can pass a few pixels outside the fitted chart, so nothing is clipped while the chart moves. */
+  .axis.ghost { pointer-events: none; }
+  .radar.moving { overflow: visible; }
+  /* With reduced motion, abilities that step 2 adds fade in rather than growing out of the chart. */
+  .axis.arrive { animation: arrive 0.4s 0.1s both; }
+  @keyframes arrive { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .score, .score.off, .axis.weak text, .dots { transition: none; } }
 
   .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font: 500 13.5px var(--sans); color: var(--muted); margin-top: 6px; }
   .key { display: inline-flex; align-items: center; gap: 7px; }
@@ -139,7 +148,11 @@
   .sw.r { border-radius: 50%; border: 1.5px solid var(--ai); }
   .sw.b { border: 1px solid var(--rule); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--ai-soft) 3px 6px); }
   .scoreline { font: 600 15px/1.35 var(--sans); text-align: center; margin: 8px 0 0; min-height: 1.35em; }
-  .scoreline .n { font-variant-numeric: tabular-nums; color: var(--ai); }
+  .scoreline .n { font-variant-numeric: tabular-nums; color: var(--ai); border-radius: 3px; }
+  /* Recounted, same words: a brief mark once the chart has settled (see recount()). */
+  .scoreline .n.recount { animation: recount 1.2s 0.8s both; }
+  @keyframes recount { 15% { background-color: var(--ai-soft); box-shadow: 0 0 0 3px var(--ai-soft); } }
+  @media (prefers-reduced-motion: reduce) { .scoreline .n.recount { animation-delay: 0.1s; } }
   .axisnote { font: 400 13.5px/1.4 var(--sans); color: var(--muted); text-align: center; margin: 4px auto 0; max-width: 46ch; min-height: 1.4em; }
   .axisnote strong { color: var(--ink); font-weight: 600; }
 
@@ -542,8 +555,6 @@
   // The zone inside the capable-adult ring gets 40% of the radius; each ring beyond gets 20%.
   function rmap(v) { v = Math.max(0, Math.min(v, MAX)); return v <= 1 ? 0.4 * v : 0.4 + 0.2 * (v - 1); }
   function ang(j, n) { return j * 2 * Math.PI / n; }
-  function xy(j, n, r) { var a = ang(j, n); return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
-  function pts(radii) { var n = radii.length; return radii.map(function (r, j) { var p = xy(j, n, r); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
   function const_(n, v) { var a = []; for (var j = 0; j < n; j++) a.push(v); return a; }
   var ALL = AXES.map(function (a, i) { return i; }), CORE = ALL.filter(function (i) { return !AXES[i].extra; });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -553,7 +564,7 @@
   // The page draws two: the pinned chart, whose ability labels are buttons (opts.onPick) and which can flip
   // (opts.flip), and the closing picture, a still image. opts.sfx keeps the two charts' ids apart.
   function Radar(svg, opts) {
-    var sfx = opts.sfx || '', self = { svg: svg, n: 0, spokes: [], labels: [] };
+    var sfx = opts.sfx || '', self = { svg: svg, n: 0, idx: [], spokes: [], labels: [] };
     function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
     var defs = el('defs', {});
     var pat = el('pattern', { id: 'beyondHatch' + sfx, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
@@ -571,7 +582,7 @@
     var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
     var scoreRings = ['halo', 'edge'].map(function (c) { return el('circle', { cx: CX, cy: CY, r: 0, 'class': c }, gScore); });
     // A still chart's labels are part of its picture, which its <desc> puts into words.
-    var gDots = el('g', { 'aria-hidden': 'true' }), gLabels = el('g', opts.onPick ? {} : { 'aria-hidden': 'true' });
+    var gDots = el('g', { 'class': 'dots', 'aria-hidden': 'true' }), gLabels = el('g', opts.onPick ? {} : { 'aria-hidden': 'true' });
     // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
     var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
     var gScoreLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
@@ -645,7 +656,9 @@
       return true;
     };
 
-    var boxes = [], dots = [];
+    // The grid's polygons (with the radius each is drawn at), the hatched band, and each ability's spoke and dot.
+    // Their geometry is set by paint().
+    var boxes = [], rings = [], band = null, spokeOf = {}, dotOf = {};
     // Ring labels sit just right of the top spoke (side 1), or just left of it (side -1). If one would run into
     // an axis label, a long name gives way to its short form, then the label slides along until it clears.
     function ringLabel(parent, r, text, short, side, cls) {
@@ -667,17 +680,17 @@
     }
 
     self.build = function (idx) {
-      var n = idx.length;
+      var n = idx.length, had = self.idx[self.labels.indexOf(document.activeElement)];
       [gNormal, gRingLbl, gFlip, gFlipLbl, gScoreLbl, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
-      var outer = pts(const_(n, R)).split(' '), inner = pts(const_(n, R * rmap(3))).split(' ').reverse();
-      el('path', { d: 'M' + outer.join(' L') + ' Z M' + inner.join(' L') + ' Z', 'class': 'beyond', fill: 'url(#beyondHatch' + sfx + ')', 'fill-rule': 'evenodd' }, gNormal);
-      [1, 2, 3, 4].forEach(function (k) {
-        var a = { points: pts(const_(n, R * rmap(k))), 'class': 'ring' };
+      band = el('path', { 'class': 'beyond', fill: 'url(#beyondHatch' + sfx + ')', 'fill-rule': 'evenodd' }, gNormal);
+      rings = [1, 2, 3, 4].map(function (k) {
+        var a = { 'class': 'ring' };
         if (k === 1) { a['class'] += ' one'; a['stroke-dasharray'] = (3 * u).toFixed(2); }
-        el('polygon', a, gNormal);
+        return { el: el('polygon', a, gNormal), r: R * rmap(k) };
       });
-      self.spokes = idx.map(function (_, j) { var p = xy(j, n, R); return el('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), 'class': 'spoke' }, gSpokes); });
-      dots = idx.map(function () { return el('circle', { r: (3.2 * u).toFixed(2), 'class': 'dot' }, gDots); });
+      spokeOf = {}; dotOf = {};
+      self.spokes = idx.map(function (i) { return (spokeOf[i] = el('line', { x1: CX, y1: CY, 'class': 'spoke' }, gSpokes)); });
+      idx.forEach(function (i) { dotOf[i] = el('circle', { r: (3.2 * u).toFixed(2), 'class': 'dot' }, gDots); });
       boxes = [];
       self.labels = axisLabels(idx, gLabels, axisFs).map(function (g, j) {
         var i = idx[j], ax = AXES[i], tx = g.firstChild, b = tx.getBBox();
@@ -691,14 +704,16 @@
         g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.onPick(i); } });
         return g;
       });
-      self.n = n;
-      var ladder = [ringLabel(gRingLbl, R * rmap(1), 'Capable adult'), ringLabel(gRingLbl, R * rmap(2), 'Professional'), ringLabel(gRingLbl, R * rmap(3), 'Best human')];
+      self.n = n; self.idx = idx;
+      // Rebuilding replaces the labels, so a keyboard user on one stays on that ability.
+      if (had != null && idx.indexOf(had) >= 0) self.labels[idx.indexOf(had)].focus({ preventScroll: true });
+      var ladder =[ringLabel(gRingLbl, R * rmap(1), 'Capable adult'), ringLabel(gRingLbl, R * rmap(2), 'Professional'), ringLabel(gRingLbl, R * rmap(3), 'Best human')];
       // On a small chart the rings sit closer together than a label is tall. Then "Professional" gives way,
       // so the labels for a capable adult and the best humans stay clear.
       var lb = ladder.map(function (t) { return t.getBBox(); });
       if (lb[1].y + lb[1].height > lb[0].y || lb[2].y + lb[2].height > lb[1].y) gRingLbl.removeChild(ladder[1]);
       if (opts.flip) {
-        [-2, -1, 1].forEach(function (k) { el('polygon', { points: pts(const_(n, R0 + K * k)), 'class': 'ring' }, gFlip); });
+        [-2, -1, 1].forEach(function (k) { rings.push({ el: el('polygon', { 'class': 'ring' }, gFlip), r: R0 + K * k }); });
         // The flipped view's two labels share one form, so they read as a pair.
         var shortFlip = ringLabel(gFlipLbl, R0 + K, '1 rung above AI', '1 rung above').textContent === '1 rung above';
         ringLabel(gFlipLbl, R0 - K, shortFlip ? '1 rung below' : '1 rung below AI');
@@ -716,25 +731,187 @@
       if (hit) gScoreLbl.removeChild(gScoreLbl.firstChild);
     };
 
-    /* drawing with tweened radii */
-    var cur = { ai: [], hu: [] }, anim = null;
-    function setShapes(ai, hu) {
-      var pa = pts(ai), ph = pts(hu);
+    /* drawing, and moving between layouts */
+    // What's on screen for each ability, by its AXES index: its angle a, AI's and the person's radii rA and rH,
+    // how far its grid corners reach (g: 1 on the rings, less while a corner still lies along a ring's edge),
+    // how far its spoke reaches (s), and its dot's opacity (o).
+    var vis = {}, anim = null, ghosts = [], temps = [];
+    function at(a, r) { return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; }
+    function str(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+    function mix(a, b, w) { return a + (b - a) * w; }
+    // slots: one per ability on screen, in order round the chart.
+    function paint(slots) {
+      function ring(r) { return slots.map(function (s) { return str(at(s.a, r * s.g)); }); }
+      rings.forEach(function (q) { q.el.setAttribute('points', ring(q.r).join(' ')); });
+      band.setAttribute('d', 'M' + ring(R).join(' L') + ' Z M' + ring(R * rmap(3)).reverse().join(' L') + ' Z');
+      var pa = slots.map(function (s) { return str(at(s.a, s.rA)); }).join(' '), ph = slots.map(function (s) { return str(at(s.a, s.rH)); }).join(' ');
       aiPoly.setAttribute('points', pa); aiCutPoly.setAttribute('points', pa);
       humanPoly.setAttribute('points', ph); humanFill.setAttribute('points', ph);
-      dots.forEach(function (d, j) { var p = xy(j, ai.length, ai[j]); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
-      cur = { ai: ai, hu: hu };
+      vis = {};
+      slots.forEach(function (s) {
+        var e = at(s.a, R * s.g * s.s), p = at(s.a, s.rA), d = dotOf[s.i];
+        spokeOf[s.i].setAttribute('x2', e[0].toFixed(1)); spokeOf[s.i].setAttribute('y2', e[1].toFixed(1));
+        d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1));
+        if (s.o < 1) d.setAttribute('fill-opacity', s.o.toFixed(2)); else d.removeAttribute('fill-opacity');
+        vis[s.i] = s;
+      });
     }
-    self.draw = function (ai, hu, animate) {
+    function restSlots(idx, ai, hu) { var n = idx.length; return idx.map(function (i, j) { return { i: i, a: ang(j, n), rA: ai[j], rH: hu[j], g: 1, s: 1, o: 1 }; }); }
+    // Takes away what a move leaves behind: the departing abilities' labels, spokes and dots, and the offsets.
+    function settle() {
+      ghosts.concat(temps).forEach(function (t) { if (t.parentNode) t.parentNode.removeChild(t); });
+      ghosts = []; temps = [];
+      svg.classList.remove('moving');
+      for (var i in spokeOf) if (self.idx.indexOf(+i) < 0) { delete spokeOf[i]; delete dotOf[i]; }
+      self.labels.concat([].slice.call(gRingLbl.childNodes), [].slice.call(gFlipLbl.childNodes)).forEach(function (t) {
+        t.removeAttribute('transform'); t.removeAttribute('style'); t._off = t._o = null;
+      });
+    }
+    // A label's text box: where its middle is drawn, without its offset (own) or with it, and its size.
+    function box(t, own) {
+      var b = t.querySelector('text').getBBox(), o = !own && t._off || [0, 0];
+      return { c: [b.x + b.width / 2 + o[0], b.y + b.height / 2 + o[1]], w: b.width, h: b.height };
+    }
+    // Where the middle of a w-by-h label goes for a spoke at angle a. It follows axisLabels(), but eases
+    // between the anchors instead of stepping, so a label can travel round the chart with its spoke.
+    function spot(a, w, h) {
+      var lr = R + 6 + 0.6 * axisFs, s = Math.sin(a), c = Math.cos(a);
+      return [CX + lr * s + w / 2 * Math.max(-1, Math.min(1, s / 0.2)), CY - lr * c - h / 2 * Math.max(-1, Math.min(1, c / 0.5))];
+    }
+    // The radius at angle a of the straight edge from corner (r1, a1) to corner (r2, a2).
+    function edge(r1, a1, r2, a2, a) {
+      var den = r1 * Math.sin(a - a1) + r2 * Math.sin(a2 - a);
+      return den > 1e-9 ? r1 * r2 * Math.sin(a2 - a1) / den : 0;
+    }
+    function place(t, off, o) {
+      t._off = off; t._o = o;
+      t.setAttribute('transform', 'translate(' + off[0].toFixed(2) + ' ' + off[1].toFixed(2) + ')');
+      if (o < 1) t.style.opacity = o.toFixed(3); else t.removeAttribute('style');
+    }
+
+    // idx: the abilities to show, in order round the chart; ai, hu: the radii for AI and the person.
+    // When the set of abilities changes, the chart makes room: the spokes already there turn to their new
+    // angles, opening a gap, and the new abilities grow out of the shapes' edge into it. Going back, they
+    // sink into the edge and the gap closes. Every corner, spoke, dot and label moves round the middle, so
+    // each ability can be followed.
+    self.draw = function (idx, ai, hu, animate) {
       if (anim) cancelAnimationFrame(anim); anim = null;
-      if (!animate || reduce || cur.ai.length !== ai.length) { setShapes(ai, hu); return; }
-      var fromA = cur.ai.slice(), fromH = cur.hu.slice(), t0 = performance.now(), dur = 750;
-      function step(now) {
-        var k = Math.min(1, (now - t0) / dur), e = ease(k);
-        setShapes(ai.map(function (v, j) { return fromA[j] + (v - fromA[j]) * e; }), hu.map(function (v, j) { return fromH[j] + (v - fromH[j]) * e; }));
-        if (k < 1) anim = requestAnimationFrame(step); else anim = null;
+      var to = restSlots(idx, ai, hu), from = vis, rebuild = idx.length !== self.n;
+      if (!animate || reduce || !to.some(function (s) { return from[s.i]; })) {
+        settle();
+        if (rebuild) {
+          self.build(idx);
+          // With reduced motion the chart changes at once, and the abilities it adds fade in.
+          if (animate) self.labels.forEach(function (g, j) { if (!from[idx[j]]) g.classList.add('arrive'); });
+        }
+        paint(to);
+        return;
       }
-      anim = requestAnimationFrame(step);
+      var target = {}; to.forEach(function (s) { target[s.i] = s; });
+      var union = idx.concat(Object.keys(from).map(Number).filter(function (i) { return !target[i]; })).sort(function (a, b) { return a - b; });
+      var born = union.filter(function (i) { return !from[i]; }), gone = union.filter(function (i) { return !target[i]; });
+
+      // Labels as drawn now. Departing ones are copied, to fade where they stand while the chart is rebuilt.
+      var was = {}, ringWas = {};
+      self.labels.forEach(function (g, j) { was[self.idx[j]] = { c: box(g).c, o: g._o == null ? 1 : g._o, el: g }; });
+      ghosts.forEach(function (g) { was[g._i] = { c: box(g).c, o: g._o, el: g }; });
+      [gRingLbl, gFlipLbl].forEach(function (grp, k) {
+        [].forEach.call(grp.childNodes, function (t, m) { var o = t._off || [0, 0]; ringWas[k ? 'f' + m : t.textContent] = [+t.getAttribute('x') + o[0], +t.getAttribute('y') + o[1]]; });
+      });
+      var copies = gone.map(function (i) {
+        var g = was[i].el.cloneNode(true);
+        ['tabindex', 'role', 'aria-label', 'aria-pressed', 'transform', 'style'].forEach(function (a) { g.removeAttribute(a); });
+        g.setAttribute('aria-hidden', 'true'); g.classList.add('ghost'); g._i = i;
+        return g;
+      });
+      settle();
+      if (rebuild) self.build(idx);
+      svg.classList.add('moving');
+      ghosts = copies;
+      copies.forEach(function (g) { gLabels.appendChild(g); });
+      gone.forEach(function (i) {
+        temps.push(spokeOf[i] = el('line', { x1: CX, y1: CY, 'class': 'spoke' }, gSpokes));
+        temps.push(dotOf[i] = el('circle', { r: (3.2 * u).toFixed(2), 'class': 'dot' }, gDots));
+      });
+      // Each label rides its spoke. Where it's drawn now and where it's built can differ a little from spot(),
+      // since axisLabels() steps between anchors and pushes neighbours apart; those differences blend across.
+      function label(g, i, kind) {
+        var b = box(g, true), w = was[i], L = { i: i, el: g, own: b.c, w: b.w, h: b.h, o: w ? w.o : 0, kind: kind };
+        if (kind !== 'born') { var p = spot(from[i].a, b.w, b.h); L.d0 = [w.c[0] - p[0], w.c[1] - p[1]]; }
+        if (kind !== 'gone') { var q = spot(target[i].a, b.w, b.h); L.d1 = [b.c[0] - q[0], b.c[1] - q[1]]; }
+        return L;
+      }
+      var lbls = self.labels.map(function (g, j) { return label(g, idx[j], was[idx[j]] ? 'stay' : 'born'); })
+        .concat(copies.map(function (g) { return label(g, g._i, 'gone'); }));
+      var rlbls = [];
+      [gRingLbl, gFlipLbl].forEach(function (grp, k) {
+        [].forEach.call(grp.childNodes, function (t, m) {
+          var w = ringWas[k ? 'f' + m : t.textContent];
+          if (w) rlbls.push({ el: t, d: [w[0] - t.getAttribute('x'), w[1] - t.getAttribute('y')] });
+        });
+      });
+
+      // Abilities on screen before and after hold the shape. Each arriving or departing one sits between two
+      // of them, at its share of the gap. It arrives from the straight edge across the gap and keeps that
+      // radius while the gap opens, then takes its own value. Departing, it goes the other way.
+      var fixed = union.filter(function (i) { return from[i] && target[i]; }), runs = [], run = null, prev = fixed[0];
+      var first = union.indexOf(fixed[0]);
+      for (var c = 1; c <= union.length; c++) {
+        var i = union[(first + c) % union.length];
+        if (from[i] && target[i]) { if (run) { run.q = i; runs.push(run); run = null; } prev = i; }
+        else { if (!run) run = { p: prev, ids: [] }; run.ids.push(i); }
+      }
+      // Where ability i stands, before (set = from) or after (set = target), with its share f of the gap.
+      function ends(set, p, q, i, m, len) {
+        var P = set[p], Q = set[q], a1 = P.a, a2 = Q.a <= a1 ? Q.a + 2 * Math.PI : Q.a;
+        if (set[i]) { var a = set[i].a < a1 ? set[i].a + 2 * Math.PI : set[i].a; return { f: (a - a1) / (a2 - a1), rA: set[i].rA, rH: set[i].rH, g: set[i].g, s: set[i].s, o: set[i].o }; }
+        var f = (m + 1) / (len + 1), e = mix(a1, a2, f);
+        return { f: f, rA: edge(P.rA, a1, Q.rA, a2, e), rH: edge(P.rH, a1, Q.rH, a2, e), g: edge(1, a1, 1, a2, e), s: 0, o: 0 };
+      }
+      runs.forEach(function (r) { r.e = r.ids.map(function (i, m) { return [ends(from, r.p, r.q, i, m, r.ids.length), ends(target, r.p, r.q, i, m, r.ids.length)]; }); });
+
+      // Arriving: the gap opens, then the new abilities grow into it and their labels fade in.
+      // Departing, a little faster: they fade and sink back into the edge, then the gap closes.
+      var T = born.length ? { a: [0, 0.6], s: [0.1, 0.7], v: [0.3, 1], l: [0.5, 1], dur: 1100 }
+        : gone.length ? { a: [0.4, 1], s: [0.2, 0.8], v: [0, 0.6], l: [0, 0.3], dur: 800 }
+        : { a: [0, 1], s: [0, 1], v: [0, 1], l: [0, 1], dur: 750 };
+      function w(win, k) { return ease(Math.max(0, Math.min(1, (k - win[0]) / (win[1] - win[0])))); }
+      var t0 = performance.now();
+      function frame(now) {
+        var k = Math.min(1, (now - t0) / T.dur), wa = w(T.a, k), ws = w(T.s, k), wv = w(T.v, k), wl = w(T.l, k), we = ease(k), cur = {};
+        fixed.forEach(function (i) {
+          var f = from[i], t = target[i];
+          cur[i] = { i: i, a: mix(f.a, t.a, wa), rA: mix(f.rA, t.rA, we), rH: mix(f.rH, t.rH, we), g: mix(f.g, 1, wa), s: mix(f.s, 1, ws), o: mix(f.o, 1, wv) };
+        });
+        runs.forEach(function (r) {
+          var p = cur[r.p], q = cur[r.q], qa = q.a <= p.a ? q.a + 2 * Math.PI : q.a;
+          r.ids.forEach(function (i, m) {
+            var b = r.e[m][0], e = r.e[m][1];
+            // The person's corners move with the grid's, so the capable adult stays on the capable-adult ring.
+            cur[i] = { i: i, a: mix(p.a, qa, mix(b.f, e.f, wa)), rA: mix(b.rA, e.rA, wv), rH: mix(b.rH, e.rH, wa), g: mix(b.g, e.g, wa), s: mix(b.s, e.s, ws), o: mix(b.o, e.o, wv) };
+          });
+        });
+        paint(union.map(function (i) { return cur[i]; }));
+        var P = lbls.map(function (L) {
+          var a = cur[L.i].a, p = spot(a, L.w, L.h), d = L.kind === 'born' ? L.d1 : L.kind === 'gone' ? L.d0 : [mix(L.d0[0], L.d1[0], wa), mix(L.d0[1], L.d1[1], wa)];
+          return { L: L, a: a, x: p[0] + d[0], y: p[1] + d[1], o: L.kind === 'gone' ? mix(L.o, 0, wl) : mix(L.o, 1, wl) };
+        });
+        // Neighbours can meet on the way round, so the ones in view are pushed apart as axisLabels() does it.
+        // Where they rest, they already clear each other, so this changes nothing at either end.
+        var seen = P.filter(function (q) { return q.o >= 0.5; }).sort(function (p, q) { return p.a - q.a; });
+        for (var pass = 0; pass < 3; pass++) seen.forEach(function (p, j) {
+          var q = seen[(j + 1) % seen.length], up = p.y < q.y ? p : q, lo = up === p ? q : p;
+          var over = up.y + up.L.h / 2 + 0.25 * axisFs - (lo.y - lo.L.h / 2);
+          if (q === p || over <= 0 || Math.abs(p.x - q.x) >= (p.L.w + q.L.w) / 2) return;
+          var m = Math.abs(Math.cos(p.a)) > Math.abs(Math.cos(q.a)) ? p : q;
+          m.y += Math.cos(m.a) > 0 ? -over : over;
+        });
+        P.forEach(function (q) { place(q.L.el, [q.x - q.L.own[0], q.y - q.L.own[1]], q.o); });
+        rlbls.forEach(function (L) { place(L.el, [L.d[0] * (1 - wa), L.d[1] * (1 - wa)], 1); });
+        if (k < 1) { anim = requestAnimationFrame(frame); return; }
+        anim = null; settle(); paint(to);
+      }
+      frame(t0);
     };
     var scoreR = 0, scoreAnim = null;
     function setScore(r) { scoreR = r; scoreRings.forEach(function (c) { c.setAttribute('r', r.toFixed(1)); }); }
@@ -760,7 +937,6 @@
 
   function render(animate) {
     var idx = activeIdx();
-    if (idx.length !== main.n) main.build(idx);
     var hv = person(state.person).v;
     var ai = idx.map(function (i) { return aiAt(state.t, i); }), hu = idx.map(function (i) { return hv[i]; });
     var flip = state.mode === 'flip', cap = state.mode === 'capped';
@@ -773,7 +949,7 @@
       rA = ai.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
       rH = hu.map(function (v) { return cap ? R * Math.min(v, 1) : R * rmap(v); });
     }
-    main.draw(rA, rH, animate);
+    main.draw(idx, rA, rH, animate);
     main.gNormal.classList.toggle('off', flip); main.gNormal.classList.toggle('zoomed', cap); main.gRingLbl.classList.toggle('off', flip || cap); main.gFlip.classList.toggle('off', !flip); main.gFlipLbl.classList.toggle('off', !flip);
     main.gDots.style.opacity = flip ? 0 : 1;
 
@@ -802,6 +978,8 @@
     else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
     else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
     if (line !== shownLine) { shownLine = line; $('scoreline').innerHTML = line; }
+    else if (animate && state.step !== shownStep) recount();
+    shownStep = state.step;
     announce(line);
 
     // hero time readout
@@ -817,7 +995,14 @@
 
   // Screen readers hear the score line from a quiet copy (#announce), and only when it changes. In step 0 the
   // time moves continuously, so it speaks once per year, with the year, instead of every frame.
-  var shownLine = '', saidKey = '', booted = false;
+  var shownLine = '', shownStep = -1, saidKey = '', booted = false;
+  // A step can recount the average without changing its words: adding or dropping the four abilities the
+  // AGI test leaves out, in step 2. Then the words are marked briefly, so the reader sees it was counted again.
+  function recount() {
+    var n = $('scoreline').querySelector('.n');
+    if (!n) return;
+    n.classList.remove('recount'); void n.offsetWidth; n.classList.add('recount');
+  }
   function announce(line) {
     if (!booted) return;
     var yr = state.step !== 0 ? -1 : (playing ? Math.floor(state.heroT + 1e-9) : Math.round(state.heroT));
@@ -939,8 +1124,7 @@
   var closeAI = ALL.map(function (i) { return AXES[i].ai[4]; });
   var closeScore = genMean(closeAI, DIAL[1].p), closeWeak = genMean(closeAI, DIAL[2].p), closeSeen = false;
   function renderClose(grow) {
-    if (still.n !== ALL.length) still.build(ALL);
-    still.draw(closeAI.map(function (v) { return R * rmap(v); }), const_(ALL.length, R * rmap(1)), false);
+    still.draw(ALL, closeAI.map(function (v) { return R * rmap(v); }), const_(ALL.length, R * rmap(1)), false);
     still.gScore.classList.remove('off');
     still.labelScore(R * rmap(closeScore), 'AI\'s score');
     if (!closeSeen) { still.drawScore(R * rmap(closeWeak), false); still.gScoreLbl.classList.add('off'); return; }
