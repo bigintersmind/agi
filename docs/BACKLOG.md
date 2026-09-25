@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-24, after commit `899e519`. Line numbers are as of that commit and will drift, so search by selector.
+Last updated 2026-09-24, after the adapt pass. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -22,32 +22,47 @@ What Ivan agreed after the critique:
   - Byline and evidence date added; the closing heading states the thesis.
   - Plain-language stats and first-viewport caption, a timeline key, slider value text, and a chart description for screen readers.
   - In `data.js`, technical terms are explained on first use.
+- **Adapt (phones and rotation).**
+  - **Chart sizing (`fitChart()`):**
+    - Chart text and lines now have a fixed on-screen size, and the viewBox is fitted around the labels.
+    - Axis labels are 12.5–13.5px at every size; on phones they were about 7px. Ring labels are 11–12px.
+    - The CSS variable `--u` holds chart units per screen pixel, so new chart ink should be sized as `calc(var(--u) * Npx)`.
+  - **Label collisions:**
+    - Neighbouring axis labels are pushed apart when they would collide.
+    - Ring labels move clear of axis labels. On phones, the flipped view's pair uses the short form "1 rung above" / "1 rung below".
+  - **Tap targets:**
+    - Each axis label has a 44px transparent tap target.
+    - Citation links' tap areas are 36px tall, without moving the text.
+    - On touch screens, Play, the chips and both sliders are 44px.
+  - **Layout by screen shape:**
+    - Phones held sideways get the side-by-side layout, and the chart is re-fitted on rotation or resize.
+    - On phones held upright, each card leads its step, and the step takes over when the card is a quarter of the way into view. Before, the chart changed before its card appeared, with about 500px of blank scroll.
+  - **Browser edges:** safe-area gutters for the notch when sideways, and `text-size-adjust` so iOS doesn't enlarge text in landscape.
+  - **Side effect on desktop:** the chart is about 14% larger (plot 338 → 387px at 1440×900), because the old viewBox had unused margin.
+  - **Checked** in Chromium emulation at 390×664, 360×640, 844×390, 768×1024, 1000×700 and 1440×900. Not yet tested on a real iPhone or Android phone.
 
 ## Next, in order
 
-### 1. `/impeccable adapt`: phones
-- **Chart labels render at about 7px on phones.** The phone rule `@media (max-width: 919px) { .axis text {…} .ringlbl {…} }` (index.html about line 56) comes before the base rules `.ringlbl` (about line 94) and `.axis text` (about line 99). They have the same specificity, so the base rules win. Move the media query below them, then check the sizes against the phone viewBox (`-45 20 650 490`, about 350px wide on screen).
-- Axis labels are 9–19px tall as tap targets. Put a transparent hit area of at least 44px behind each `.axis` group.
-- Citation links `sup.cite a` render at 9.5–10.2px inside the small sans text (stats, evidence rows, Methods), which makes them tiny tap targets.
-- `var small = matchMedia(...)` (about line 436) is read once, so rotating the phone keeps the wrong viewBox. Listen for changes and rebuild.
-- On phones the step text gets about 450px under a 394px pinned chart. The chart changes a beat before its card scrolls in, and there's about 500px of blank scroll between cards. Tune `.step` min-height and padding, and the IntersectionObserver `rootMargin`.
-
-### 2. `/impeccable shape`: the dial (step 5)
+### 1. `/impeccable shape`: the dial (step 5)
 - **The dial has no visual effect.** At every position the chart is identical; only the score line changes. The score-line wording was fixed in the clarify pass.
 - **This decision is Ivan's (see below):**
   - **(a) Lighter:** at "Weakest link only", dim every spoke except the ones that set the score, and label them.
   - **(b) Circles:** draw each mind's average as a thin ring in its colour, and animate it as the dial moves.
 - Claude recommends (b). It's the only version where "whole shape vs weakest point" is visible and not just written.
 
-### 3. `/impeccable layout`: evidence table ("Every ability, without the radar")
+### 2. `/impeccable layout`: evidence table ("Every ability, without the radar")
 - **Tick positions shift up to 12px from row to row.**
   - The cause: each `<summary>` is its own grid with an auto-width chip column, and the track SVG is capped at `max-height: 34px`, so it shrinks and centres in its cell.
   - The fix: use fixed columns (e.g. `11rem 1fr 6.5rem`) and let the track fill its cell (`preserveAspectRatio="none"` plus `vector-effect: non-scaling-stroke`).
 - **The scale labels don't line up with the ticks.** `.track-scale` sits only below the table and uses `space-between`. Put it at the top and position it with the same `x()` function as `track()`.
 - The evidence bullets and `.where` lines run about 146–149 characters per line. Cap them at about 70ch.
 - Long subtitles wrap to three lines in the name column (e.g. "AGI test: On-the-spot reasoning").
+- **Found in adapt:**
+  - On a phone in Safari (390×664) the pinned chart takes about 380–400px, leaving about 260–290px for step text.
+  - The step 0 card (342px) and step 4 card (373px) are taller than that, so they scroll through as they're read.
+  - Workable, but a shorter figure caption on phones, or tighter step copy, would let each card sit whole under the chart.
 
-### 4. `/impeccable harden`: accessibility and robustness
+### 3. `/impeccable harden`: accessibility and robustness
 - **The table's tracks are `aria-hidden` with no text equivalent.** Add visually hidden text to each row, e.g. "Late 2022: well below a capable adult. Sept 2026: about the best humans." PLAN.md commits to this table as the non-radar version of the data.
 - **Selecting an axis announces nothing.** `#axisnote` isn't a live region, and the axis buttons have no `aria-pressed`/`aria-expanded`.
 - **`#scoreline` (`aria-live="polite"`, about line 208) is rewritten every animation frame during Play.** Announce only when the year snaps.
@@ -58,18 +73,18 @@ What Ivan agreed after the critique:
 - There's no `<noscript>`. The chart, timeline, pairs, table and sources are all script-rendered.
 - The "Evidence ↓" link jumps about 7,700px to the table row, with no way back to the chart.
 
-### 5. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
+### 4. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
 - **The six section labels above headings** ("THE STRONGEST OBJECTION" and the rest) are a flat ban on the design skill's quality floor. Folding them into the headings changes the look, so Ivan needs to agree (see below).
 - **`blockquote.pull` has a 3px coloured left border** (about line 134). The quality floor bans coloured left borders over 1px. Replace it within the current look.
 - Where the amber and blue fills overlap in the capped view they turn a muddy mauve.
-- On desktop the sticky chart pins to the top, leaving about 300px of dead space below it.
+- On desktop the sticky chart pins to the top, leaving dead space below it: about 340px at 1440×900 since the adapt pass made the chart larger and the figure shorter. Consider centring the pinned figure vertically.
 - The Methods table's tabular numerals render with wide gaps ("10 . 0").
 - The score line reads "the best human at everything averages about the best humans", which is circular.
 - `favicon.ico` returns a 404.
 
 ## Decisions waiting on Ivan
 
-1. **Dial treatment:** lighter or circles (see step 2).
+1. **Dial treatment:** lighter or circles (see step 1).
 2. **Nine factual flags from the `data.js` pass.** They need a fact-check, not a rewrite:
    1. **ICPC 12/12** (Coding row, the 2025 caption, the timeline) is cited only to `icpc`, DeepMind's blog about Gemini. The 12/12 is OpenAI's own claim, so it needs its own source in `SRC`.
    2. **Humanity's Last Exam "2.7% in January 2025"** is GPT-4o's score. The research notes have o1 at 8.0% (Dec 2024), so the line reads as a best-AI figure when it isn't one.

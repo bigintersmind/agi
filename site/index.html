@@ -33,9 +33,10 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { background: var(--bg); }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+  /* viewport-fit=cover lets the page run under a sideways phone's notch, so the gutters make room for it. */
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); padding-block: 28px 64px; }
   a { color: var(--ai); text-underline-offset: 2px; }
   button { font-family: var(--sans); }
   button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, .axis:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
@@ -48,32 +49,37 @@
   .eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
   .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
   sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
-  sup.cite a { text-decoration: none; }
+  /* Citation numbers are tiny, so each link's tap area reaches past its glyphs without moving the text. */
+  sup.cite a { text-decoration: none; padding-block: 12px; }
+  sup.cite a:first-child { padding-left: 4px; margin-left: -4px; }
+  sup.cite a:last-child { padding-right: 4px; margin-right: -4px; }
   section { margin-top: 88px; }
 
   /* ---------- scrollytelling ---------- */
   figure { margin: 0; }
-  @media (max-width: 919px) { .axis text { font-size: 18px; } .ringlbl { font-size: 13px; } }
-  /* Phones: the chart is pinned to the top half, so step text sits low in each step and rises into the visible half. */
-  @media (max-width: 919px) { .step:not(:first-child) { justify-content: flex-end; min-height: 92vh; padding-bottom: 6vh; } }
   .scrolly { display: grid; margin-top: 20px; }
   .sticky { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 6px 10px; }
   #radar { display: block; width: 100%; height: auto; max-height: 46vh; margin: 0 auto; overflow: visible; }
   .steps { position: relative; z-index: 1; }
-  .step { min-height: 78vh; padding-block: 24px; display: flex; flex-direction: column; justify-content: center; }
-  .step:first-child { min-height: 0; justify-content: flex-start; padding-top: 12px; padding-bottom: 38vh; }
+  /* Stacked (phones, tablets held upright): the chart is pinned to the top and the cards scroll up beneath it.
+     Each card leads its step, and the space after it leaves the new chart in view before the next card arrives. */
+  .step { padding-block: 0 40vh; }
+  .step:first-child { padding-top: 12px; }
   .step-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; }
   .step h2 { font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin-bottom: 8px; }
   .step p { font-size: 1.1rem; line-height: 1.5; margin: 0 0 10px; }
   .step p:last-child { margin-bottom: 0; }
   .step .kicker { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 
-  @media (min-width: 920px) {
-    .scrolly { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+  /* Side by side (desktops, and phones held sideways): the chart is pinned beside the text.
+     The script reads the column count to pick where a step takes over, so this query needs no copy there. */
+  @media (min-width: 920px), (min-aspect-ratio: 1/1) and (min-width: 560px) {
+    .scrolly { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); }
     .sticky { top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; padding: 0; }
-    #radar { max-height: 72vh; }
-    .step { min-height: 86vh; }
-    .step:first-child { padding-bottom: 28vh; }
+    /* Leave room under the chart for its legend and score line on short screens. */
+    #radar { max-height: min(72vh, calc(100vh - 130px)); }
+    .step { min-height: 86vh; padding-block: 24px; display: flex; flex-direction: column; justify-content: center; }
+    .step:first-child { min-height: 0; justify-content: flex-start; padding-bottom: 28vh; }
     .step-card { background: transparent; border: 0; padding: 0; transition: opacity 0.3s; }
     .step:not(.active) .step-card { opacity: 0.35; }
   }
@@ -85,18 +91,20 @@
   #gNormal { transform-box: view-box; transform-origin: 280px 258px; transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.45s; }
   #gNormal.zoomed { transform: scale(2.5); }
   @media (prefers-reduced-motion: reduce) { .grid-layer, #gNormal { transition: none; } }
-  .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
-  .ring.one { stroke: var(--muted); stroke-dasharray: 3 3; }
+  /* fitChart() sets --u to chart units per screen pixel, so strokes and text keep their on-screen size however large the chart is drawn. */
+  .ring { fill: none; stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
+  .ring.one { stroke: var(--muted); }
   .beyond { fill: url(#beyondHatch); }
   .beyond-line { stroke: var(--ai); stroke-width: 1; opacity: 0.2; }
-  .spoke { stroke: var(--rule); stroke-width: 1; }
-  .spoke.sel { stroke: var(--ink); stroke-width: 1.5; }
-  .ringlbl { font: 500 12px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; stroke-linejoin: round; }
-  .human { fill: var(--human-fill); stroke: var(--human); stroke-width: 2.25; stroke-linejoin: round; }
-  .ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: 2.25; stroke-linejoin: round; }
+  .spoke { stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
+  .spoke.sel { stroke: var(--ink); stroke-width: calc(var(--u, 1) * 1.5px); }
+  .ringlbl { font: 500 var(--ring-fs, 12px) var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: calc(var(--u, 1) * 3.5px); stroke-linejoin: round; }
+  .human { fill: var(--human-fill); stroke: var(--human); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
+  .ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
   .dot { fill: var(--ai); transition: opacity 0.3s; }
   .axis { cursor: pointer; outline: none; }
-  .axis text { font: 500 13.5px var(--sans); fill: var(--ink); }
+  .axis text { font: 500 var(--axis-fs, 13.5px) var(--sans); fill: var(--ink); }
+  .axis .hit { fill: transparent; }
   .axis.extra text { fill: var(--muted); font-style: italic; }
   .axis:hover text, .axis:focus-visible text { fill: var(--ai); }
   .axis.sel text { font-weight: 700; fill: var(--ai); font-style: normal; }
@@ -122,6 +130,12 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .chips button { border: 1px solid var(--rule); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
   .chips button[aria-pressed="true"] { background: var(--human); border-color: var(--human); color: var(--bg); }
+  /* Touch screens: controls get finger-sized targets. */
+  @media (any-pointer: coarse) {
+    .play, .chips button { min-height: 44px; }
+    input[type="range"] { height: 44px; }
+    .scoreline a, .axisnote a { padding-block: 10px; }
+  }
   .dial-wrap { margin-top: 14px; }
 
   /* timeline */
@@ -419,7 +433,7 @@
 
   var defs = el('defs', {});
   var pat = el('pattern', { id: 'beyondHatch', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
-  el('line', { x1: 0, y1: 0, x2: 0, y2: 7, 'class': 'beyond-line' }, pat);
+  var patLine = el('line', { x1: 0, y1: 0, x2: 0, y2: 7, 'class': 'beyond-line' }, pat);
   var pat2 = el('pattern', { id: 'beyondHatch2', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
   el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
   el('clipPath', { id: 'chartClip' }, defs).appendChild(document.createElementNS(NS, 'circle'));
@@ -433,37 +447,123 @@
   svg.insertBefore(gRingLbl, gFlipLbl);
   var spokes = [], labels = [], dots = [], builtN = 0;
 
-  var small = window.matchMedia('(max-width: 919px)').matches;
-  // Phones get a wider viewBox so the larger axis labels fit inside the screen.
-  if (small) svg.setAttribute('viewBox', '-45 20 650 490');
+  /* ---------- fitting the chart to its screen ---------- */
+  // The geometry stays in fixed chart units. Text, strokes, dots and tap targets are sized in screen
+  // pixels instead, and the viewBox is fitted around the labels. So a phone gets labels as readable
+  // as a desktop's, around a smaller chart.
+  var u = 1, axisFs = 13.5, ringFs = 12, fitKey = '';
+  var gMeasure = el('g', { visibility: 'hidden', 'aria-hidden': 'true' });
+  var ALL = AXES.map(function (a, i) { return i; }), CORE = ALL.filter(function (i) { return !AXES[i].extra; });
+  // Axis labels at font size fs, in chart units. The offsets were tuned at 13.5 and scale with it.
+  function axisLabels(idx, parent, fs) {
+    var n = idx.length, lh = 1.12 * fs, lr = R + 6 + 0.6 * fs;
+    var groups = idx.map(function (i, j) {
+      var ax = AXES[i], a = ang(j, n), s = Math.sin(a), c = Math.cos(a), L = ax.lines.length;
+      var x = CX + lr * s, y = CY - lr * c, anchor = s > 0.2 ? 'start' : (s < -0.2 ? 'end' : 'middle');
+      var y0 = c > 0.5 ? y - (L - 1) * lh - 0.3 * fs : (c < -0.5 ? y + 0.95 * fs : y - (L - 1) * lh / 2 + 0.37 * fs);
+      var g = el('g', { 'class': 'axis' + (ax.extra ? ' extra' : '') }, parent);
+      var tx = el('text', { x: x.toFixed(1), y: y0.toFixed(1), 'text-anchor': anchor }, g);
+      ax.lines.forEach(function (line, li) { var ts = el('tspan', { x: x.toFixed(1), dy: li === 0 ? 0 : lh.toFixed(1) }, tx); ts.textContent = line; });
+      return g;
+    });
+    // On a small chart the labels are large beside it, so neighbours can collide.
+    // Push the one nearer the top or bottom further out.
+    var items = groups.map(function (g, j) { var b = g.firstChild.getBBox(); return { t: g.firstChild, c: Math.cos(ang(j, n)), x: b.x, y: b.y, w: b.width, h: b.height }; });
+    for (var pass = 0; pass < 3; pass++) items.forEach(function (p, j) {
+      var q = items[(j + 1) % n], up = p.y < q.y ? p : q, lo = up === p ? q : p;
+      var over = up.y + up.h + 0.25 * fs - lo.y;
+      if (over <= 0 || Math.min(p.x + p.w, q.x + q.w) <= Math.max(p.x, q.x)) return;
+      var m = Math.abs(p.c) > Math.abs(q.c) ? p : q, d = m.c > 0 ? -over : over;
+      m.y += d; m.t.setAttribute('y', (+m.t.getAttribute('y') + d).toFixed(1));
+    });
+    return groups;
+  }
+  // The viewBox that holds the plot and every label (with and without the extras) at font size fs.
+  function labelBox(fs) {
+    svg.style.setProperty('--axis-fs', fs + 'px');
+    axisLabels(ALL, gMeasure, fs); axisLabels(CORE, gMeasure, fs);
+    var b = gMeasure.getBBox(), pad = 0.5 * fs;
+    while (gMeasure.firstChild) gMeasure.removeChild(gMeasure.firstChild);
+    // Centred left to right, like the legend and score line under it.
+    var half = Math.max(CX - b.x, b.x + b.width - CX, R) + pad;
+    var top = Math.min(b.y, CY - R) - pad, bottom = Math.max(b.y + b.height, CY + R) + pad;
+    return [CX - half, top, 2 * half, bottom - top];
+  }
+  // Returns true when the fit changed, so the grid needs rebuilding.
+  function fitChart() {
+    var W = svg.parentNode.clientWidth, Hmax = parseFloat(getComputedStyle(svg).maxHeight) || Infinity;
+    if (!W || W + 'x' + Hmax === fitKey) return false;
+    fitKey = W + 'x' + Hmax;
+    var T = Math.min(W, 1.3 * Hmax) < 500 ? 12.5 : 13.5; // axis label size on screen, in px
+    // Bigger labels need a bigger viewBox, which draws everything smaller, so settle on a fixed point.
+    var fs = T, box, s;
+    for (var pass = 0; pass < 6; pass++) {
+      box = labelBox(fs); s = Math.min(W / box[2], Hmax / box[3]);
+      if (Math.abs(T / s - fs) < 0.1) break;
+      fs = T / s;
+    }
+    u = 1 / s; axisFs = fs; ringFs = (T - 1.5) * u;
+    svg.setAttribute('viewBox', box.map(function (v) { return v.toFixed(1); }).join(' '));
+    svg.style.setProperty('--u', u.toFixed(4));
+    svg.style.setProperty('--axis-fs', fs.toFixed(2) + 'px');
+    svg.style.setProperty('--ring-fs', ringFs.toFixed(2) + 'px');
+    pat.setAttribute('width', (7 * u).toFixed(2)); pat.setAttribute('height', (7 * u).toFixed(2));
+    patLine.setAttribute('y2', (7 * u).toFixed(2)); patLine.style.strokeWidth = u.toFixed(3);
+    builtN = 0;
+    return true;
+  }
+
   function buildGrid(idx) {
     var n = idx.length;
     [gNormal, gRingLbl, gFlip, gFlipLbl, gSpokes, gLabels, gDots].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
     var outer = pts(const_(n, R)).split(' '), inner = pts(const_(n, R * rmap(3))).split(' ').reverse();
     el('path', { d: 'M' + outer.join(' L') + ' Z M' + inner.join(' L') + ' Z', 'class': 'beyond', 'fill-rule': 'evenodd' }, gNormal);
-    [1, 2, 3, 4].forEach(function (k) { el('polygon', { points: pts(const_(n, R * rmap(k))), 'class': 'ring' + (k === 1 ? ' one' : '') }, gNormal); });
+    [1, 2, 3, 4].forEach(function (k) {
+      var a = { points: pts(const_(n, R * rmap(k))), 'class': 'ring' };
+      if (k === 1) { a['class'] += ' one'; a['stroke-dasharray'] = (3 * u).toFixed(2); }
+      el('polygon', a, gNormal);
+    });
     [-2, -1, 1].forEach(function (k) { el('polygon', { points: pts(const_(n, R0 + K * k)), 'class': 'ring' }, gFlip); });
-    var a0 = Math.PI / n;
-    [['Capable adult', R * rmap(1)], ['Professional', R * rmap(2)], ['Best human', R * rmap(3)]].forEach(function (r) {
-      var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gRingLbl); t.textContent = r[0];
-    });
-    [['1 rung above AI', R0 + K], ['1 rung below AI', R0 - K]].forEach(function (r) {
-      var t = el('text', { x: (CX + r[1] * Math.sin(a0) + 3).toFixed(1), y: (CY - r[1] * Math.cos(a0) + 4).toFixed(1), 'class': 'ringlbl' }, gFlipLbl); t.textContent = r[0];
-    });
     spokes = idx.map(function (_, j) { var p = xy(j, n, R); return el('line', { x1: CX, y1: CY, x2: p[0].toFixed(1), y2: p[1].toFixed(1), 'class': 'spoke' }, gSpokes); });
-    dots = idx.map(function () { return el('circle', { r: 3.2, 'class': 'dot' }, gDots); });
-    labels = idx.map(function (i, j) {
-      var ax = AXES[i], a = ang(j, n), s = Math.sin(a), c = Math.cos(a), lr = R + 14, lh = small ? 19 : 15;
-      var x = CX + lr * s, y = CY - lr * c, anchor = s > 0.2 ? 'start' : (s < -0.2 ? 'end' : 'middle');
-      var L = ax.lines.length, y0 = c > 0.5 ? y - (L - 1) * lh - 4 : (c < -0.5 ? y + 13 : y - (L - 1) * lh / 2 + 5);
-      var g = el('g', { 'class': 'axis' + (ax.extra ? ' extra' : ''), tabindex: 0, role: 'button', 'aria-label': ax.name + ': show details' }, gLabels);
-      var tx = el('text', { x: x.toFixed(1), y: y0.toFixed(1), 'text-anchor': anchor }, g);
-      ax.lines.forEach(function (line, li) { var ts = el('tspan', { x: x.toFixed(1), dy: li === 0 ? 0 : lh }, tx); ts.textContent = line; });
+    dots = idx.map(function () { return el('circle', { r: (3.2 * u).toFixed(2), 'class': 'dot' }, gDots); });
+    var boxes = [];
+    labels = axisLabels(idx, gLabels, axisFs).map(function (g, j) {
+      var i = idx[j], ax = AXES[i], tx = g.firstChild, b = tx.getBBox();
+      boxes.push(b);
+      // A transparent box behind each label makes a tap target of at least 44px.
+      var w = Math.max(b.width + 12 * u, 44 * u), h = Math.max(b.height + 12 * u, 44 * u);
+      g.insertBefore(el('rect', { x: (b.x + (b.width - w) / 2).toFixed(1), y: (b.y + (b.height - h) / 2).toFixed(1), width: w.toFixed(1), height: h.toFixed(1), 'class': 'hit' }, g), tx);
+      g.setAttribute('tabindex', 0); g.setAttribute('role', 'button'); g.setAttribute('aria-label', ax.name + ': show details');
       function pick() { state.sel = state.sel === i ? -1 : i; paintSel(); }
       g.addEventListener('click', pick);
       g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       return g;
     });
+
+    // Ring labels sit just right of the top spoke. If one would run into an axis label, a long name
+    // gives way to its short form, then the label slides left until it clears.
+    var a0 = Math.PI / n;
+    function clash(b) {
+      return boxes.reduce(function (m, a) {
+        var level = a.y < b.y + b.height && b.y < a.y + a.height;
+        return level && a.x > b.x ? Math.max(m, b.x + b.width + 0.4 * ringFs - a.x) : m;
+      }, 0);
+    }
+    function ringLabel(parent, r, text, short) {
+      var x = CX + r * Math.sin(a0) + 0.25 * ringFs, y = CY - r * Math.cos(a0) + 0.33 * ringFs;
+      var t = el('text', { x: x.toFixed(1), y: y.toFixed(1), 'class': 'ringlbl' }, parent);
+      t.textContent = text;
+      var over = clash(t.getBBox());
+      if (over > 0 && short) { t.textContent = short; over = clash(t.getBBox()); }
+      if (over > 0) t.setAttribute('x', (x - over).toFixed(1));
+      return t.textContent === short;
+    }
+    ringLabel(gRingLbl, R * rmap(1), 'Capable adult');
+    ringLabel(gRingLbl, R * rmap(2), 'Professional');
+    ringLabel(gRingLbl, R * rmap(3), 'Best human');
+    // The flipped view's two labels share one form, so they read as a pair.
+    var shortFlip = ringLabel(gFlipLbl, R0 + K, '1 rung above AI', '1 rung above');
+    ringLabel(gFlipLbl, R0 - K, shortFlip ? '1 rung below' : '1 rung below AI');
     builtN = n;
   }
 
@@ -561,15 +661,31 @@
     document.querySelectorAll('.step').forEach(function (el) { el.classList.toggle('active', +el.dataset.step === n); });
     render(animate);
   }
-  var stepEls = document.querySelectorAll('.step');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
+  var stepEls = document.querySelectorAll('.step'), scrolly = document.querySelector('.scrolly'), io = null, stacked = null;
+  // Side by side, a step takes over as it reaches mid-screen. Stacked, the chart covers the top of the
+  // screen, so a step takes over once its card has risen a quarter of the way into view.
+  function watchSteps() {
+    var now = getComputedStyle(scrolly).gridTemplateColumns.split(' ').length < 2;
+    if (!('IntersectionObserver' in window) || now === stacked) return;
+    stacked = now;
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { var n = +en.target.dataset.step; if (n !== state.step) { stopPlay(); applyStep(n, true); } }
       });
-    }, { rootMargin: '-55% 0px -44% 0px' });
+    }, { rootMargin: stacked ? '-75% 0px -24% 0px' : '-55% 0px -44% 0px' });
     stepEls.forEach(function (s) { io.observe(s); });
   }
+
+  /* ---------- rotation and resizing ---------- */
+  var resizing = false;
+  window.addEventListener('resize', function () {
+    if (resizing) return;
+    resizing = true;
+    requestAnimationFrame(function () { resizing = false; watchSteps(); if (fitChart()) render(false); });
+  });
+  // Labels are measured in the fallback font until the web font arrives, so fit again then.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitKey = ''; if (fitChart()) render(false); });
 
   /* hero time controls */
   var $t = $('t'), $play = $('play'), playing = false, raf = null, timer = null, last = 0;
@@ -638,6 +754,8 @@
   document.querySelectorAll('sup.cite[data-s]').forEach(function (s) { s.outerHTML = cites(s.dataset.s.split(' ')); });
   $('sourceList').innerHTML = srcOrder.map(function (k) { return '<li><a href="' + SRC[k][1] + '" target="_blank" rel="noopener">' + SRC[k][0] + '</a></li>'; }).join('');
 
+  fitChart();
+  watchSteps();
   applyStep(0, false);
 })();
 </script>
