@@ -22,6 +22,8 @@ Original prototype: https://claude.ai/artifact/JWRzDqwgkKkGzYz2ddxwiS (created o
 | `research/05-agi-framing.md` | Jaggedness, AGI definitions, counterarguments, chart methodology |
 | `research/06-milestones-2025-2026.md` | Fact-check of slider milestones, including Navier–Stokes |
 | `docs/PLAN.md` | Story structure, chart methodology, open decisions |
+| `docs/BACKLOG.md` | Remaining design work in order, decisions waiting on Ivan, how to resume |
+| `PRODUCT.md` | Product record: reader, stance, positioning, constraints, evidence |
 | `site/index.html` | The page: layout, chart and scroll logic |
 | `site/data.js` | All chart data, evidence and sources |
 
