@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .h { fill: none; stroke: #A35F00; }
+    .a { fill: rgba(42, 69, 207, 0.2); stroke: #2A45CF; }
+    @media (prefers-color-scheme: dark) {
+      .h { stroke: #F2A93E; }
+      .a { fill: rgba(131, 152, 255, 0.24); stroke: #8398FF; }
+    }
+    polygon { stroke-width: 2; stroke-linejoin: round; }
+  </style>
+  <polygon class="h" points="16,6.5 23.1,8.9 24.5,16 23.8,23.8 16,25 8.6,23.4 4.5,16 9.6,9.6"/>
+  <polygon class="a" points="16,2 20.2,11.8 29.5,16 19.5,19.5 16,28 12.8,19.2 8,16 7.2,7.2"/>
+</svg>

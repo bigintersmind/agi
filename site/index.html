@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Two jagged minds</title>
 <meta name="description" content="Humans and AI are both jagged. Measure the whole shape of what each can do, not just where AI falls short of us, and the picture changes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,6 +43,7 @@
   /* viewport-fit=cover lets the page run under a sideways phone's notch, so the gutters make room for it. */
   .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); padding-block: 28px 64px; }
   a { color: var(--ai); text-underline-offset: 2px; }
+  ::selection { background: var(--ai-fill); }
   button { font-family: var(--sans); }
   button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, .axis:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
 
@@ -50,7 +52,6 @@
   h3 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 6px; }
   .lede { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; color: var(--muted); max-width: 40ch; margin: 0; }
   .byline { font: 500 14px/1.4 var(--sans); color: var(--muted); margin: 14px 0 0; }
-  .eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
   .prose p { font-size: 1.14rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
   sup.cite { font: 500 0.68em var(--sans); line-height: 0; }
   /* Citation numbers are tiny, so each link's tap area reaches past its glyphs without moving the text,
@@ -75,13 +76,14 @@
   .step h2 { font-size: clamp(1.45rem, 3.4vw, 1.9rem); margin-bottom: 8px; }
   .step p { font-size: 1.1rem; line-height: 1.5; margin: 0 0 10px; }
   .step p:last-child { margin-bottom: 0; }
-  .step .kicker { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 
   /* Side by side (desktops, and phones held sideways): the chart is pinned beside the text.
      The script reads the column count to pick where a step takes over, so this query needs no copy there. */
   @media (min-width: 920px), (min-aspect-ratio: 1/1) and (min-width: 560px) {
     .scrolly { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); }
-    .sticky { top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; padding: 0; }
+    /* The pinned figure sits in the middle of the screen, level with the step being read. centreFigure() sets
+       --fig-h; a figure taller than the screen falls back to the top edge. */
+    .sticky { top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc((100vh - var(--fig-h, 100vh)) / 2)); top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc((100svh - var(--fig-h, 100svh)) / 2)); align-self: start; padding: 0; }
     /* Leave room under the chart for its legend and score line on short screens. */
     #radar { max-height: min(72vh, calc(100vh - 130px)); }
     .step { min-height: 86vh; padding-block: 24px; display: flex; flex-direction: column; justify-content: center; }
@@ -105,7 +107,10 @@
   .spoke { stroke: var(--rule); stroke-width: calc(var(--u, 1) * 1px); }
   .spoke.sel { stroke: var(--ink); stroke-width: calc(var(--u, 1) * 1.5px); }
   .ringlbl { font: 500 var(--ring-fs, 12px) var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: calc(var(--u, 1) * 3.5px); stroke-linejoin: round; }
-  .human { fill: var(--human-fill); stroke: var(--human); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
+  /* The person's fill is masked out wherever AI's shape lies over it, so the amber and blue tints never mix:
+     amber shows only where the person reaches past AI. */
+  .human-fill { fill: var(--human-fill); }
+  .human { fill: none; stroke: var(--human); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
   .ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
   /* Step 5: AI's score as a ring the dial moves. Its halo breaks the lines it crosses, so it reads as a score
      and not as part of the shape. It fades in once the shapes have settled, and out at once. */
@@ -144,9 +149,13 @@
   .year { font: 600 1.3rem var(--sans); font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: right; }
   input[type="range"] { width: 100%; margin: 0; accent-color: var(--ai); }
   .ticks { display: flex; justify-content: space-between; font: 400 12.5px var(--sans); color: var(--muted); margin-top: 4px; }
-  .milestone { font-size: 1.02rem !important; line-height: 1.45; color: var(--muted); margin-top: 10px !important; min-height: 4.4em; }
+  .step .milestone { font-size: 1.02rem; line-height: 1.45; color: var(--muted); margin-top: 10px; min-height: 4.4em; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .chips button { border: 1px solid var(--control-edge); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  @media (hover: hover) {
+    .play:hover { background: var(--ai-soft); }
+    .chips button:hover { border-color: var(--ink); }
+  }
   .chips button[aria-pressed="true"] { background: var(--human); border-color: var(--human); color: var(--on-human); }
   @media (forced-colors: active) { .chips button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; } }
   /* Touch screens: controls get finger-sized targets. */
@@ -164,8 +173,9 @@
   .timeline li.llm::before { background: var(--ai); }
   .timeline .yr { font: 600 1rem var(--sans); font-variant-numeric: tabular-nums; }
   .timeline .what { font-size: 1.06rem; line-height: 1.45; }
-  blockquote.pull { margin: 26px 0 0; padding: 0 0 0 18px; border-left: 3px solid var(--ai); font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.3; font-style: italic; max-width: 32ch; }
-  blockquote.pull footer { font: 400 14px/1.45 var(--sans); font-style: normal; color: var(--muted); margin-top: 8px; }
+  /* The opening quote mark hangs into the margin, so the quote's words line up with the text above. */
+  blockquote.pull { margin: 34px 0 0; padding: 0; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.3; font-style: italic; max-width: 32ch; text-indent: -0.4em; text-wrap: balance; }
+  blockquote.pull footer { font: 400 14px/1.45 var(--sans); font-style: normal; color: var(--muted); margin-top: 8px; text-indent: 0; }
 
   /* pairs */
   .pair { display: grid; gap: 22px; margin-top: 22px; }
@@ -242,7 +252,10 @@
   .methods ul { padding-left: 18px; margin: 0; }
   .methods li { margin-bottom: 8px; }
   .cmp { width: 100%; border-collapse: collapse; font: 400 14px var(--sans); margin-top: 8px; }
-  .cmp th, .cmp td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .cmp th, .cmp td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+  /* Number columns align right. Tabular figures would line them up too, but in this font they also space out
+     the punctuation ("10 . 0"). */
+  .cmp th + th, .cmp td + td { text-align: right; }
   .cmp th { font-weight: 600; color: var(--muted); }
   .scroll-x { overflow-x: auto; }
   .sources { font: 400 13.5px/1.5 var(--sans); padding-left: 1.8em; }
@@ -280,7 +293,7 @@
     <div class="steps">
       <div class="step" data-step="0">
         <div class="step-card">
-          <p class="kicker">How we usually see it</p>
+          <h2>How we usually see it</h2>
           <p>Each spoke is one ability. The amber outline is a capable adult, and the blue shape is the best AI reported at each date. AGI tests stop at the amber line: nothing past it counts. Press play to watch four years of progress.</p>
           <div class="time-row">
             <button type="button" class="play" id="play">Play</button>
@@ -293,7 +306,6 @@
 
       <div class="step" data-step="1">
         <div class="step-card">
-          <p class="kicker">Step 1</p>
           <h2>Take the ceiling off</h2>
           <p>Same data, with no cap at human level. The rings now climb a ladder of people: capable adult, professional, best human. The hatched outer band is ability no person has.</p>
           <p>It's hard to appreciate an ability you don't have. So the parts of AI that reach furthest past us are the easiest to discount.</p>
@@ -302,7 +314,6 @@
 
       <div class="step" data-step="2">
         <div class="step-card">
-          <p class="kicker">Step 2</p>
           <h2>Count what the test leaves out</h2>
           <p>AGI tests skip some abilities by design. Add four back, two where AI leads (languages, coding) and two where people do (physical skill, long projects). The average barely moves, because the gains and losses cancel out. But both minds get more jagged.</p>
         </div>
@@ -310,7 +321,6 @@
 
       <div class="step" data-step="3">
         <div class="step-card">
-          <p class="kicker">Step 3</p>
           <h2>Nobody is a circle</h2>
           <p>The capable-adult ring is an average, and nobody is average at everything. Real people have spikes too. Pick one:</p>
           <div class="chips" id="people" role="group" aria-label="Who to compare AI with"></div>
@@ -319,7 +329,6 @@
 
       <div class="step" data-step="4">
         <div class="step-card">
-          <p class="kicker">Step 4</p>
           <h2>Flip the ruler</h2>
           <p>Whoever you measure against looks like a perfect circle. So make AI the ruler instead. The blue circle is AI, and each ring in or out is one rung of the ladder, such as capable adult to professional.</p>
           <p>Now people turn jagged: far ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
@@ -329,7 +338,6 @@
 
       <div class="step" data-step="5">
         <div class="step-card">
-          <p class="kicker">Step 5</p>
           <h2>Where it still breaks</h2>
           <p>A total can hide a fatal flaw. An AI that can't learn on the job fails at its weakest point, however strong it is elsewhere. The thin blue ring is AI's score. How much should weak spots count?</p>
           <div class="dial-wrap">
@@ -342,7 +350,6 @@
   </div>
 
   <section id="stopped">
-    <p class="eyebrow">Normalized</p>
     <h2>Superhuman things we stopped noticing</h2>
     <div class="prose"><p>Machines have been passing people for 80 years. Each time, the feat stopped counting as intelligence. In 2022, professional forecasters gave AI a 2.3% chance of Olympiad gold by 2025.<sup class="cite" data-s="forecast"></sup> It happened in July 2025.</p></div>
     <div class="table-legend">
@@ -354,7 +361,6 @@
   </section>
 
   <section id="reverse">
-    <p class="eyebrow">Reverse common sense</p>
     <h2>Easy for one mind, hard for the other</h2>
     <div class="pair">
       <div><h3><span class="sw h"></span>Easy for you, hard for AI</h3><ul id="easyYou"></ul></div>
@@ -363,8 +369,7 @@
   </section>
 
   <section id="objection">
-    <p class="eyebrow">The strongest objection</p>
-    <h2>Maybe the weakest link is what matters</h2>
+    <h2>The strongest objection: maybe the weakest link is what matters</h2>
     <div class="prose"><p>When the steps of a job depend on each other, one weak step can sink it. Economists call this the O-ring problem, after the seal that failed on the Challenger.<sup class="cite" data-s="oring"></sup> Judged task by task, AI now matches professionals most of the time. Judged on whole projects, it still mostly falls short.</p></div>
     <div class="stats">
       <div class="stat"><div class="big">70.9%</div><p>of single, well-specified work tasks where GPT-5.2 matched or beat experienced professionals in blind grading (Dec 2025, reported by OpenAI).<sup class="cite" data-s="gpt52 gdpval"></sup></p></div>
@@ -375,15 +380,13 @@
   </section>
 
   <section id="close" class="prose">
-    <p class="eyebrow">So, is it AGI?</p>
     <h2>A mind comparable to ours, shaped very differently</h2>
-    <p>By the AGI test, not yet. AGI asks whether AI can stand in for a person across the board, and 2026 AI still can't, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
+    <p>So, is it AGI? By the AGI test, not yet. AGI asks whether AI can stand in for a person across the board, and 2026 AI still can't, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
     <p>But judge it by the whole shape of what it can do, not by its weakest point, and AI is already a mind comparable to ours. In four years it went from fumbling multiplication to research mathematics, and from reading nothing to reading a novel in seconds. Even Google DeepMind's 2026 AGI framework notes that AI “already possess[es] some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
     <p>So “is it as good as us yet?” is the wrong question. Ask what it's good at, and what we're good at. The answer changes every few months.</p>
   </section>
 
   <section id="evidence">
-    <p class="eyebrow">The evidence</p>
     <h2>Every ability, without the radar</h2>
     <div class="prose"><p>Radar charts can mislead, so here is the same data as one line per ability. Open a row for its sources.</p></div>
     <div class="table-legend">
@@ -402,7 +405,6 @@
   </section>
 
   <section id="methods">
-    <p class="eyebrow">How this was made</p>
     <h2>Methods and limits</h2>
     <div class="methods">
       <ul>
@@ -420,7 +422,6 @@
   </section>
 
   <section id="sources">
-    <p class="eyebrow">Sources</p>
     <h2>Where every number comes from</h2>
     <ol class="sources" id="sourceList"></ol>
     <p class="fine">Prototype, September 2026. Several 2026 results are recent and under review, notably the Navier–Stokes construction, which the Clay Institute calls “apparently settled” but has not accepted. Research notes behind every number are in the project's research folder. Corrections welcome.</p>
@@ -459,15 +460,18 @@
     if (p === 0) return Math.exp(v.reduce(function (s, x) { return s + Math.log(x); }, 0) / n);
     return Math.pow(v.reduce(function (s, x) { return s + Math.pow(x, p); }, 0) / n, 1 / p);
   }
+  // Ladder words, with the same bands on every rung. Within 0.15 of a rung is "about" it. Otherwise, up to 0.4
+  // past the lower rung is "a little above" it, 0.4 to 0.6 is "between" the two, and beyond that "a little below" the upper one.
+  var RUNG = ['', 'a capable adult', 'professional level', 'the best humans'];
   function words(L) {
     if (L < 0.5) return 'well below a capable adult';
-    if (L < 0.9) return 'below a capable adult';
-    if (L < 1.1) return 'about a capable adult';
-    if (L < 1.6) return 'between a capable adult and a professional';
-    if (L < 2.1) return 'about professional level';
-    if (L < 2.8) return 'between professional and the best humans';
-    if (L < 3.1) return 'about the best humans';
-    return 'beyond any human';
+    if (L < 0.85) return 'below a capable adult';
+    if (L >= 3.15) return 'beyond any human';
+    var near = Math.round(L), lo = Math.floor(L), f = L - lo;
+    if (Math.abs(L - near) < 0.15) return 'about ' + RUNG[near];
+    if (f < 0.4) return 'a little above ' + RUNG[lo];
+    if (f < 0.6) return 'between ' + RUNG[lo] + ' and ' + RUNG[lo + 1];
+    return 'a little below ' + RUNG[lo + 1];
   }
   function person(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
   function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
@@ -501,11 +505,15 @@
   var patLine = el('line', { x1: 0, y1: 0, x2: 0, y2: 7, 'class': 'beyond-line' }, pat);
   var pat2 = el('pattern', { id: 'beyondHatch2', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-45)' }, defs);
   el('line', { x1: 0, y1: 0, x2: 0, y2: 6, 'class': 'beyond-line' }, pat2);
+  var aiCut = el('mask', { id: 'aiCut', maskUnits: 'userSpaceOnUse', x: -500, y: -500, width: 1600, height: 1600 }, defs);
+  el('rect', { x: -500, y: -500, width: 1600, height: 1600, fill: '#fff' }, aiCut);
+  var aiCutPoly = el('polygon', { fill: '#000' }, aiCut);
   el('clipPath', { id: 'chartClip' }, defs).appendChild(document.createElementNS(NS, 'circle'));
   var clipC = svg.querySelector('#chartClip circle'); clipC.setAttribute('cx', CX); clipC.setAttribute('cy', CY); clipC.setAttribute('r', R + 1.5);
   var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)', 'aria-hidden': 'true' });
   // Ring labels are hidden from screen readers; the SVG's <desc> names the ladder instead.
   var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', { 'aria-hidden': 'true' });
+  var humanFill = el('polygon', { 'class': 'human-fill', mask: 'url(#aiCut)', 'aria-hidden': 'true' });
   var humanPoly = el('polygon', { 'class': 'human', 'aria-hidden': 'true' }), aiPoly = el('polygon', { 'class': 'ai', 'aria-hidden': 'true' });
   // The score ring sits under the dots, so at "Weakest link only" the lowest points rest on it.
   var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
@@ -640,7 +648,9 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = { ai: [], hu: [] }, anim = null;
   function setShapes(ai, hu) {
-    aiPoly.setAttribute('points', pts(ai)); humanPoly.setAttribute('points', pts(hu));
+    var pa = pts(ai), ph = pts(hu);
+    aiPoly.setAttribute('points', pa); aiCutPoly.setAttribute('points', pa);
+    humanPoly.setAttribute('points', ph); humanFill.setAttribute('points', ph);
     dots.forEach(function (d, j) { var p = xy(j, ai.length, ai[j]); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
     cur = { ai: ai, hu: hu };
   }
@@ -709,6 +719,7 @@
     else if (weakest.length) line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.map(function (i) { return lower(AXES[i].name); }).join(' and ') + '.';
     else if (onDial) line = DIAL[state.dial].label + ': AI averages ' + wA + '.';
     else if (state.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';
+    else if (state.person === 'all') line = 'Counting everything, AI averages ' + wA + '. The best human at everything would be on the top human rung throughout.';
     else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
     else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
     if (line !== shownLine) { shownLine = line; $('scoreline').innerHTML = line; }
@@ -795,14 +806,18 @@
   }
 
   /* ---------- rotation and resizing ---------- */
+  // Side by side, the CSS centres the pinned figure using its height. It's measured only when the layout changes,
+  // not as the caption's text changes, so the chart never shifts while it's being read.
+  var sticky = document.querySelector('.sticky');
+  function centreFigure() { sticky.style.setProperty('--fig-h', sticky.offsetHeight + 'px'); }
   var resizing = false;
   window.addEventListener('resize', function () {
     if (resizing) return;
     resizing = true;
-    requestAnimationFrame(function () { resizing = false; watchSteps(); if (fitChart()) render(false); });
+    requestAnimationFrame(function () { resizing = false; watchSteps(); if (fitChart()) render(false); centreFigure(); });
   });
   // Labels are measured in the fallback font until the web font arrives, so fit again then.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitKey = ''; if (fitChart()) render(false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitKey = ''; if (fitChart()) render(false); centreFigure(); });
 
   /* hero time controls */
   var $t = $('t'), $play = $('play'), playing = false, raf = null, timer = null, last = 0;
@@ -878,6 +893,7 @@
   fitChart();
   watchSteps();
   applyStep(0, false);
+  centreFigure();
   booted = true;
 })();
 </script>

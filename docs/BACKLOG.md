@@ -2,11 +2,11 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-24, after the harden pass. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-24, after the polish pass. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
-The first design critique scored the page 23/36 ("Acceptable"). The full report is `.impeccable/critique/2026-09-25T01-50-26Z__site-index-html.md`, and `/impeccable polish` reads it.
+The first design critique scored the page 23/36 ("Acceptable"). The full report is `.impeccable/critique/2026-09-25T01-50-26Z__site-index-html.md`, Its priority issues have all been worked through, and the snapshot is marked closed.
 
 What Ivan agreed after the critique:
 - Fix the readable-chart issues first.
@@ -102,20 +102,47 @@ What Ivan agreed after the critique:
     - Two Play runs.
     - Not yet tested with a real screen reader (VoiceOver or NVDA).
 
+- **Polish.**
+  - **Section labels removed (decision 5).**
+    - The seven small uppercase labels above section headings and the six in the step cards are gone.
+    - Two carried meaning, so they moved into the text. "The strongest objection: maybe the weakest link is what matters" is now one heading, and the closing's first line starts "So, is it AGI?".
+    - Step 0's label became its heading, "How we usually see it".
+  - **Finer score-line words (decision 9).** `words()` now uses the same bands on every rung.
+    - Within 0.15 of a rung reads "about" it. Beyond that, up to 0.4 past the lower rung reads "a little above", 0.4–0.6 "between", and past 0.6 "a little below" the upper rung.
+    - AI's 1.66–1.68 now reads "a little below professional level", and the ER doctor's 1.36 "a little above a capable adult". "Balanced" (1.15) reads "about a capable adult".
+    - The axis notes and the table's screen-reader text use the same words.
+  - **No more circular line:** with "the best human at everything", the score line now says "…The best human at everything would be on the top human rung throughout."
+  - **No mauve:** the person's amber fill is masked out wherever AI's shape covers it. The overlap is plain blue, and amber shows only where the person reaches past AI.
+  - **Desktop:** the pinned figure is centred on the screen (174px above, 173px below at 1440×900), level with the step being read. `centreFigure()` measures it only when the layout changes, so it never shifts while being read. A figure taller than the screen still pins to the top, as on a phone held sideways.
+  - **Pull quote:** the 3px blue left border is gone. The opening quote mark hangs into the margin, so the words line up with the text above, and the lines are balanced.
+  - **Methods table:** the number columns align right without tabular figures, which in this font had spaced out the punctuation ("10 . 0", "Theirs : GPT‑4").
+  - **Small things:**
+    - A favicon (`site/favicon.svg`): an amber and a blue jagged shape, with dark-mode colours.
+    - Hover states for Play and the person chips.
+    - Text selection uses the blue tint.
+    - `.milestone` no longer needs `!important`.
+  - **Phone step cards:** now 4 of 6 fit whole under the chart at 390×664, up from 2. Steps 0 and 4 are still about 75px too tall; see Next.
+  - **Checked:**
+    - 1440×900 in light and dark, 1000×700, 844×390, 390×664 and 360×640.
+    - A full Play run: no NaN and no console errors.
+    - No sideways scroll at 360.
+    - The detector shows only the 7 known false positives.
+
 ## Next, in order
 
-### 1. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
-- **The six section labels above headings** ("THE STRONGEST OBJECTION" and the rest) are a flat ban on the design skill's quality floor. Folding them into the headings changes the look, so Ivan needs to agree (see below).
-- **`blockquote.pull` has a 3px coloured left border** (about line 134). The quality floor bans coloured left borders over 1px. Replace it within the current look.
-- Where the amber and blue fills overlap in the capped view they turn a muddy mauve.
-- On desktop the sticky chart pins to the top, leaving dead space below it: about 340px at 1440×900 since the adapt pass made the chart larger and the figure shorter. Consider centring the pinned figure vertically.
-- The Methods table's tabular numerals render with wide gaps ("10 . 0").
-- The score line reads "the best human at everything averages about the best humans", which is circular.
-- `favicon.ico` returns a 404.
-- **Phone step cards (carried over from adapt):**
-  - On a phone in Safari (390×664) the pinned chart takes about 380–400px, leaving about 260–290px for step text.
-  - The step 0 card (342px) and step 4 card (373px) are taller than that, so they scroll through as they're read. Step 5 is one line taller now, with the ring sentence.
-  - A shorter figure caption on phones, or tighter step copy, would let each card sit whole under the chart.
+### 1. Re-run `/impeccable critique site/index.html`
+- Compare with the first score, 23/36.
+- Things the first critique raised that no pass has taken on yet:
+  - No skip link or jump links to the evidence, methods and sources (heuristic 7).
+  - The four-number stat grid in "The strongest objection" is a generic pattern (the design floor's "hero-metric template").
+
+### 2. Phone step cards (carried over from polish)
+- At 390×664 the pinned figure is 385px, leaving about 279px. The step 0 card is 353px and step 4 is 352px. At 360×640 step 1 (315px) is over too.
+- Both need copy trimmed, or a shorter pinned caption on phones. Some options:
+  - Step 4: "such as capable adult to professional" repeats step 1's ladder.
+  - Step 0: "Press play to watch four years of progress" sits next to the Play button.
+  - Hide "Pick an ability to see its evidence" on phones until an ability is tapped. It saves about 23px but loses the hint.
+- A card that's too tall still works: it scrolls through under the chart as it's read.
 
 ## Decisions waiting on Ivan
 
@@ -134,15 +161,11 @@ What Ivan agreed after the critique:
    9. **Coding row:** "about 61% on SWE-bench Pro" matches the cited leaderboard. Note 06 has a partly verified 69.2% for Opus 4.8. Not wrong; decide which to show.
 3. **Corrections channel.** The Sources fine print says "Corrections welcome" but gives no channel, and it points to "the project's research folder", which readers can't reach. Both need a real link (email, GitHub issues, or the published repo).
 4. **Hosting and a remote repo.** GitHub Pages or similar. There's no git remote yet.
-5. **Section labels above headings:** fold them into the headings during polish?
+5. ~~**Section labels above headings.**~~ Decided 2026-09-24: remove them all, folding the two that carry meaning into the text. Done in polish.
 6. **Navier–Stokes in the first-viewport caption.** It now lives only in the Math evidence. The plain version, if wanted back: "…OpenAI posts a computer-checked proof that a fluid pushed by an outside force can speed up without limit; experts are still reviewing it."
 7. **PLAN.md's thesis paragraph** still says the page "gives the reader a dial between them instead of picking for them". Ivan's confirmed stance is to argue the thesis, fairly (PRODUCT.md). Update PLAN.md to match.
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
-9. **Uneven bands in the score-line words (`words()` in `index.html`).**
-   - "About professional level" covers 1.6–2.1, which is 0.4 below the rung and 0.1 above it. "About a capable adult" is an even ±0.1.
-   - So AI's 1.66 (step 1) and 1.68 (steps 2 and 5) read as "about professional level". The new score ring shows 1.68 clearly inside the Professional ring, two-thirds of the way up from capable adult.
-   - "About the best humans" (2.8–3.1) is uneven the same way.
-   - Claude recommends even bands, such as ±0.15 around each rung. Steps 1, 2 and 5 would then read "between a capable adult and a professional". That's a weaker headline, but a skeptic can't catch it out.
+9. ~~**Uneven bands in the score-line words.**~~ Decided 2026-09-24: finer steps with the same bands on every rung. Done in polish.
 
 ## Open questions from the critique
 
