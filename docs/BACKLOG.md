@@ -2,7 +2,7 @@
 
 The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-24, after the adapt pass. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-09-24, after building the dial circles. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -41,16 +41,28 @@ What Ivan agreed after the critique:
   - **Side effect on desktop:** the chart is about 14% larger (plot 338 → 387px at 1440×900), because the old viewBox had unused margin.
   - **Checked** in Chromium emulation at 390×664, 360×640, 844×390, 768×1024, 1000×700 and 1440×900. Not yet tested on a real iPhone or Android phone.
 
+- **Dial circles (step 5).** Planned in `/impeccable shape`.
+  - **The ring:**
+    - A thin blue ring shows AI's score, at radius `R * rmap(genMean(values, p))`.
+    - It has a halo in the background colour, so it breaks the lines it crosses.
+    - It sits under the dots, so at "Weakest link only" the two lowest points rest on it.
+  - **Motion:**
+    - The ring fades in once step 5 takes over and fades out when you leave.
+    - When the dial moves, the ring grows or shrinks with the same 750ms ease as the shapes. With reduced motion, it jumps.
+  - **At "Weakest link only":** "Learning on the job" and "Physical skill" turn blue, in semibold.
+  - **Explaining the ring:**
+    - A legend entry "AI's score", in step 5 only.
+    - One new sentence in step 5: "The thin blue ring is AI's score."
+  - **AI's ring only.** The capable adult scores 1 on every ability, so the amber shape is already their score at every setting.
+  - **Ring size on screen** (1440×900 / 390×664):
+    - Everything counts: 104 / 51px.
+    - Balanced: 83 / 41px, about 4px outside the amber shape on a phone. It reads as a separate blue line.
+    - Weakest link only: 15 / 8px.
+  - **Checked** at 1440×900 light and dark, 390×664, and rotation to 844×390 and back. Also checked scrolling back to step 4 and reduced motion.
+
 ## Next, in order
 
-### 1. `/impeccable shape`: the dial (step 5)
-- **The dial has no visual effect.** At every position the chart is identical; only the score line changes. The score-line wording was fixed in the clarify pass.
-- **This decision is Ivan's (see below):**
-  - **(a) Lighter:** at "Weakest link only", dim every spoke except the ones that set the score, and label them.
-  - **(b) Circles:** draw each mind's average as a thin ring in its colour, and animate it as the dial moves.
-- Claude recommends (b). It's the only version where "whole shape vs weakest point" is visible and not just written.
-
-### 2. `/impeccable layout`: evidence table ("Every ability, without the radar")
+### 1. `/impeccable layout`: evidence table ("Every ability, without the radar")
 - **Tick positions shift up to 12px from row to row.**
   - The cause: each `<summary>` is its own grid with an auto-width chip column, and the track SVG is capped at `max-height: 34px`, so it shrinks and centres in its cell.
   - The fix: use fixed columns (e.g. `11rem 1fr 6.5rem`) and let the track fill its cell (`preserveAspectRatio="none"` plus `vector-effect: non-scaling-stroke`).
@@ -62,7 +74,7 @@ What Ivan agreed after the critique:
   - The step 0 card (342px) and step 4 card (373px) are taller than that, so they scroll through as they're read.
   - Workable, but a shorter figure caption on phones, or tighter step copy, would let each card sit whole under the chart.
 
-### 3. `/impeccable harden`: accessibility and robustness
+### 2. `/impeccable harden`: accessibility and robustness
 - **The table's tracks are `aria-hidden` with no text equivalent.** Add visually hidden text to each row, e.g. "Late 2022: well below a capable adult. Sept 2026: about the best humans." PLAN.md commits to this table as the non-radar version of the data.
 - **Selecting an axis announces nothing.** `#axisnote` isn't a live region, and the axis buttons have no `aria-pressed`/`aria-expanded`.
 - **`#scoreline` (`aria-live="polite"`, about line 208) is rewritten every animation frame during Play.** Announce only when the year snaps.
@@ -73,7 +85,7 @@ What Ivan agreed after the critique:
 - There's no `<noscript>`. The chart, timeline, pairs, table and sources are all script-rendered.
 - The "Evidence ↓" link jumps about 7,700px to the table row, with no way back to the chart.
 
-### 4. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
+### 3. `/impeccable polish`, then re-run `/impeccable critique site/index.html`
 - **The six section labels above headings** ("THE STRONGEST OBJECTION" and the rest) are a flat ban on the design skill's quality floor. Folding them into the headings changes the look, so Ivan needs to agree (see below).
 - **`blockquote.pull` has a 3px coloured left border** (about line 134). The quality floor bans coloured left borders over 1px. Replace it within the current look.
 - Where the amber and blue fills overlap in the capped view they turn a muddy mauve.
@@ -84,7 +96,7 @@ What Ivan agreed after the critique:
 
 ## Decisions waiting on Ivan
 
-1. **Dial treatment:** lighter or circles (see step 1).
+1. ~~**Dial treatment.**~~ Decided 2026-09-24: circles, with a ring for AI only. Built; see Done.
 2. **Nine factual flags from the `data.js` pass.** They need a fact-check, not a rewrite:
    1. **ICPC 12/12** (Coding row, the 2025 caption, the timeline) is cited only to `icpc`, DeepMind's blog about Gemini. The 12/12 is OpenAI's own claim, so it needs its own source in `SRC`.
    2. **Humanity's Last Exam "2.7% in January 2025"** is GPT-4o's score. The research notes have o1 at 8.0% (Dec 2024), so the line reads as a best-AI figure when it isn't one.
@@ -103,6 +115,11 @@ What Ivan agreed after the critique:
 6. **Navier–Stokes in the first-viewport caption.** It now lives only in the Math evidence. The plain version, if wanted back: "…OpenAI posts a computer-checked proof that a fluid pushed by an outside force can speed up without limit; experts are still reviewing it."
 7. **PLAN.md's thesis paragraph** still says the page "gives the reader a dial between them instead of picking for them". Ivan's confirmed stance is to argue the thesis, fairly (PRODUCT.md). Update PLAN.md to match.
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
+9. **Uneven bands in the score-line words (`words()` in `index.html`).**
+   - "About professional level" covers 1.6–2.1, which is 0.4 below the rung and 0.1 above it. "About a capable adult" is an even ±0.1.
+   - So AI's 1.66 (step 1) and 1.68 (steps 2 and 5) read as "about professional level". The new score ring shows 1.68 clearly inside the Professional ring, two-thirds of the way up from capable adult.
+   - "About the best humans" (2.8–3.1) is uneven the same way.
+   - Claude recommends even bands, such as ±0.15 around each rung. Steps 1, 2 and 5 would then read "between a capable adult and a professional". That's a weaker headline, but a skeptic can't catch it out.
 
 ## Open questions from the critique
 

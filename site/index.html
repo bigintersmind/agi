@@ -101,19 +101,30 @@
   .ringlbl { font: 500 var(--ring-fs, 12px) var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: calc(var(--u, 1) * 3.5px); stroke-linejoin: round; }
   .human { fill: var(--human-fill); stroke: var(--human); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
   .ai { fill: var(--ai-fill); stroke: var(--ai); stroke-width: calc(var(--u, 1) * 2.25px); stroke-linejoin: round; }
+  /* Step 5: AI's score as a ring the dial moves. Its halo breaks the lines it crosses, so it reads as a score
+     and not as part of the shape. It fades in once the shapes have settled, and out at once. */
+  .score { transition: opacity 0.4s 0.6s; }
+  .score.off { opacity: 0; transition-duration: 0.25s; transition-delay: 0s; }
+  .score circle { fill: none; }
+  .score .halo { stroke: var(--bg); stroke-width: calc(var(--u, 1) * 4.5px); }
+  .score .edge { stroke: var(--ai); stroke-width: calc(var(--u, 1) * 1.5px); }
   .dot { fill: var(--ai); transition: opacity 0.3s; }
   .axis { cursor: pointer; outline: none; }
   .axis text { font: 500 var(--axis-fs, 13.5px) var(--sans); fill: var(--ink); }
   .axis .hit { fill: transparent; }
   .axis.extra text { fill: var(--muted); font-style: italic; }
   .axis:hover text, .axis:focus-visible text { fill: var(--ai); }
+  /* At "Weakest link only", the abilities that set the score turn blue as the ring reaches them. */
+  .axis.weak text { font-weight: 600; fill: var(--ai); transition: fill 0.3s 0.45s; }
   .axis.sel text { font-weight: 700; fill: var(--ai); font-style: normal; }
+  @media (prefers-reduced-motion: reduce) { .score, .score.off, .axis.weak text { transition: none; } }
 
   .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font: 500 13.5px var(--sans); color: var(--muted); margin-top: 6px; }
   .key { display: inline-flex; align-items: center; gap: 7px; }
   .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
   .sw.h { background: var(--human-fill); border: 2px solid var(--human); }
   .sw.a { background: var(--ai-fill); border: 2px solid var(--ai); }
+  .sw.r { border-radius: 50%; border: 1.5px solid var(--ai); }
   .sw.b { border: 1px solid var(--rule); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--ai-soft) 3px 6px); }
   .scoreline { font: 600 15px/1.35 var(--sans); text-align: center; margin: 8px 0 0; min-height: 1.35em; }
   .scoreline .n { font-variant-numeric: tabular-nums; color: var(--ai); }
@@ -278,7 +289,7 @@
         <div class="step-card">
           <p class="kicker">Step 5</p>
           <h2>Where it still breaks</h2>
-          <p>A total can hide a fatal flaw. An AI that can't learn on the job fails at its weakest point, however strong it is elsewhere. How much should weak spots count?</p>
+          <p>A total can hide a fatal flaw. An AI that can't learn on the job fails at its weakest point, however strong it is elsewhere. The thin blue ring is AI's score. How much should weak spots count?</p>
           <div class="dial-wrap">
             <input type="range" id="dial" min="0" max="2" step="1" value="0" aria-label="How much weak spots count">
             <div class="ticks"><span>Everything counts</span><span>Balanced</span><span>Weakest link only</span></div>
@@ -441,7 +452,11 @@
   var gNormalWrap = el('g', { 'clip-path': 'url(#chartClip)' });
   // Ring labels are hidden from screen readers; the SVG's <desc> names the ladder instead.
   var gNormal = el('g', { 'class': 'grid-layer', id: 'gNormal' }, gNormalWrap), gRingLbl = el('g', { 'class': 'grid-layer', 'aria-hidden': 'true' }), gFlip = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' }), gSpokes = el('g', {});
-  var humanPoly = el('polygon', { 'class': 'human' }), aiPoly = el('polygon', { 'class': 'ai' }), gDots = el('g', {}), gLabels = el('g', {});
+  var humanPoly = el('polygon', { 'class': 'human' }), aiPoly = el('polygon', { 'class': 'ai' });
+  // The score ring sits under the dots, so at "Weakest link only" the lowest points rest on it.
+  var gScore = el('g', { 'class': 'score off', 'aria-hidden': 'true' });
+  var scoreRings = ['halo', 'edge'].map(function (c) { return el('circle', { cx: CX, cy: CY, r: 0, 'class': c }, gScore); });
+  var gDots = el('g', {}), gLabels = el('g', {});
   // Ring labels sit above the shapes, so their halos keep them legible where data lines cross.
   var gFlipLbl = el('g', { 'class': 'grid-layer off', 'aria-hidden': 'true' });
   svg.insertBefore(gRingLbl, gFlipLbl);
@@ -575,16 +590,30 @@
     dots.forEach(function (d, j) { var p = xy(j, ai.length, ai[j]); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
     cur = { ai: ai, hu: hu };
   }
+  function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
   function draw(ai, hu, animate) {
     if (anim) cancelAnimationFrame(anim); anim = null;
     if (!animate || reduce || cur.ai.length !== ai.length) { setShapes(ai, hu); return; }
     var fromA = cur.ai.slice(), fromH = cur.hu.slice(), t0 = performance.now(), dur = 750;
     function step(now) {
-      var k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      var k = Math.min(1, (now - t0) / dur), e = ease(k);
       setShapes(ai.map(function (v, j) { return fromA[j] + (v - fromA[j]) * e; }), hu.map(function (v, j) { return fromH[j] + (v - fromH[j]) * e; }));
       if (k < 1) anim = requestAnimationFrame(step); else anim = null;
     }
     anim = requestAnimationFrame(step);
+  }
+  var scoreR = 0, scoreAnim = null;
+  function setScore(r) { scoreR = r; scoreRings.forEach(function (c) { c.setAttribute('r', r.toFixed(1)); }); }
+  function drawScore(r, animate) {
+    if (scoreAnim) cancelAnimationFrame(scoreAnim); scoreAnim = null;
+    if (!animate || reduce) { setScore(r); return; }
+    var from = scoreR, t0 = performance.now(), dur = 750;
+    function step(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      setScore(from + (r - from) * ease(k));
+      if (k < 1) scoreAnim = requestAnimationFrame(step); else scoreAnim = null;
+    }
+    scoreAnim = requestAnimationFrame(step);
   }
 
   function render(animate) {
@@ -607,22 +636,24 @@
     gDots.style.opacity = flip ? 0 : 1;
 
     // legend
-    var hl = person(state.person).label;
+    var hl = person(state.person).label, onDial = state.step === 5;
     $('legend').innerHTML = flip
       ? '<span class="key"><span class="sw a"></span>Frontier AI, as the ruler</span><span class="key"><span class="sw h"></span>' + hl + '</span>'
-      : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
+      : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (onDial ? '<span class="key"><span class="sw r"></span>AI\'s score</span>' : '') + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
 
     // score line: ladder words, not ratios, since the ladder is ranked rather than measured
     var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
     var p = DIAL[state.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(state.person).label), line;
     var wA = '<span class="n">' + words(sA) + '</span>';
+    // The dial's ring. The capable adult is level everywhere, so their score is the amber shape itself.
+    var weakest = onDial && p === -Infinity ? idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }) : [];
+    drawScore(R * rmap(sA), animate && onDial && !gScore.classList.contains('off'));
+    gScore.classList.toggle('off', !onDial);
+    labels.forEach(function (g, j) { g.classList.toggle('weak', weakest.indexOf(idx[j]) >= 0); });
     if (flip) line = 'Same numbers, different ruler.';
     else if (cap) line = 'Scored like an AGI test, AI reaches <span class="n">' + Math.round(sA / sH * 100) + '%</span> of a capable adult, <a href="#vs-published">by our count</a>.';
-    else if (state.step === 5 && p === -Infinity) {
-      var weakest = idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }).map(function (i) { return lower(AXES[i].name); });
-      line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.join(' and ') + '.';
-    }
-    else if (state.step === 5) line = DIAL[state.dial].label + ': AI averages ' + wA + '.';
+    else if (weakest.length) line = DIAL[state.dial].label + ': AI drops to ' + wA + ', held down by ' + weakest.map(function (i) { return lower(AXES[i].name); }).join(' and ') + '.';
+    else if (onDial) line = DIAL[state.dial].label + ': AI averages ' + wA + '.';
     else if (state.person === 'adult') line = 'Counting everything, AI averages ' + wA + '.';
     else if (words(sA) === words(sH)) line = 'Counting everything, AI and ' + who + ' both average ' + wA + '.';
     else line = 'Counting everything, AI averages ' + wA + '; ' + who + ' averages ' + words(sH) + '.';
