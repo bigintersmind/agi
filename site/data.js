@@ -76,7 +76,7 @@
     euro: ['European Commission, Europeans’ language skills (Eurobarometer 540, 2024)', 'https://translation.ec.europa.eu/languages-eu-why-multilingualism-matters/europeans-language-skills_en'],
     codeforces: ['OpenAI, “Competitive Programming with Large Reasoning Models” (2025)', 'https://arxiv.org/html/2502.06807v2'],
     icpc: ['Google DeepMind, Gemini at the ICPC World Finals (2025)', 'https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/'],
-    icpcoai: ['The Decoder, on OpenAI’s 12 out of 12 at the ICPC World Finals (2025)', 'https://the-decoder.com/openai-outperforms-humans-and-google-at-the-worlds-top-collegiate-programming-contest/'],
+    icpcoai: ['ICPC, on its AI experiment at the World Finals, where OpenAI solved all 12 problems (2025)', 'https://worldfinals.icpc.global/2025/openai.html'],
     atcoder: ['Understanding AI, “An OpenAI model crushed top human programmers…” (July 2026)', 'https://www.understandingai.org/p/an-openai-model-crushed-top-human'],
     frontiercode: ['Cognition, FrontierCode results', 'https://cognition.com/frontiercode'],
     metrmerge26: ['METR, “Many SWE-bench-Passing PRs Would Not Be Merged into Main” (2026)', 'https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/'],
@@ -132,7 +132,7 @@
     { t: 'ChatGPT launches on 30 November. It writes fluent prose but fumbles multi-digit multiplication.', s: ['chatgpt', 'faith'] },
     { t: 'GPT-4 passes the bar exam and many professional tests, and starts reading images. It still makes up facts.', s: ['gpt4'] },
     { t: 'Reasoning models arrive, thinking before they answer. OpenAI’s o1 scores 83% on a hard math contest, up from about 13%. DeepMind’s AlphaProof reaches Olympiad silver.', s: ['o1', 'alphaproof'] },
-    { t: 'At the International Mathematical Olympiad, DeepMind’s Gemini is officially graded at gold. AI also solves all 12 problems at the world programming finals.', s: ['imo25', 'icpcoai'] },
+    { t: 'At the International Mathematical Olympiad, DeepMind’s Gemini is officially graded at gold. AI also solves all 12 problems from the world programming finals.', s: ['imo25', 'icpcoai'] },
     { t: 'AI helps prove three of math’s most famous problems, including the Riemann hypothesis. Computers have checked the proofs; experts are still studying them.', s: ['clay23', 'sciambsd'] }
   ];
 
@@ -267,7 +267,7 @@
       where: 'Past the best humans in contests. Roughly professional on real codebases, but less reliable there.',
       ev: [
         { t: 'On Codeforces, a competitive-programming site that rates contestants, GPT-4o was rated 808 in 2024, higher than 11% of human competitors. OpenAI’s o3 reached 2,724 in early 2025, higher than 99.8%.', s: ['codeforces'] },
-        { t: 'At the 2025 ICPC World Finals, the top university programming contest, OpenAI’s system solved all 12 problems, which no human team did. It ran on a separate AI track, not as an official contestant. Google’s Gemini solved one problem that no human team solved, in 30 minutes.', s: ['icpcoai', 'icpc'] },
+        { t: 'At the 2025 ICPC World Finals, the top university programming contest, OpenAI’s system solved all 12 problems, which no human team did. The contest’s organizers ran it as a separate experiment, with the same problems but looser rules than the teams had. Google’s Gemini solved one problem that no human team solved, in 30 minutes.', s: ['icpcoai', 'icpc'] },
         { t: 'In July 2026, an OpenAI system beat every human finalist at the AtCoder World Tour Finals, an elite programming contest, in an exhibition match. A year earlier, a person had narrowly beaten OpenAI’s system there.', s: ['atcoder'] },
         { t: 'On real code, the picture is more mixed. On FrontierCode, 132 tasks written by people who maintain real software, the best AI’s work passed every must-fix check on 62.3% (Claude Opus 5.6, December 2026). An AI helps with the grading, and Cognition, which runs the test, sells an AI coding tool.', s: ['frontiercode'] },
         { t: 'In a 2026 study with real maintainers, about half of the AI code changes that passed automated tests still wouldn’t have been accepted. Those came from 2024 and 2025 models.', s: ['metrmerge26'] }
@@ -313,7 +313,7 @@
     { y: '2020', t: '<strong>Protein folding.</strong> AlphaFold solves a 50-year-old problem in biology. Its creators share the 2024 Nobel Prize in Chemistry.', s: ['alphafold'] },
     { y: '2023', t: '<strong>Weather and code.</strong> DeepMind’s GraphCast beats the gold-standard weather forecast on 90% of the measures tested. Sorting code found by AI ships inside a library used by billions of programs.', s: ['graphcast', 'alphadev'], llm: false },
     { y: '2025', t: '<strong>The Turing test.</strong> In a controlled study, people picked GPT-4.5 as the human 73% of the time, more often than the real humans. It needed instructions to adopt a humanlike persona.', s: ['turing'], llm: true },
-    { y: '2025', t: '<strong>Olympiad gold.</strong> AI earns gold at the International Mathematical Olympiad, and a perfect 12/12 at the world programming finals.', s: ['imo25', 'icpcoai'], llm: true },
+    { y: '2025', t: '<strong>Olympiad gold.</strong> AI earns gold at the International Mathematical Olympiad, and solves all 12 problems from the world programming finals.', s: ['imo25', 'icpcoai'], llm: true },
     { y: '2026', t: '<strong>Research mathematics.</strong> In May, an AI disproves an 80-year-old Erdős conjecture. Fields Medal winner Tim Gowers helps check it.', s: ['unitdist'], llm: true },
     { y: '2026', t: '<strong>Math’s most famous problems.</strong> From September to December, computer-checked proofs appear for three of the seven Millennium Prize Problems. OpenAI’s AI finds two. The third, the Riemann hypothesis, comes from a mathematician at Anthropic working with its AI, Claude. Experts are still working through them, and no prize has been awarded.', s: ['nsopenai', 'bsd', 'leanrh', 'clay23'], llm: true }
   ];

@@ -384,7 +384,7 @@ Decided 2026-09-25, in the second clarify pass:
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
 9. ~~**Uneven bands in the score-line words.**~~ Decided 2026-09-24: finer steps with the same bands on every rung. Done in polish.
 10. **Say who did the December research?** Claude Opus 5.6, an Anthropic model, did the research and wrote the copy, and it holds the top score in five figures the page prints. One line in Methods would get ahead of a skeptic who works that out. Suggested: "The December 2026 research and copy were done with Claude, made by Anthropic, whose models hold several of the top scores here." It's Ivan's name on the page, so it's Ivan's call.
-11. **The ICPC source.** OpenAI's 12 out of 12 is cited to The Decoder. ICPC has its own page, https://worldfinals.icpc.global/2025/openai.html, but it wouldn't load for a script. If it says what it should, it's the better source.
+11. ~~**The ICPC source.**~~ Done 2026-12-26. Ivan opened ICPC's own page and it confirms the 12 out of 12, so the page now cites it instead of The Decoder. ICPC also says the AI wasn't held to the teams' limits, so the wording says it was a separate experiment with looser rules.
 
 ## Open questions from the critique
 
