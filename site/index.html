@@ -375,7 +375,7 @@
   <header>
     <h1>Two jagged minds</h1>
     <p class="lede">We keep asking whether AI can do everything we can. That question hides most of what it can do.</p>
-    <p class="byline">By Ivan Lay · Evidence as of September 2026</p>
+    <p class="byline">By Ivan Lay · Evidence as of December 2026</p>
     <nav class="jump" aria-label="Skip ahead">Skip to <a href="#evidence">the evidence</a>, <a href="#methods">methods</a> or <a href="#sources">sources</a></nav>
   </header>
 
@@ -401,7 +401,7 @@
           <p>Each spoke is one ability. Blue is the best AI reported at each date. AGI tests ask if AI matches a capable adult (amber) at everything, so nothing past amber counts.</p>
           <div class="time-row">
             <button type="button" class="play" id="play">Play</button>
-            <input type="range" id="t" min="0" max="4" step="1" value="4" aria-label="Point in time, late 2022 to September 2026">
+            <input type="range" id="t" min="0" max="4" step="1" value="4" aria-label="Point in time, late 2022 to December 2026">
             <span class="year" id="year"></span>
           </div>
           <p class="milestone" id="milestone"></p>
@@ -435,7 +435,7 @@
         <div class="step-card">
           <h2>Flip the ruler</h2>
           <p>Whoever you measure against looks like a perfect circle. So make AI the ruler. It's the blue circle; each ring in or out is one rung.</p>
-          <p>Now people turn jagged: ahead on learning and physical skill, far behind on speed, knowledge and languages.</p>
+          <p>Now people turn jagged: ahead on learning and physical skill, far behind on math, languages and knowledge.</p>
           <p>Neither picture is the true one. They're two different kinds of mind.</p>
         </div>
       </div>
@@ -443,7 +443,7 @@
       <div class="step" data-step="5">
         <div class="step-card">
           <h2>Where it still breaks</h2>
-          <p>A total can hide a fatal flaw: an AI that can't learn on the job fails at its weakest point. The thin blue ring is AI's score. How much should weak spots count?</p>
+          <p>A total can hide a fatal flaw: an AI that barely learns on the job can fail right there. The thin blue ring is AI's score. How much should weak spots count?</p>
           <div class="dial-wrap">
             <input type="range" id="dial" min="0" max="2" step="1" value="0" aria-label="How much weak spots count">
             <div class="ticks"><span>Everything counts</span><span>Weak spots count more</span><span>Weakest link only</span></div>
@@ -455,7 +455,10 @@
 
   <section id="stopped">
     <h2>Superhuman things we stopped noticing</h2>
-    <div class="prose"><p>Machines have been passing people for 80 years. Each time, the feat stopped counting as intelligence. In 2022, professional forecasters gave AI a 2.3% chance of Olympiad gold by 2025.<sup class="cite" data-s="forecast"></sup> It happened in July 2025.</p></div>
+    <div class="prose">
+      <p>Machines have been passing people for 80 years, and each feat soon starts to feel ordinary. Forecasts of what AI can do have mostly been too low. In 2022, AI experts gave AI an 8.6% chance of Olympiad gold by 2025, and professional forecasters 2.3%. It happened in July 2025. That summer, experts saw a 10% chance of AI helping to solve a Millennium Prize Problem, one of math's most famous unsolved questions, by the end of 2027.<sup class="cite" data-s="fri26"></sup> By December 2026, computer-checked proofs of three had been posted, though no prize has been awarded.<sup class="cite" data-s="clay23"></sup></p>
+      <p><em>Science</em> magazine named AI's effect on math its breakthrough of 2026,<sup class="cite" data-s="science26"></sup> so nobody has stopped noticing this one yet. But the bar is already moving, from solving a problem to understanding it. Princeton's Mark Braverman defends that openly: once machines can clear the technical hurdles, people still have to decide which math matters, and that means “getting comfortable with moving the goalposts.”<sup class="cite" data-s="braverman"></sup></p>
+    </div>
     <div class="table-legend">
       <span><span class="mk" style="border:2px solid var(--ai)"></span>Other machines</span>
       <span><span class="mk" style="background:var(--ai)"></span>Language models, the kind of AI in the chart</span>
@@ -466,44 +469,46 @@
 
   <section id="objection">
     <h2>The strongest objection: maybe the weakest link is what matters</h2>
-    <div class="prose"><p>When the steps of a job depend on each other, one weak step can sink it. Economists call this the O-ring problem, after the seal that failed on the Challenger.<sup class="cite" data-s="oring"></sup> Judged task by task, AI now matches professionals most of the time. Judged on whole projects, it still mostly falls short.</p></div>
+    <div class="prose"><p>When the steps of a job depend on each other, one weak step can sink it. Economists call this the O-ring problem, after the seal that failed on the Challenger.<sup class="cite" data-s="oring"></sup> In the AI labs' own work, AI now does most short jobs by itself. On long ones, a person still has to step in most of the time.<sup class="cite" data-s="gdmsafety oairsi"></sup></p></div>
     <figure class="contrast">
       <div class="vs">
-        <div class="num">70.9%</div>
-        <div class="bar" style="--v: 70.9%" aria-hidden="true"><span class="half">Half</span></div>
-        <p>of <strong>single</strong>, well-specified work tasks where <span class="nowrap">GPT-5.2</span> matched or beat experienced professionals in blind grading (Dec 2025, reported by OpenAI).<sup class="cite" data-s="gpt52 gdpval"></sup></p>
+        <div class="num">82%</div>
+        <div class="bar" style="--v: 82%" aria-hidden="true"><span class="half">Half</span></div>
+        <p>of jobs that would take an engineer <strong>under 15 minutes</strong> were finished by Google's Gemini with nobody stepping in (work inside Google, by its own count, Oct 2026).<sup class="cite" data-s="gdmsafety"></sup></p>
       </div>
       <div class="vs">
-        <div class="num">20.8%</div>
-        <div class="bar" style="--v: 20.8%" aria-hidden="true"></div>
-        <p>of <strong>whole</strong> real freelance projects the best AI agent completed acceptably in Sept 2026, up from 2.5% a year earlier.<sup class="cite" data-s="rli rlipaper"></sup></p>
+        <div class="num">13%</div>
+        <div class="bar" style="--v: 13%" aria-hidden="true"></div>
+        <p>of jobs that would take <strong>over a week</strong> were. Stepping in doesn't mean the work failed, only that it needed a person.</p>
       </div>
     </figure>
     <div class="prose findings">
-      <p><strong>The longer the task, the less reliable.</strong> The best measured AI succeeds half the time on software tasks that take a skilled person about 17 hours. To succeed 80% of the time, the tasks have to be about 3 hours or shorter.<sup class="cite" data-s="metr"></sup></p>
-      <p><strong>The edge is invisible from inside.</strong> Consultants using AI on a task just outside its abilities were 19 percentage points less likely to get it right than those working without AI.<sup class="cite" data-s="jagged"></sup></p>
+      <p><strong>The gap is closing.</strong> On single, well-specified work tasks, AI matched or beat professionals 84.9% of the time by April 2026, in OpenAI's own test.<sup class="cite" data-s="gpt55 gdpval"></sup> On whole freelance projects, judged by people, its work was acceptable 52.9% of the time by December, up from 2.5% in October 2025. Better tools and a bigger budget explain part of that jump.<sup class="cite" data-s="rli rlipaper"></sup></p>
+      <p><strong>AI often can't tell when its own work falls short.</strong> Of 435 reports that AI coding tools gave developers, 37% made a false or unsupported claim about the work.<sup class="cite" data-s="swechat"></sup> When the research group Epoch AI gave six leading models tasks drawn from its own work, none met the standard it expects of staff on any of them, and the models preferred their own output to better work by people.<sup class="cite" data-s="epochwork"></sup></p>
+      <p><strong>People miss it too.</strong> In a 2023 study, consultants using AI on a task just outside its abilities were 19 percentage points less likely to get it right than those working without it.<sup class="cite" data-s="jagged"></sup></p>
     </div>
   </section>
 
   <section id="close">
     <h2>A mind comparable to ours, shaped very differently</h2>
     <figure class="still">
-      <svg id="radarClose" class="radar" viewBox="0 0 560 520" role="img" aria-labelledby="closeTitle" aria-describedby="closeDesc"><title id="closeTitle">Radar chart of frontier AI in September 2026 against a capable adult</title><desc id="closeDesc"></desc></svg>
+      <svg id="radarClose" class="radar" viewBox="0 0 560 520" role="img" aria-labelledby="closeTitle" aria-describedby="closeDesc"><title id="closeTitle">Radar chart of frontier AI in December 2026 against a capable adult</title><desc id="closeDesc"></desc></svg>
       <figcaption>
         <div class="legend">
           <span class="key"><span class="sw h"></span>A capable adult</span>
-          <span class="key"><span class="sw a"></span>Frontier AI, Sept 2026</span>
+          <span class="key"><span class="sw a"></span>Frontier AI, Dec 2026</span>
           <span class="key"><span class="sw r"></span>AI's score</span>
           <span class="key"><span class="sw b"></span>Beyond any human</span>
           <span class="key"><span><em>Italic</em>: outside the AGI test</span></span>
         </div>
         <p class="scoreline" id="closeLine"></p>
-        <p class="provenance"><span>Two jagged minds · Ivan Lay ·</span> <span>Evidence as of September 2026</span></p>
+        <p class="provenance"><span>Two jagged minds · Ivan Lay ·</span> <span>Evidence as of December 2026</span></p>
       </figcaption>
     </figure>
     <div class="prose close-text">
-    <p>So, is it AGI? By the AGI test, not yet. AGI asks whether AI can stand in for a person across the board, and 2026 AI still can't, mostly because it can't learn from experience or stay reliable over long, messy work.<sup class="cite" data-s="hendrycks"></sup></p>
-    <p>But judge it by the whole shape of what it can do, not by its weakest point, and AI is already a mind comparable to ours. In four years it went from fumbling multiplication to research mathematics, and from reading nothing to reading a novel in seconds. Even Google DeepMind's 2026 AGI framework notes that AI “already possess[es] some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
+    <p>So, is it AGI? It depends which AGI you mean. As Helen Toner, who once sat on OpenAI's board, puts it: “we've passed some of the things people mean by AGI, we're far away from other things.”<sup class="cite" data-s="toner26"></sup> If AGI means standing in for a person at everything, not yet. What AI learns on a job lives mostly in its notes, it still needs people on long, messy work, and robots can't yet be relied on in a stranger's home.</p>
+    <p>But judge it by the whole shape of what it can do, not by its weakest point, and AI is already a mind comparable to ours. In four years it went from fumbling multiplication to helping prove what had beaten mathematicians for generations.<sup class="cite" data-s="clay23"></sup> Google DeepMind's 2026 AGI framework notes that AI systems “already possess some capabilities not found in humans.”<sup class="cite" data-s="dmcog"></sup></p>
+    <p>The shape is changing fast. In September this page listed reading an analog clock as easy for you and hard for AI. By December the best AI read clocks better than the average person.<sup class="cite" data-s="clock"></sup> METR, a group that tests AI, finds that the software tasks AI can handle are doubling in length about every 3.6 months. In early 2025 its estimate was about seven months.<sup class="cite" data-s="metrq4 metr25"></sup> AI is also helping to build its successors. Anthropic and OpenAI both report that it's speeding up their research. Neither says it can do that work alone.<sup class="cite" data-s="anthrsi oairsi"></sup></p>
     <p>So “is it as good as us yet?” is the wrong question. Ask what it's good at, and what we're good at. The answer changes every few months.</p>
     </div>
     <div class="pair">
@@ -517,7 +522,7 @@
     <div class="prose"><p>Radar charts can mislead, so here is the same data as one line per ability. Open a row for its sources.</p></div>
     <div class="table-legend">
       <span><span class="mk" style="border:1.5px solid var(--ai)"></span>Frontier AI, late 2022</span>
-      <span><span class="mk" style="background:var(--ai)"></span>Frontier AI, Sept 2026</span>
+      <span><span class="mk" style="background:var(--ai)"></span>Frontier AI, Dec 2026</span>
       <span><span class="sw b"></span>Beyond any human</span>
     </div>
     <div class="table">
@@ -534,16 +539,17 @@
     <h2>Methods and limits</h2>
     <div class="methods">
       <ul>
-        <li><strong>The scale.</strong> A ladder anchored to people, adapted from Google DeepMind's “Levels of AGI”:<sup class="cite" data-s="levels"></sup> 1 is a capable, well-educated adult, 2 a professional, 3 the best humans alive; beyond 3 is ability no person has. The chart gives the zone inside the capable-adult ring extra room so gaps below human level are as visible as spikes above it.</li>
+        <li><strong>The scale.</strong> A ladder anchored to people, adapted from Google DeepMind's “Levels of AGI”:<sup class="cite" data-s="levels"></sup> 1 is a capable, well-educated adult, 2 a professional, 3 the best humans alive; beyond 3 is ability no person has. The authors of that ladder set an AI's level by its weakest ability;<sup class="cite" data-s="morris26"></sup> this page borrows the rungs but looks at the whole shape. The chart gives the zone inside the capable-adult ring extra room so gaps below human level are as visible as spikes above it.</li>
         <li><strong>The rungs are ranked, not measured.</strong> Nobody knows whether the step from capable adult to professional is as big as the step from professional to best human. Averaging treats them as equal, so the page gives averages in ladder words rather than exact numbers.</li>
         <li><strong>The abilities.</strong> The ten core abilities are the domains of Hendrycks et al., “A Definition of AGI” (2025).<sup class="cite" data-s="hendrycks"></sup> We didn't choose them, which makes cherry-picking harder. The four extras are ones that framework leaves out: two favoring AI, two favoring people.</li>
-        <li><strong>The placements</strong> are our judgment from the evidence above, each with a confidence rating. Reasonable people could move any of them by half a step. “Frontier AI” means the best publicly reported results at each point, across labs. Labs report internal models beyond these, so 2026 is probably an underestimate.</li>
+        <li><strong>The placements</strong> are our judgment from the evidence above, each with a confidence rating. Reasonable people could move any of them by half a step. “Frontier AI” means the best publicly reported results at the end of each year, across labs. Labs say they have stronger models in-house, so December 2026 is probably an underestimate.</li>
+        <li><strong>What moved since September 2026.</strong> Math, reasoning on the spot and long projects rose the most. Learning on the job, vision and physical skill rose slightly. The other eight stayed put.</li>
         <li><strong>The people</strong> other than “a capable adult” are illustrative sketches, not measurements. “The best human at everything” describes nobody who has lived.</li>
         <li><strong>The flipped view</strong> draws AI as a circle and places each human ability by how many rungs it sits above or below AI. Same numbers, different ruler.</li>
         <li><strong>Scores are averages, not areas.</strong> Drawn area grows with the square of the values and changes with axis order.<sup class="cite" data-s="radar"></sup> The dial uses a generalized mean, following Fourati (2025):<sup class="cite" data-s="fourati"></sup> “Everything counts” is a plain average, “Weak spots count more” the geometric mean, and “Weakest link only” the minimum.</li>
       </ul>
       <h3 id="vs-published">Our AGI-test view against the published one</h3>
-      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes. The chart gives the capped score in ladder words rather than as a percentage, and on those words the two scorings agree: well below a capable adult in 2023, and below one in 2025.</p>
+      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes. The chart gives the capped score in ladder words rather than as a percentage, and on those words the two scorings agree: well below a capable adult in 2023, and below one in 2025. The published scores stop at GPT-5, from 2025, so the December 2026 placements are ours alone.</p>
       <div class="scroll-x"><table class="cmp" id="cmp"></table></div>
     </div>
   </section>
@@ -551,7 +557,7 @@
   <section id="sources">
     <h2>Where every number comes from</h2>
     <ol class="sources" id="sourceList"></ol>
-    <p class="fine">Prototype, September 2026. Several 2026 results are recent and under review, notably the Navier–Stokes construction, which the Clay Institute calls “apparently settled” but has not accepted. Research notes behind every number are in the project's <a href="https://github.com/bigintersmind/agi/tree/main/research">research folder</a>. Corrections welcome <a href="https://github.com/bigintersmind/agi/issues">on GitHub</a>.</p>
+    <p class="fine">Prototype, updated December 2026. Several results are weeks old and not yet peer reviewed, notably the three Millennium Prize proofs. The Clay Institute, which runs the prizes, calls the Riemann proof “a moment of enormous historic significance” but has awarded nothing yet.<sup class="cite" data-s="clay23"></sup> Research notes behind every number are in the project's <a href="https://github.com/bigintersmind/agi/tree/main/research">research folder</a>. Corrections welcome <a href="https://github.com/bigintersmind/agi/issues">on GitHub</a>.</p>
   </section>
 </main>
 
@@ -601,6 +607,8 @@
     if (f < 0.6) return 'between ' + RUNG[lo] + ' and ' + RUNG[lo + 1];
     return 'a little below ' + RUNG[lo + 1];
   }
+  // With the cap on, nothing can sit above the capable-adult rung, so an average short of it is "below" it, never "about" it.
+  function cappedWords(L) { return L < 0.5 ? words(L) : L < 0.995 ? 'below a capable adult' : words(1); }
   function person(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
   function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
 
@@ -725,9 +733,10 @@
       return true;
     };
 
-    // The grid's polygons (with the radius each is drawn at), the hatched band, and each ability's spoke and dot.
+    // The grid's polygons (with the radius each is drawn at), the hatched band, each ability's spoke and dot, and
+    // the ring label that can give way.
     // Their geometry is set by paint().
-    var boxes = [], rings = [], band = null, spokeOf = {}, dotOf = {};
+    var boxes = [], rings = [], band = null, spokeOf = {}, dotOf = {}, proLbl = null;
     // The ability labels are one stop in the tab order, and the arrow keys move round the chart (a toolbar),
     // so a keyboard reader reaches Play without passing every ability. rove is the ability that holds the stop.
     var rove = -1;
@@ -790,15 +799,11 @@
       if (opts.onPick) roveTo(Math.max(0, idx.indexOf(rove)));
       // Rebuilding replaces the labels, so a keyboard user on one stays on that ability.
       if (had != null && idx.indexOf(had) >= 0) self.labels[idx.indexOf(had)].focus({ preventScroll: true });
-      var ladder =[ringLabel(gRingLbl, R * rmap(1), 'Capable adult'), ringLabel(gRingLbl, R * rmap(2), 'Professional'), ringLabel(gRingLbl, R * rmap(3), 'Best human')];
-      // On a small chart the rings sit closer together than a label is tall. Then "Professional" gives way,
-      // so the labels for a capable adult and the best humans stay clear. The pinned chart has room for it
-      // across the top spoke; the closing picture keeps that side for AI's score, so there it's left out.
-      var lb = ladder.map(function (t) { return t.getBBox(); }), gap = 0.4 * ringFs;
-      if (lb[1].y + lb[1].height + gap > lb[0].y || lb[2].y + lb[2].height + gap > lb[1].y) {
-        gRingLbl.removeChild(ladder[1]);
-        if (opts.flip) ringLabel(gRingLbl, R * rmap(2), 'Professional', null, -1);
-      }
+      // "Professional" goes left of the top spoke. On the right it would cover AI's points for reading and
+      // writing and, on a phone, math; and on a small chart the rings sit closer together than a label is tall.
+      ringLabel(gRingLbl, R * rmap(1), 'Capable adult');
+      ringLabel(gRingLbl, R * rmap(3), 'Best human');
+      proLbl = ringLabel(gRingLbl, R * rmap(2), 'Professional', null, -1);
       if (opts.flip) {
         [-2, -1, 1].forEach(function (k) { rings.push({ el: el('polygon', { 'class': 'ring' }, gFlip), r: R0 + K * k }); });
         // The flipped view's two labels share one form, so they read as a pair.
@@ -806,16 +811,18 @@
         ringLabel(gFlipLbl, R0 - K, shortFlip ? '1 rung below' : '1 rung below AI');
       }
     };
-    // Names the score ring where it rests, left of the top spoke. On a chart too small for it to clear the
-    // ladder's labels, it's left out and the legend names the ring instead.
+    // Names the score ring where it rests, left of the top spoke. Where "Professional" is too close, that label
+    // gives way. On a chart too small for the score's name to clear the other two, it's left out, and the
+    // legend names the ring instead.
     self.labelScore = function (r, text) {
       while (gScoreLbl.firstChild) gScoreLbl.removeChild(gScoreLbl.firstChild);
       var b = ringLabel(gScoreLbl, r, text, null, -1, 'own').getBBox();
-      var hit = [].some.call(gRingLbl.childNodes, function (t) {
+      function hits(t, gap) {
         var a = t.getBBox();
-        return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-      });
-      if (hit) gScoreLbl.removeChild(gScoreLbl.firstChild);
+        return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height + gap && b.y < a.y + a.height + gap;
+      }
+      if (proLbl.parentNode && hits(proLbl, 0.2 * ringFs)) gRingLbl.removeChild(proLbl);
+      if ([].some.call(gRingLbl.childNodes, function (t) { return hits(t, 0); })) gScoreLbl.removeChild(gScoreLbl.firstChild);
     };
 
     /* drawing, and moving between layouts */
@@ -1038,7 +1045,7 @@
     // In the capped view that also keeps our scoring and the published one on the same words (see Methods).
     var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
     var p = DIAL[s.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(s.person).label), line;
-    var wA = '<span class="n">' + words(sA) + '</span>';
+    var wA = '<span class="n">' + (cap ? cappedWords(sA) : words(sA)) + '</span>';
     // At "Weakest link only", the abilities that set AI's score.
     var weakest = onDial && p === -Infinity ? idx.filter(function (i, j) { return aiS[j] <= sA + 1e-9; }) : [];
     if (flip) line = 'Same numbers, different ruler.';
@@ -1251,10 +1258,11 @@
   $('dial').addEventListener('input', function () { applyStep(5, true); });
 
   /* ---------- the closing picture ---------- */
-  // AI in Sept 2026 against a capable adult, on every ability including the extras, with AI's score at "Weak spots
-  // count more". Including the extras is the less flattering choice (the ten core abilities alone read "a little above a capable adult"),
-  // and it's what step 5 uses. The ring waits at its "Weakest link only" size until the chart is in view, then
-  // grows once to the score: the objection giving way to the verdict.
+  // AI in Dec 2026 against a capable adult, on every ability including the extras, with AI's score at "Weak spots
+  // count more". Including the extras is the less flattering choice (both read "a little above a capable adult",
+  // but the ten core abilities alone score slightly higher), and it's what step 5 uses. The ring waits at its
+  // "Weakest link only" size until the chart is in view, then grows once to the score: the objection giving way
+  // to the verdict.
   var still = Radar($('radarClose'), { sfx: '-close' });
   var closeAI = ALL.map(function (i) { return AXES[i].ai[4]; });
   var closeScore = genMean(closeAI, DIAL[1].p), closeWeak = genMean(closeAI, DIAL[2].p), closeSeen = false;
@@ -1265,9 +1273,11 @@
     if (!closeSeen) { still.drawScore(R * rmap(closeWeak), false); still.gScoreLbl.classList.add('off'); return; }
     still.drawScore(R * rmap(closeScore), grow, function () { still.gScoreLbl.classList.remove('off'); });
   }
-  // The caption claims "about the same score" only while AI's score and the capable adult's share their words.
+  // The caption claims "about the same score" only while AI's score and the capable adult's share their words,
+  // and "close" only while they're within half a rung.
   var closeWords = words(closeScore);
-  $('closeLine').innerHTML = 'Even with weak spots counting more, AI scores <span class="n">' + closeWords + '</span>.' + (closeWords === words(1) ? ' About the same score, from a very different shape.' : '');
+  $('closeLine').innerHTML = 'Even with weak spots counting more, AI scores <span class="n">' + closeWords + '</span>.' +
+    (closeWords === words(1) ? ' About the same score, from a very different shape.' : Math.abs(closeScore - 1) < 0.5 ? ' Close in score, very different in shape.' : '');
   // The picture in words, for screen readers: the abilities grouped by where AI stands, highest first.
   (function () {
     var groups = {}, order = [];
@@ -1310,7 +1320,7 @@
     return s + '</svg>';
   }
   // The track's two dots, in words, for screen readers.
-  function said(k, v) { return YEARS[k].replace('Sept', 'September') + ': ' + words(v) + '.'; }
+  function said(k, v) { return YEARS[k].replace('Dec', 'December') + ': ' + words(v) + '.'; }
   $('table').innerHTML = AXES.map(function (ax, i) {
     return '<details class="row" id="row-' + ax.id + '"><summary><span class="nm">' + ax.name + '<small>' + (ax.extra ? 'Outside the AGI test' : 'AGI test: ' + ax.hk) + '</small></span><span class="track-cell">' + track(i) + '<span class="sr-only">' + said(0, ax.ai[0]) + ' ' + said(4, ax.ai[4]) + '</span></span><span class="chip' + (ax.conf === 'Low' ? ' low' : '') + '"><span class="sr-only">Confidence: </span>' + ax.conf + '</span></summary>' +
       '<div class="body"><p class="where">' + ax.where + '</p><ul class="ev">' + ax.ev.map(function (e) { return '<li>' + e.t + ph(e.s) + '</li>'; }).join('') + '</ul><button type="button" class="back" hidden>Back to the chart ↑</button></div></details>';

@@ -6,7 +6,7 @@ Give a non-technical reader one "aha": **measured by the whole shape of what it 
 
 ## Thesis, stated so our own sources would agree
 
-The AGI yardstick answers "can it substitute for a person at everything?" How much cognitive capability AI has, and where, is a different question with a different answer. Both questions are legitimate. The page gives the reader a dial between them instead of picking for them.
+The AGI yardstick answers "can it substitute for a person at everything?" How much cognitive capability AI has, and where, is a different question with a different answer. Both questions are legitimate. The page argues that the second is the better one, and argues it fairly: the dial gives the reader both answers, and the strongest objection gets its best numbers.
 
 (Adapted from research/05-agi-framing.md §3 and §5.4.)
 
@@ -34,7 +34,7 @@ Above the fold: the chart, the time slider and one caption only. The opening vie
 
 Then the plain sections: normalized superhuman timeline, reverse common sense, the strongest objection, the closing, the evidence table, methods and sources. The claude.ai artifact is retired; the local site is the only copy.
 
-## Story structure (v1, superseded)
+## Story structure (v1, superseded, with its original figures)
 
 1. **Hero:** title, one-line thesis, and the chart. The chart opens on 2026 AI vs a typical adult.
 2. **Guided chapters** that set the chart for each step and explain it:
@@ -54,5 +54,5 @@ Then the plain sections: normalized superhuman timeline, reverse common sense, t
 
 - The presets for "a real person", and whether "place yourself" earns its complexity.
 - The name. "Two jagged minds" is kept for now.
-- Where to host it (GitHub Pages or a similar static host) once the content is verified.
-- A second verification pass on the 2026 claims before publishing, since several are only partly verified.
+- ~~Where to host it.~~ GitHub Pages, at https://ivanlay.com/agi/.
+- ~~A second verification pass on the 2026 claims.~~ Done on 2026-12-26 for everything that had changed. See `research/07-update-2026-12.md`.

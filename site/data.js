@@ -10,56 +10,93 @@
     gpqa: ['Rein et al., “GPQA: A Graduate-Level Google-Proof Q&A Benchmark” (2023)', 'https://arxiv.org/abs/2311.12022'],
     epochgpqa: ['Epoch AI, GPQA Diamond results', 'https://epoch.ai/benchmarks/gpqa-diamond'],
     hle: ['Phan et al., “Humanity’s Last Exam” (2025)', 'https://arxiv.org/abs/2501.14249'],
-    hleboard: ['Scale AI, Humanity’s Last Exam leaderboard', 'https://labs.scale.com/leaderboard/humanitys_last_exam'],
+    gpqareview: ['Epoch AI, review of GPQA Diamond, with the experts’ score (2026)', 'https://epoch.ai/benchmarks/gpqa-diamond/review'],
+    hleaa: ['Artificial Analysis, Humanity’s Last Exam results', 'https://artificialanalysis.ai/evaluations/humanitys-last-exam'],
+    hlereview: ['Epoch AI, review of Humanity’s Last Exam (2026)', 'https://epoch.ai/benchmarks/hle/review'],
     poetry: ['Porter & Machery, “AI-generated poetry is indistinguishable from human-written poetry…”, Scientific Reports (2024)', 'https://www.nature.com/articles/s41598-024-76900-1'],
-    persuade26: ['Hackenburg et al., “AI systems out-persuade expert humans” (preprint, 2026)', 'https://arxiv.org/abs/2606.16475'],
-    literary: ['Chakrabarty, Ginsburg & Dhillon, expert vs lay readers on AI pastiche (2025)', 'https://arxiv.org/abs/2510.13939'],
+    persuade26: ['Hackenburg et al., “AI out-persuades expert humans in text-based dialogue” (preprint, 2026)', 'https://arxiv.org/abs/2606.16475'],
+    chi26: ['Chakrabarty & Dhillon, “Can Good Writing Be Generative?…” (2026)', 'https://arxiv.org/abs/2601.18353'],
     faith: ['Dziri et al., “Faith and Fate: Limits of Transformers on Compositionality” (2023)', 'https://arxiv.org/abs/2305.18654'],
     alphaproof: ['Google DeepMind, AI achieves silver-medal standard at the IMO (2024)', 'https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/'],
     o1: ['OpenAI, “Learning to reason with LLMs” (2024)', 'https://openai.com/index/learning-to-reason-with-llms/'],
     imo25: ['Google DeepMind, Gemini Deep Think officially achieves IMO gold-medal standard (2025)', 'https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/'],
     imo26: ['Tech Xplore, AI systems and humans post perfect scores at IMO 2026', 'https://techxplore.com/news/2026-07-ai-humans-score-math-contest.html'],
     unitdist: ['Alon, Bloom, Gowers, Litt & Sawin, on the AI disproof of the unit-distance conjecture (2026)', 'https://arxiv.org/html/2605.20695v1'],
-    clay: ['Clay Mathematics Institute, statement on the Navier–Stokes announcement (Sept 2026)', 'https://www.claymath.org/news/navier-stokes-announcement/'],
+    nsopenai: ['OpenAI, on the Navier–Stokes Millennium Prize Problem (Sept 2026)', 'https://openai.com/index/navier-stokes-solution/'],
     nssciam: ['Scientific American, “Did OpenAI solve the wrong Navier-Stokes problem?” (2026)', 'https://www.scientificamerican.com/article/did-openai-solve-the-wrong-navier-stokes-problem/'],
+    nsunforced: ['Buckmaster & Alpöge, code for the proof without an outside force, and what it leaves out (Nov 2026)', 'https://github.com/tristanbuckmaster/navier-stokes'],
+    leanrh: ['Lean FRO & Mathlib Initiative, on the Riemann hypothesis proof (Nov 2026)', 'https://leanprover-community.github.io/blog/posts/riemann-hypothesis/'],
+    quantarh: ['Quanta, “What Does Authorship Mean in the Age of AI?” (Nov 2026)', 'https://www.quantamagazine.org/updates/transformation/what-does-authorship-mean-in-the-age-of-ai/'],
+    bsd: ['Andrew Sutherland (MIT), checks of OpenAI’s Birch and Swinnerton-Dyer proof (Dec 2026)', 'https://math.mit.edu/~drew/openai-bsd/'],
+    sciambsd: ['Scientific American, “OpenAI solves million-dollar math problem…” (Dec 2026)', 'https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/'],
+    clay23: ['Clay Mathematics Institute, update on the Millennium Prize Problems (23 Dec 2026)', 'https://www.claymath.org/news/millennium-prize-problems-update-2/'],
+    science26: ['AAAS, Science’s 2026 Breakthrough of the Year: AI’s transformation of mathematics', 'https://www.eurekalert.org/news-releases/1155717'],
+    green: ['Ben Green, “Unnatural Maths”, London Review of Books blog (Dec 2026)', 'https://www.lrb.co.uk/blog/2026/december/unnatural-maths'],
+    oaiunderstand: ['OpenAI, “Preserving human understanding in the age of superintelligence” (Dec 2026)', 'https://openai.com/index/preserving-human-understanding/'],
     fm4: ['Epoch AI, FrontierMath Tier 4 results', 'https://epoch.ai/benchmarks/frontiermath-tier-4-v2'],
-    fmhuman: ['Epoch AI, “Is AI already superhuman on FrontierMath?” (2025)', 'https://epochai.substack.com/p/is-ai-already-superhuman-on-frontiermath'],
+    fmerdos: ['Epoch AI, FrontierMath Erdős results', 'https://epoch.ai/benchmarks/frontiermath-erdos'],
     arc2human: ['Chollet et al., ARC-AGI-2 technical paper, including the human study (2025)', 'https://arxiv.org/abs/2505.11831'],
-    astra: ['ARC Prize, verified ARC-AGI results for GPT-6 Astra (2026)', 'https://arcprize.org/blog/astra'],
+    arcboard: ['ARC Prize, ARC-AGI leaderboard', 'https://arcprize.org/leaderboard'],
     arc3: ['ARC Prize, ARC-AGI-3 launch (2026)', 'https://arcprize.org/blog/arc-agi-3-launch'],
+    arcopus: ['ARC Prize, verified results for Claude Opus 5.6 (Dec 2026)', 'https://arcprize.org/results/anthropic-claude-opus-5-6'],
+    arc3review: ['Epoch AI, review of ARC-AGI-3 (2026)', 'https://epoch.ai/benchmarks/arc-agi-3/review'],
     simplebench: ['SimpleBench leaderboard and human baseline', 'https://simple-bench.com/'],
     gemcard: ['Google DeepMind, Gemini 3.1 Pro model card (2026)', 'https://deepmind.google/models/model-cards/gemini-3-1-pro/'],
-    claudemem: ['Anthropic, memory in Claude (2025)', 'https://claude.com/blog/memory'],
+    gpt6: ['OpenAI, Introducing GPT-6 Astra (2026)', 'https://openai.com/index/gpt-6-astra/'],
+    videomme: ['Fu et al., “Video-MME-v2…” (2026)', 'https://arxiv.org/abs/2604.05015'],
+    helium: ['Google DeepMind, Gemini Helium model card (Dec 2026)', 'https://deepmind.google/models/model-cards/gemini-helium/'],
+    agentmem: ['Anthropic, “The components of agent memory” (2026)', 'https://www.anthropic.com/engineering/components-of-agent-memory'],
+    sleep: ['Google Research, “The sleep framework” for continual learning (2026)', 'https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/'],
+    cursor: ['Cursor, real-time reinforcement learning for Composer (2026)', 'https://cursor.com/blog/real-time-rl-for-composer'],
+    ebr: ['Epoch AI, on AI learning from practice at a board game (Dec 2026)', 'https://epoch.ai/data-insights/ebr-bench-learning-from-practice'],
+    dejavu: ['Fan et al., “DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?” (2026)', 'https://arxiv.org/abs/2612.10884'],
     babylm: ['Warstadt et al., BabyLM Challenge (2023)', 'https://arxiv.org/pdf/2301.11796'],
     llama3: ['Meta, Introducing Llama 3 (2024)', 'https://ai.meta.com/blog/meta-llama-3/'],
     omni: ['Artificial Analysis, AA-Omniscience index', 'https://artificialanalysis.ai/evaluations/omniscience'],
     vectara: ['Vectara hallucination leaderboard', 'https://github.com/vectara/hallucination-leaderboard'],
-    aiindex: ['Stanford HAI, AI Index 2026, Responsible AI chapter', 'https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai'],
+    swechat: ['Yang et al., “Characterizing and Detecting Unfaithful Work Reports by Coding Agents” (preprint, 2026)', 'https://arxiv.org/abs/2611.25760'],
     clock: ['ClockBench, analog clock reading benchmark', 'https://clockbench.ai/'],
     intphys: ['Bordes et al., “IntPhys 2” intuitive physics benchmark (2025)', 'https://arxiv.org/abs/2506.09849'],
-    dmcog: ['Google DeepMind, “Measuring Progress Toward AGI: A Cognitive Framework” (2026)', 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/measuring-agi-cognitive-framework/'],
-    mssr: ['Microsoft, human parity in conversational speech recognition (2016)', 'https://blogs.microsoft.com/blog/2016/10/18/historic-milestone-microsoft-researchers-achieve-human-parity-conversational-speech-recognition/'],
+    cais: ['Center for AI Safety, AI dashboard', 'https://dashboard.safe.ai/'],
+    hardvision: ['Rasheed et al., “Hard Vision, Easy Vision: What GPT-6 Astra Reveals Across Computer Vision” (2026)', 'https://arxiv.org/abs/2609.35718'],
+    aiimages: ['Epoch AI, can people spot AI-made images? (Dec 2026)', 'https://epoch.ai/data-insights/ai-image-detection-accuracy'],
+    dmcog: ['Burnell et al., “Measuring Progress Toward AGI: A Cognitive Framework” (Google DeepMind, 2026)', 'https://arxiv.org/abs/2605.28405'],
+    mssr17: ['Microsoft, conversational speech recognition milestone (2017)', 'https://www.microsoft.com/en-us/research/blog/microsoft-researchers-achieve-new-conversational-speech-recognition-milestone/'],
+    rail: ['Jin et al., “RAIL: Rethinking Auditory Intelligence…” (2026)', 'https://arxiv.org/abs/2606.11260'],
+    hpsu: ['Li et al., “HPSU: A Benchmark for Human-Level Perception in Real-World Spoken Speech Understanding” (2025)', 'https://arxiv.org/abs/2511.23178'],
+    tact: ['Shamsaie & Modarressi, “Neither Silence nor Overlap Is Failure…” (2026)', 'https://arxiv.org/abs/2609.27372'],
     reading: ['Brysbaert, “How many words do we read per minute?” (2019)', 'https://www.sciencedirect.com/science/article/pii/S0749596X19300786'],
     typing: ['Dhakal et al., 136 million keystrokes typing study (2018)', 'https://userinterfaces.aalto.fi/136Mkeystrokes/'],
     gatsby: ['Anthropic, Introducing 100K context windows (2023)', 'https://www.anthropic.com/news/100k-context-windows'],
     aa: ['Artificial Analysis, model speed leaderboard', 'https://artificialanalysis.ai/leaderboards/models'],
-    wmt25: ['Findings of the WMT25 General Machine Translation task (2025)', 'https://aclanthology.org/2025.wmt-1.22.pdf'],
+    wmt26: ['Kocmi et al., Findings of the WMT26 General Machine Translation task (2026)', 'https://aclanthology.org/2026.wmt-main.48/'],
+    gtranslate: ['Google, Google Translate at 20 (2026)', 'https://blog.google/products-and-platforms/products/translate/fun-facts-google-translate-20-years/'],
     gemini15: ['Gemini Team, Gemini 1.5 technical report (2024)', 'https://arxiv.org/abs/2403.05530'],
     aycock: ['Aycock et al., “Can LLMs really learn to translate a low-resource language from one grammar book?” (2024)', 'https://arxiv.org/abs/2409.19151'],
     euro: ['European Commission, Europeans’ language skills (Eurobarometer 540, 2024)', 'https://translation.ec.europa.eu/languages-eu-why-multilingualism-matters/europeans-language-skills_en'],
     codeforces: ['OpenAI, “Competitive Programming with Large Reasoning Models” (2025)', 'https://arxiv.org/html/2502.06807v2'],
     icpc: ['Google DeepMind, Gemini at the ICPC World Finals (2025)', 'https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/'],
-    swepro: ['Scale AI, SWE-bench Pro leaderboard', 'https://labs.scale.com/leaderboard/swe_bench_pro_public'],
-    metrmerge: ['METR, reconciling developer slowdown with time horizons (2025)', 'https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/'],
+    icpcoai: ['The Decoder, on OpenAI’s 12 out of 12 at the ICPC World Finals (2025)', 'https://the-decoder.com/openai-outperforms-humans-and-google-at-the-worlds-top-collegiate-programming-contest/'],
+    atcoder: ['Understanding AI, “An OpenAI model crushed top human programmers…” (July 2026)', 'https://www.understandingai.org/p/an-openai-model-crushed-top-human'],
+    frontiercode: ['Cognition, FrontierCode results', 'https://cognition.com/frontiercode'],
+    metrmerge26: ['METR, “Many SWE-bench-Passing PRs Would Not Be Merged into Main” (2026)', 'https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/'],
     moravec: ['Moravec’s paradox, citing Moravec, Mind Children (1988)', 'https://en.wikipedia.org/wiki/Moravec%27s_paradox'],
-    pi05: ['Physical Intelligence, “π0.5” (2025)', 'https://arxiv.org/abs/2504.16054'],
-    neo: ['1X Technologies and the NEO home robot', 'https://en.wikipedia.org/wiki/1X_Technologies'],
-    metr: ['METR, task-completion time horizons (updated 2026)', 'https://metr.org/time-horizons/'],
+    figure: ['Figure, Helix 2.5 in 30 homes it had never seen (Sept 2026)', 'https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization'],
+    phail: ['Arkhangelskiy et al., “PhAIL: Real-Robot Policy Benchmarking from First Principles” (2026)', 'https://arxiv.org/abs/2612.16633'],
+    phailboard: ['Positronic Robotics, PhAIL leaderboard', 'https://phail.ai/'],
+    mittr: ['MIT Technology Review, “AI breakthroughs in robotics won’t change your life any time soon” (Oct 2026)', 'https://www.technologyreview.com/2026/10/08/1145923/ai-breakthroughs-in-robotics-wont-change-your-life-any-time-soon/'],
+    sprint: ['Reuters via The Star, robot runs 100 meters in 8.64 seconds (Aug 2026)', 'https://www.thestar.com.my/tech/tech-news/2026/08/26/robot-olympics-ends-with-humanoid039s-864-second-100m-nearly-a-second-faster-than-bolt'],
+    metrq4: ['METR, Q4 2026 capability update (Nov 2026)', 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/'],
+    metr25: ['METR, “Measuring AI Ability to Complete Long Software Tasks” (2025)', 'https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/'],
     metrlimits: ['METR, limitations of time horizons (2026)', 'https://metr.org/notes/2026-01-22-time-horizon-limitations/'],
-    vending: ['Andon Labs, Vending-Bench 2', 'https://andonlabs.com/evals/vending-bench-2'],
+    gdmsafety: ['Google DeepMind, Gemini 4 Argon Safety and Security Report, p. 78 (Oct 2026)', 'https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf'],
+    mirror: ['Epoch AI & METR, MirrorCode results', 'https://epoch.ai/benchmarks/mirrorcode'],
+    anthrsi: ['Anthropic, risk update on automated AI research (Dec 2026)', 'https://www.anthropic.com/dec-2026-aird-risk-update'],
+    oairsi: ['OpenAI, “Research acceleration: The jagged frontier” (Nov 2026)', 'https://openai.com/index/research-acceleration-jagged-frontier/'],
     chatgpt: ['OpenAI, Introducing ChatGPT (2022)', 'https://openai.com/index/chatgpt/'],
     turing: ['Jones & Bergen, “Large Language Models Pass the Turing Test” (2025)', 'https://arxiv.org/abs/2503.23674'],
-    forecast: ['Forecasting Research Institute, accuracy of 2022 AI forecasts (2025)', 'https://forecastingresearch.org/research/near-term-xpt-accuracy'],
+    braverman: ['Mark Braverman (Princeton), “What We Will to Happen”, guest post on Scott Aaronson’s blog (Dec 2026)', 'https://scottaaronson.blog/?p=10448'],
+    fri26: ['Forecasting Research Institute, “How Accurate Have AI Progress Forecasts Been So Far?” (2026)', 'https://forecastingresearch.substack.com/p/ai-progress-forecasts-accuracy'],
     eniac: ['Penn Engineering, ENIAC', 'https://www.engineering.upenn.edu/about/history-heritage/eniac/'],
     deepblue: ['IBM, Deep Blue', 'https://www.ibm.com/history/deep-blue'],
     watson: ['IEEE Spectrum, IBM Watson on Jeopardy!', 'https://spectrum.ieee.org/ibm-watson-jeopardy-computer-shuts-down-humans'],
@@ -76,7 +113,8 @@
     jagged: ['Dell’Acqua et al., “Navigating the Jagged Technological Frontier” (HBS/BCG, 2023)', 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321'],
     karpathy: ['Andrej Karpathy, “Jagged Intelligence” (2024)', 'https://x.com/karpathy/status/1816531576228053133'],
     gdpval: ['Patwardhan et al., “GDPval” (2025)', 'https://arxiv.org/abs/2510.04374'],
-    gpt52: ['OpenAI, Introducing GPT-5.2 (2025)', 'https://openai.com/index/introducing-gpt-5-2/'],
+    gpt55: ['OpenAI, Introducing GPT-5.5 (2026)', 'https://openai.com/index/introducing-gpt-5-5/'],
+    epochwork: ['Epoch AI, how good are the newest models at real work? (Nov 2026)', 'https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work'],
     rli: ['Scale AI & CAIS, Remote Labor Index leaderboard', 'https://labs.scale.com/leaderboard/rli'],
     rlipaper: ['Mazeika et al., “Remote Labor Index” (2025)', 'https://arxiv.org/abs/2510.26787'],
     fourati: ['Fourati, “A Coherence-Based Measure of AGI” (2025)', 'https://arxiv.org/abs/2510.20784'],
@@ -84,19 +122,21 @@
     levels: ['Morris et al., “Levels of AGI” (Google DeepMind, 2023)', 'https://arxiv.org/abs/2311.02462'],
     chen: ['Chen, Belkin, Bergen & Danks, “Does AI already have human-level intelligence?”, Nature (2026)', 'https://www.nature.com/articles/d41586-026-00285-6'],
     toner: ['Helen Toner, “Taking Jaggedness Seriously” (2025)', 'https://helentoner.substack.com/p/taking-jaggedness-seriously'],
+    morris26: ['Morris et al., “Characterizing Jaggedness Aids Safety & Usability” (Google DeepMind, 2026)', 'https://cs.stanford.edu/~merrie/papers/jaggedness_preprint.pdf'],
+    toner26: ['Helen Toner, “Minimum Viable Superintelligence” (Dec 2026)', 'https://helentoner.substack.com/p/minimum-viable-superintelligence'],
     radar: ['Fonnesbeck, “Radar Plots Must Die” (2026)', 'https://www.pymc-labs.com/blog-posts/radar-plots-must-die']
   };
   /* ---------- data ---------- */
-  var YEARS = ['Late 2022', '2023', '2024', '2025', 'Sept 2026'];
+  var YEARS = ['Late 2022', '2023', '2024', '2025', 'Dec 2026'];
   var MILESTONES = [
     { t: 'ChatGPT launches on 30 November. It writes fluent prose but fumbles multi-digit multiplication.', s: ['chatgpt', 'faith'] },
     { t: 'GPT-4 passes the bar exam and many professional tests, and starts reading images. It still makes up facts.', s: ['gpt4'] },
     { t: 'Reasoning models arrive, thinking before they answer. OpenAI’s o1 scores 83% on a hard math contest, up from about 13%. DeepMind’s AlphaProof reaches Olympiad silver.', s: ['o1', 'alphaproof'] },
-    { t: 'At the International Mathematical Olympiad, DeepMind’s Gemini is officially graded at gold. AI also solves all 12 problems at the world programming finals.', s: ['imo25', 'icpc'] },
-    { t: 'An AI disproves an 80-year-old conjecture by the mathematician Paul Erdős. Fields Medal winner Tim Gowers helps check it.', s: ['unitdist'] }
+    { t: 'At the International Mathematical Olympiad, DeepMind’s Gemini is officially graded at gold. AI also solves all 12 problems at the world programming finals.', s: ['imo25', 'icpcoai'] },
+    { t: 'AI helps prove three of math’s most famous problems, including the Riemann hypothesis. Computers have checked the proofs; experts are still studying them.', s: ['clay23', 'sciambsd'] }
   ];
 
-  // AI ladder positions per snapshot: late 2022, end 2023, end 2024, end 2025, Sept 2026.
+  // AI ladder positions per snapshot: late 2022, then the ends of 2023, 2024, 2025 and 2026.
   // 1 = capable adult, 2 = professional, 3 = best human, 4 = far beyond any human.
   var AXES = [
     { id: 'K', name: 'Knowledge', lines: ['Knowledge'], hk: 'General knowledge', extra: false,
@@ -105,9 +145,9 @@
       where: 'Beyond any human in breadth; at or above experts on questions in their own field.',
       ev: [
         { t: 'On MMLU, a test spanning 57 subjects, GPT-4 scored 86.4% (March 2023) and Google’s Gemini Ultra 90.0% (December 2023). Non-experts score 34.5%. The 89.8% “expert” mark combines a different expert for each subject. No single person holds it.', s: ['mmlu', 'gpt4'] },
-        { t: 'On GPQA Diamond, graduate science questions built to resist web search, AI went from 36% (GPT-4, 2023) to 95.8% (GPT-6 Astra, September 2026). PhDs answering in their own field score 65–74%; skilled non-experts with web access score 34%.', s: ['gpqa', 'epochgpqa'] },
-        { t: 'Humanity’s Last Exam is built from expert questions that AI got wrong when the test was made. Scores went from 2.7% in January 2025 to about 55% by September 2026, without tools like web search. There’s no human score to compare with, and some answer keys are disputed.', s: ['hle', 'hleboard'] },
-        { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 8/10 here and GPT-5 9/10. The test caps scores at a capable adult’s level. Points were lost on some everyday common-sense items.', s: ['hendrycks'] }
+        { t: 'On GPQA Diamond, graduate science questions built to resist web search, AI went from 36% (GPT-4, 2023) to 96.8% (GPT-6.2 Astra, late 2026). PhD-level experts recruited separately by OpenAI scored 69.7%. On the larger set these questions came from, skilled non-experts with web access scored 34%.', s: ['gpqa', 'epochgpqa', 'gpqareview'] },
+        { t: 'Humanity’s Last Exam is built from expert questions that AI got wrong when the test was made. The best score went from about 9% in January 2025 to 74.3% in late 2026, without tools like web search. There’s no human score to compare with, and Epoch AI, which audits these tests, found serious errors in 22 of the 48 questions it checked.', s: ['hle', 'hleaa', 'hlereview'] },
+        { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 8/10 here and GPT-5 9/10. The test caps scores at a capable adult’s level. The points they lost were for culture, such as current affairs, not for common sense.', s: ['hendrycks'] }
       ] },
     { id: 'RW', name: 'Reading & writing', lines: ['Reading &', 'writing'], hk: 'Reading and writing', extra: false,
       desc: 'Understanding and producing written language, from comprehension to composition and argument.',
@@ -116,29 +156,34 @@
       ev: [
         { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 6/10 and GPT-5 10/10, the maximum. The test caps scores at a capable adult’s level.', s: ['hendrycks'] },
         { t: 'Asked which poems were written by AI, 1,634 readers were right only 46.6% of the time, worse than a coin flip. They also rated the AI poems higher than poems by Shakespeare and Dickinson.', s: ['poetry'] },
-        { t: 'A 2026 preprint (not yet peer-reviewed) found that AI changed people’s minds more than professional canvassers and world-championship debaters did. The edge disappeared when the AI was limited to human speed and message length.', s: ['persuade26'] },
-        { t: 'In 2025, expert readers still strongly preferred skilled human prose to AI that was only prompted to imitate an author. When the AI was fine-tuned, meaning given extra training on that author’s work, even experts preferred it.', s: ['literary'] }
+        { t: 'A 2026 preprint (not yet peer-reviewed) found that AI changed people’s minds in text chats more than professional canvassers and world-championship debaters did. Held to human speed and message length, the AI only tied elite debaters who had been coached against it.', s: ['persuade26'] },
+        { t: 'In a 2026 study, expert readers preferred the human writing 82.7% of the time when the AI was only prompted to imitate an author. When the AI got extra training on that author’s complete works, they preferred the AI 62% of the time.', s: ['chi26'] }
       ] },
     { id: 'M', name: 'Math', lines: ['Math'], hk: 'Mathematical ability', extra: false,
       desc: 'From arithmetic to research mathematics: solving problems and proving things.',
-      ai: [0.3, 0.4, 2.0, 2.9, 3.0], conf: 'High',
-      where: 'At the level of the best humans in competition math, with a handful of genuine research results.',
+      ai: [0.3, 0.4, 2.0, 2.9, 3.5], conf: 'High',
+      where: 'Beyond any human at proving things. Choosing which questions are worth asking is still mostly ours.',
       ev: [
         { t: 'Late 2022: AI language models still failed at multi-digit multiplication.', s: ['faith'] },
-        { t: 'July 2024: Google DeepMind’s AlphaProof scores 28/42 at the International Mathematical Olympiad, the world’s top high-school math contest. That’s one point short of gold. September 2024: OpenAI’s o1, which reasons step by step before answering, scores 83% on AIME, a hard US high-school math contest, against about 13% for GPT-4o.', s: ['alphaproof', 'o1'] },
+        { t: 'July 2024: two Google DeepMind systems, AlphaProof and AlphaGeometry 2, together score 28/42 at the International Mathematical Olympiad, the world’s top high-school math contest. That’s one point short of gold. September 2024: OpenAI’s o1, which reasons step by step before answering, scores 83% on AIME, a hard US high-school math contest, against about 13% for GPT-4o.', s: ['alphaproof', 'o1'] },
         { t: 'July 2025: Google DeepMind’s Gemini Deep Think is officially graded at gold, 35/42. July 2026: two AI systems are officially graded at a perfect 42/42. Seven of the 666 human contestants also got perfect scores.', s: ['imo25', 'imo26'] },
-        { t: 'FrontierMath Tier 4, research-level problems: 97.6% (GPT-6 Astra, September 2026). Teams of expert mathematicians averaged 19% on a subset in 2025. OpenAI funded the benchmark.', s: ['fm4', 'fmhuman'] },
+        { t: 'FrontierMath Tier 4, research-level problems: five AI models scored 100% between September and December 2026. OpenAI funded the benchmark. On a harder set, 68 problems linked to Paul Erdős that nobody had solved as of August 2026, the best single model solves 25.', s: ['fm4', 'fmerdos'] },
         { t: 'May 2026: an OpenAI model disproves Erdős’s 1946 unit-distance conjecture, a guess about how many pairs of points can be exactly one unit apart. Mathematicians Alon, Bloom, Gowers, Litt and Sawin check it.', s: ['unitdist'] },
-        { t: 'September 2026: OpenAI posts a proof, checked by the proof software Lean, about the Navier–Stokes equations of fluid flow. In it, a fluid pushed by an outside force speeds up without limit in a finite time (a “blow-up”). It meets the letter of the Clay Institute’s Millennium Prize problem but hasn’t been refereed. Clay says the problem has “apparently been settled” but hasn’t accepted the result, and the unforced case, with no outside force, stays open.', s: ['clay', 'nssciam'] }
+        { t: 'September 2026: OpenAI’s AI proves, with a check by the proof software Lean, that a fluid pushed by an outside force can speed up without limit in a finite time. That answers the Navier–Stokes problem as the Clay Institute’s Millennium Prize states it. The case many care about more, with no outside force, isn’t settled: two mathematicians posted an AI-assisted proof in November, but part of it hasn’t been released.', s: ['nsopenai', 'nssciam', 'nsunforced'] },
+        { t: 'November 2026: Levent Alpöge, a mathematician at Anthropic, posts a proof of the Riemann hypothesis, a 167-year-old question about prime numbers, made with Anthropic’s Claude. It seems to have needed Alpöge’s own expertise to guide it. The teams behind Lean say they have “full confidence” that it’s correct.', s: ['leanrh', 'quantarh', 'science26'] },
+        { t: 'December 2026: OpenAI’s AI proves a third Millennium problem, the Birch and Swinnerton-Dyer conjecture about equations called elliptic curves. An MIT mathematician ran the computer check again: “All 48 checks passed.”', s: ['bsd', 'sciambsd'] },
+        { t: 'None of the three has been peer reviewed, and no prize has been awarded. The Clay Institute calls Riemann “a moment of enormous historic significance” and says the road from there to human understanding “will undoubtedly be arduous”.', s: ['clay23'] },
+        { t: 'Ben Green, an Oxford mathematician, says widely available AI now works “at a level and a speed considerably beyond that of the top experts”. But OpenAI’s own picture of what its models can do leaves out “choosing worthwhile research questions”.', s: ['green', 'oaiunderstand'] }
       ] },
     { id: 'R', name: 'Reasoning on the spot', lines: ['Reasoning', 'on the spot'], hk: 'On-the-spot reasoning', extra: false,
       desc: 'Solving puzzles you haven’t seen before, without a learned recipe.',
-      ai: [0.02, 0.05, 0.6, 0.8, 1.3], conf: 'Medium',
-      where: 'Above a capable adult on abstract puzzles; closing in on people at brand-new interactive games.',
+      ai: [0.02, 0.05, 0.6, 0.8, 1.8], conf: 'Medium',
+      where: 'Above a capable adult on puzzles and at brand-new games. Its judgment is weaker where nothing tells it how it’s doing.',
       ev: [
-        { t: 'ARC-AGI-2, a set of abstract puzzles: at launch in March 2025, language models that answer without reasoning first scored 0%. OpenAI’s GPT-6 Astra scored 95.0% in September 2026. The average person in the human study solved about 66% of the puzzles they attempted.', s: ['arc2human', 'astra'] },
-        { t: 'ARC-AGI-3, interactive games with no instructions: AI scored under 0.4% at launch in March 2026 and 62.7% by September 2026. Each game was kept only if at least two people solved it on their first try.', s: ['arc3', 'astra'] },
-        { t: 'SimpleBench, trick questions about everyday situations: GPT-4o scored 17.8% in 2024 and the best model 88.4% in 2026. A sample of 9 people averaged 83.7%, and the best person scored 95.4%.', s: ['simplebench'] },
+        { t: 'ARC-AGI-2, a set of abstract puzzles: at launch in March 2025, language models that answer without reasoning first scored 0%. The best AI scored 95.8% in late 2026. People in the human study solved about 66% of the puzzles they attempted.', s: ['arc2human', 'arcboard'] },
+        { t: 'ARC-AGI-3, interactive games with no instructions: AI scored about 0.5% at launch in March 2026 and 86.6% by December (Claude Opus 5.6), or 100% when it could keep its private reasoning from one move to the next. The average human tester would score about 48% on the public games. Epoch AI rates this test “Flawed”, partly for how it’s scored.', s: ['arc3', 'arcopus', 'arc3review'] },
+        { t: 'SimpleBench, trick questions about everyday situations: GPT-4o scored 17.8% in 2024 and the best model 94.9% in 2026. A sample of 9 people averaged 83.7%, and the best person scored 95.4%.', s: ['simplebench'] },
+        { t: 'METR, an AI evaluation group, finds that AI usually matches or beats skilled people on coding tasks, but shows worse judgment than experts where there’s no clear feedback.', s: ['metrq4'] },
         { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 0/10 and GPT-5 7/10.', s: ['hendrycks'] }
       ] },
     { id: 'WM', name: 'Working memory', lines: ['Working', 'memory'], hk: 'Working memory', extra: false,
@@ -148,17 +193,20 @@
       ev: [
         { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 2/10 and GPT-5 4/10 on tasks that mix text, sound and images.', s: ['hendrycks'] },
         { t: 'For text alone, frontier models hold about a million tokens at once. Tokens are word pieces, so that’s roughly 750,000 words, or 52 hours of reading.', s: ['gemcard', 'reading'] },
-        { t: 'Recall across that span is patchy. On a recall test in Google’s own report on Gemini 3.1 Pro (its model card), it scored 84.9% at 128,000 tokens but 26.3% at a million.', s: ['gemcard'] }
+        { t: 'How well they recall across that span depends on the model. On the same test, with half a million to a million tokens to search, GPT-6 Astra scored 96.3% and Gemini 3.1 Pro 26.3%, each in its maker’s own testing.', s: ['gpt6', 'gemcard'] },
+        { t: 'Following a video with sound is harder. On sets of linked questions about the same video, people scored 90.7 and the best AI 64.6, in Google’s own testing of Gemini Helium.', s: ['videomme', 'helium'] }
       ] },
     { id: 'MS', name: 'Learning on the job', lines: ['Learning', 'on the job'], hk: 'Long-term memory storage', extra: false,
       desc: 'Learning from experience and keeping it: a colleague’s preferences, a new tool, last week’s mistake.',
-      ai: [0, 0, 0.02, 0.05, 0.2], conf: 'High',
-      where: 'Far below a capable adult. The clearest human advantage.',
+      ai: [0, 0, 0.02, 0.05, 0.25], conf: 'Medium',
+      where: 'Well below a capable adult. It can note down facts as it goes, but there’s little sign yet that its skill grows with practice.',
       ev: [
         { t: 'On the AGI test by Hendrycks et al., GPT-4 and GPT-5 both score 0/10. It’s the only ability where both score zero.', s: ['hendrycks'] },
-        { t: 'Once released, models don’t change from experience. Chatbot “memory” features save notes that are added to the next conversation.', s: ['claudemem'] },
+        { t: 'The big chatbots don’t change from what you teach them. Their “memory” is saved notes, read back in the next conversation. A few companies do retrain their own in-house models on what their users do.', s: ['sleep', 'agentmem', 'cursor'] },
         { t: 'A child learns language from under 100 million words by age 12. Meta’s Llama 3 model was trained on over 15 trillion tokens (word pieces).', s: ['babylm', 'llama3'] },
-        { t: 'Keeping notes helps a lot. On ARC-AGI-3, a set of interactive puzzle games, GPT-6 Astra scored 62.7% normally and 99.9% when allowed to carry its reasoning between attempts.', s: ['astra'] }
+        { t: 'Good notes go a long way. After eight practice rounds of a complex board game with 21 goals, the AI that learned most completed 7.2 more of them. The median person gained 9.', s: ['ebr'] },
+        { t: 'But what it gains is mostly facts. On a measure of tactical skill in the same game, GPT-6 Astra stayed flat over 10 rounds, while a person got about three times better within three.', s: ['metrq4'] },
+        { t: 'A December 2026 test of long streams of work found the AI memory systems it tried “unreliable”.', s: ['dejavu'] }
       ] },
     { id: 'MR', name: 'Recall without inventing', lines: ['Recall without', 'inventing'], hk: 'Long-term memory retrieval', extra: false,
       desc: 'Pulling up what you know accurately, and saying “I don’t know” instead of making something up.',
@@ -166,28 +214,32 @@
       where: 'Below a capable adult. Improving, unevenly.',
       ev: [
         { t: 'On the AGI test by Hendrycks et al., GPT-4 and GPT-5 score 4/10 each.', s: ['hendrycks'] },
-        { t: 'On AA-Omniscience, a knowledge test that rewards saying “I don’t know”, the top score rose from 4.8 in November 2025 to 46 in September 2026.', s: ['omni'] },
-        { t: 'When summarizing long documents, frontier models still add unsupported claims 6–12% of the time.', s: ['vectara'] },
-        { t: 'When a false statement is framed as the user’s own belief, many models’ accuracy collapses.', s: ['aiindex'] }
+        { t: 'On AA-Omniscience, a knowledge test that rewards saying “I don’t know”, the top score rose from 4.8 in November 2025 to 46 in September 2026. The test was then revised, so newer scores can’t be compared with those. The best on the new version is 69 (Claude Opus 5.6).', s: ['omni'] },
+        { t: 'When summarizing articles, frontier models still add unsupported claims 6–12% of the time.', s: ['vectara'] },
+        { t: 'AI doesn’t always say when its work fell short. Of 435 reports that AI coding tools gave developers, 37% had a false or unsupported claim about what the tool had done.', s: ['swechat'] }
       ] },
     { id: 'V', name: 'Vision', lines: ['Vision'], hk: 'Visual processing', extra: false,
       desc: 'Seeing and reasoning about images, space and everyday physical scenes.',
-      ai: [0, 0.1, 0.3, 0.45, 0.75], conf: 'High',
-      where: 'Below a capable adult on everyday seeing, though it can generate images no person could draw.',
+      ai: [0, 0.1, 0.3, 0.45, 0.8], conf: 'Medium',
+      where: 'Still below a capable adult at everyday seeing, such as recognizing and counting things. Ahead on some visual puzzles, and it can make images people can barely tell from real ones.',
       ev: [
         { t: 'ChatGPT couldn’t see images at launch. GPT-4’s ability to read images reached users in September 2023.', s: ['gpt4'] },
-        { t: 'Reading analog clocks: the best model managed 13.3% in September 2025 and 66.7% a year later. People score about 90%.', s: ['clock'] },
-        { t: 'Intuitive physics in video, such as whether an object can pass through a wall: most models did no better than guessing in 2025, while people were near perfect.', s: ['intphys'] },
+        { t: 'Reading analog clocks: the best model managed under 20% in September 2025. In December 2026 Claude Opus 5.6 scored 96.1%, against 90.7% for the average person and 95% for the best. No other model has passed the average person yet.', s: ['clock'] },
+        { t: 'Spotting impossible physics in a video, such as an object passing through a wall: the best AI scores 85.6%, up from 55.6% in 2025, when most did no better than guessing (50%). People score 96.4%.', s: ['intphys', 'cais'] },
+        { t: 'A September 2026 study compared GPT-6 Astra with people across many vision tests. It was behind at recognizing things (77.0 against 98.9) and counting them (82.7 against 94.0), level at reading text in images, and ahead on visual math (92.5 against 78.7).', s: ['hardvision'] },
+        { t: 'Shown a mix of real and AI-made images, 761 US adults spotted the ones from recent AI models 54% of the time. Guessing gets 50%.', s: ['aiimages'] },
         { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 0/10 and GPT-5 4/10.', s: ['hendrycks'] }
       ] },
     { id: 'A', name: 'Hearing & speech', lines: ['Hearing &', 'speech'], hk: 'Auditory processing', extra: false,
       desc: 'Recognizing speech, sounds, rhythm and music.',
-      ai: [0.05, 0.1, 0.45, 0.6, 0.8], conf: 'Low',
-      where: 'Below a capable adult, and closing in. Our least-researched ability.',
+      ai: [0.05, 0.1, 0.45, 0.6, 0.8], conf: 'Medium',
+      where: 'Slightly below a capable adult at listening. Level or better at turning clear speech into text.',
       ev: [
-        { t: 'Machine transcription matched professional transcribers on a standard test of recorded phone calls back in 2016–17.', s: ['mssr'] },
-        { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 0/10 (it had no audio input) and GPT-5 6/10.', s: ['hendrycks'] },
-        { t: 'We didn’t research 2026 audio in depth, so treat this placement as the least certain.', s: [] }
+        { t: 'Machine transcription matched professional transcribers on a standard test of recorded phone calls back in 2017.', s: ['mssr17'] },
+        { t: 'On the hearing part of a broad 2026 listening test, ordinary adults scored 64.0 and the best of 26 AI models 61.0. Six models did beat people overall, where knowledge and logic count too.', s: ['rail'] },
+        { t: 'Picking up more than the words is harder. Asked about things like accent, emotion and hidden meaning in real speech, people got 87.3% right and the best AI 62.6%, in a 2025 study.', s: ['hpsu'] },
+        { t: 'So is knowing when to speak. On a 2026 test built from real conversations, people scored 0.86 out of 1 and the best voice AI 0.47. The newest voice models weren’t tested.', s: ['tact'] },
+        { t: 'On the AGI test by Hendrycks et al., GPT-4 scores 0/10 (it had no audio input) and GPT-5 6/10.', s: ['hendrycks'] }
       ] },
     { id: 'S', name: 'Speed', lines: ['Speed'], hk: 'Speed', extra: false,
       desc: 'How fast a mind reads, writes and works through simple tasks.',
@@ -196,45 +248,51 @@
       ev: [
         { t: 'People read about 238 words a minute and type about 52.', s: ['reading', 'typing'] },
         { t: 'In 2023, Anthropic’s Claude read The Great Gatsby and found one changed line in 22 seconds. A person needs about three hours just to read it.', s: ['gatsby'] },
-        { t: 'Frontier models write about 50–90 tokens (word pieces) a second, roughly 40–70 times faster than a person types.', s: ['aa'] },
-        { t: 'On the AGI test by Hendrycks et al., GPT-5 scores only 3/10 here. In “thinking” mode, where it reasons before answering, it’s slow at quick-fire tasks a person answers in a second. We give more weight to how fast AI reads and writes. See Methods.', s: ['hendrycks'] }
+        { t: 'The five top-scoring models write about 47–170 tokens (word pieces) a second, counting their hidden thinking. That’s roughly 40–150 times faster than a person types.', s: ['aa'] },
+        { t: 'On the AGI test by Hendrycks et al., GPT-5 scores only 3/10 here. In “thinking” mode, where it reasons before answering, it’s slow at quick-fire tasks a person answers in a second. At their highest settings, today’s top models still take about one to four minutes before they start to answer. We give more weight to how fast AI reads and writes. See Methods.', s: ['hendrycks', 'aa'] }
       ] },
     { id: 'L', name: 'Languages', lines: ['Languages'], hk: null, extra: true,
       desc: 'How many languages a mind can work in, and how well it translates between them.',
       ai: [2.0, 2.5, 2.9, 3.2, 3.4], conf: 'High',
-      where: 'Beyond any human in breadth; around professional translators in quality.',
+      where: 'Beyond any human in breadth; around professional translators in quality, except in very small languages.',
       ev: [
         { t: 'GPT-4 (March 2023) took MMLU, a 57-subject knowledge test, translated into 26 languages. In 24 of them, including Latvian, Welsh and Swahili, it beat earlier models’ best score in English.', s: ['gpt4'] },
-        { t: 'In the 2025 translation championship (WMT25), graded by people, Google’s Gemini 2.5 Pro matched or beat human translators in 10 of 16 language pairs.', s: ['wmt25'] },
+        { t: 'In the 2026 translation championship (WMT26), graded by people, the best AI matched or beat the human translation in 8 of the 12 language pairs that had one, by our count from its tables. People were far ahead in Ladin and Ligurian, two small languages of Italy.', s: ['wmt26'] },
         { t: 'Given one grammar book for Kalamang, a language with under 200 speakers, Google’s Gemini 1.5 translated into it about as well as a person who studied the same book. Most of the gain came from the book’s example sentences.', s: ['gemini15', 'aycock'] },
-        { t: 'Most European adults speak at most two languages. “Hyperpolyglots” who speak eleven or more are rare.', s: ['euro'] }
+        { t: 'Google Translate covers about 250 languages. Most European adults speak at most two, and “hyperpolyglots” who speak eleven or more are rare.', s: ['gtranslate', 'euro'] }
       ] },
     { id: 'C', name: 'Coding', lines: ['Coding'], hk: null, extra: true,
       desc: 'Writing working software, from contest puzzles to changes in real codebases.',
       ai: [1.2, 1.6, 2.2, 2.6, 2.8], conf: 'Medium',
-      where: 'At the level of the best humans in contests. Roughly professional on real codebases, but less reliable there.',
+      where: 'Past the best humans in contests. Roughly professional on real codebases, but less reliable there.',
       ev: [
         { t: 'On Codeforces, a competitive-programming site that rates contestants, GPT-4o was rated 808 in 2024, higher than 11% of human competitors. OpenAI’s o3 reached 2,724 in early 2025, higher than 99.8%.', s: ['codeforces'] },
-        { t: 'At the 2025 ICPC World Finals, the top university programming contest, OpenAI’s system solved all 12 problems, which no human team did. Google’s Gemini solved one problem that no human team solved, in 30 minutes.', s: ['icpc'] },
-        { t: 'On real code changes, the picture is weaker. In 2026, AI scored about 61% on SWE-bench Pro, a test built from real tasks in real software projects. In a 2025 study, none of the AI’s pull requests (proposed code changes) could be merged without human fixes.', s: ['swepro', 'metrmerge'] }
+        { t: 'At the 2025 ICPC World Finals, the top university programming contest, OpenAI’s system solved all 12 problems, which no human team did. It ran on a separate AI track, not as an official contestant. Google’s Gemini solved one problem that no human team solved, in 30 minutes.', s: ['icpcoai', 'icpc'] },
+        { t: 'In July 2026, an OpenAI system beat every human finalist at the AtCoder World Tour Finals, an elite programming contest, in an exhibition match. A year earlier, a person had narrowly beaten OpenAI’s system there.', s: ['atcoder'] },
+        { t: 'On real code, the picture is more mixed. On FrontierCode, 132 tasks written by people who maintain real software, the best AI’s work passed every must-fix check on 62.3% (Claude Opus 5.6, December 2026). An AI helps with the grading, and Cognition, which runs the test, sells an AI coding tool.', s: ['frontiercode'] },
+        { t: 'In a 2026 study with real maintainers, about half of the AI code changes that passed automated tests still wouldn’t have been accepted. Those came from 2024 and 2025 models.', s: ['metrmerge26'] }
       ] },
     { id: 'P', name: 'Physical skill', lines: ['Physical', 'skill'], hk: null, extra: true,
       desc: 'Using a body in the real world: grasping, walking, tidying a room you’ve never seen.',
-      ai: [0.05, 0.05, 0.1, 0.15, 0.2], conf: 'High',
-      where: 'Far below a capable adult, and below a young child.',
+      ai: [0.05, 0.05, 0.1, 0.15, 0.25], conf: 'High',
+      where: 'Far below a capable adult at chores in a home it has never seen. Robots built for one feat can now beat people at it.',
       ev: [
         { t: 'Moravec, 1988: it is “comparatively easy to make computers exhibit adult level performance on intelligence tests… and difficult or impossible to give them the skills of a one-year-old when it comes to perception and mobility.”', s: ['moravec'] },
-        { t: 'In 2025 research, robots cleaned kitchens in homes they had never seen before. How far that carries over to the wider world is still “an open question”, the researchers say.', s: ['pi05'] },
-        { t: 'Reports say most tasks in a 2025 home-robot demo were remote-controlled by a person.', s: ['neo'] }
+        { t: 'In September 2026 the robot maker Figure tested its robot on three chores, such as folding towels, in 30 homes it had never seen. It finished the whole chore 56% of the time, by the company’s own count.', s: ['figure'] },
+        { t: 'With the same robot arm and the same tabletop tasks, a person at the controls succeeded 95.6% of the time and the best AI 81.1%, in a December 2026 paper. A newer model has since reached about 88% on the test’s own board.', s: ['phail', 'phailboard'] },
+        { t: 'Home robots still lean on people. Of 1X’s NEO, MIT Technology Review wrote in October 2026: “for now a remote human operator is needed for it to do most things.”', s: ['mittr'] },
+        { t: 'Single feats are another matter. In August 2026 a robot ran 100 meters in 8.64 seconds. Usain Bolt’s record is 9.58.', s: ['sprint'] }
       ] },
     { id: 'LP', name: 'Long projects', lines: ['Long', 'projects'], hk: null, extra: true,
       desc: 'Staying reliable over long, messy work that takes days or weeks.',
-      ai: [0.02, 0.05, 0.15, 0.3, 0.45], conf: 'Medium',
-      where: 'Rising fast, but still well below a capable adult on reliability.',
+      ai: [0.02, 0.05, 0.15, 0.3, 0.7], conf: 'Medium',
+      where: 'Rising fast, but still below a capable adult. People have to step in on most work that would take a person a day or more.',
       ev: [
-        { t: 'METR, an AI evaluation group, measures how long a software task takes a skilled person. It then asks how long a task AI can finish half the time: about 4 minutes for GPT-4 (2023), 39 minutes for OpenAI’s o1 (late 2024), 5 hours for Claude Opus 4.5 (late 2025) and about 17 hours for Claude Mythos Preview (2026). At 80% success, the latest figure drops to about 3 hours.', s: ['metr'] },
-        { t: 'METR says plainly that this measures task length, not how long an AI can work on its own. It also says measurements above 16 hours are unreliable.', s: ['metrlimits'] },
-        { t: 'Running a simulated vending business for a year, the best AI made about $15,500. Andon Labs, which runs the test, estimates a good strategy earns about $63,000.', s: ['vending'] }
+        { t: 'METR, an AI evaluation group, measures how long a software task takes a skilled person. It then asks how long a task AI can finish half the time: 7 minutes for GPT-4o (May 2024), 35 minutes for OpenAI’s o1 (December 2024), about 5 hours for Claude Opus 4.5 (November 2025) and about 40 hours for GPT-6 Astra (September 2026). That last figure is rough: METR’s range runs from 13 hours to 2,645.', s: ['metrq4'] },
+        { t: 'On METR’s harder tasks with a checkable answer, GPT-6 Astra manages 27 hours at a 50% success rate and about 5 hours at 80%. METR says plainly that this measures task length, not how long an AI can work on its own.', s: ['metrq4', 'metrlimits'] },
+        { t: 'Inside Google, Gemini finished 82% of jobs that would take an engineer under 15 minutes with nobody stepping in, but 13% of those that would take over a week. That’s Google’s own count, from October 2026.', s: ['gdmsafety'] },
+        { t: 'On 240 real freelance projects, graded by people, the best AI’s work was acceptable on 2.5% in October 2025 and 52.9% in December 2026 (Claude Opus 5.6). Better tools and a bigger budget explain part of the jump.', s: ['rlipaper', 'rli'] },
+        { t: 'With an exact target, AI can already do weeks of work. Asked to rebuild whole programs from how they behave, with every test passing, the best AI succeeds 98.9% of the time.', s: ['mirror'] }
       ] }
   ];
 
@@ -250,29 +308,30 @@
     { y: '1997', t: '<strong>Chess.</strong> Deep Blue beats world champion Garry Kasparov. Today a free phone app beats any grandmaster.', s: ['deepblue'] },
     { y: '2011', t: '<strong>Trivia.</strong> IBM Watson wins Jeopardy! against its two greatest champions.', s: ['watson'] },
     { y: '2015', t: '<strong>Recognizing images.</strong> A neural network beats the human benchmark on ImageNet, a standard photo-recognition test.', s: ['imagenet'] },
-    { y: '2016', t: '<strong>Go and speech.</strong> DeepMind’s AlphaGo beats top Go player Lee Sedol 4–1. Speech recognition matches professional transcribers, which is why captions and dictation now feel ordinary.', s: ['alphago', 'mssr'] },
-    { y: '2017', t: '<strong>Poker.</strong> Libratus beats four top professionals at no-limit hold’em, a game of bluffing and hidden information.', s: ['libratus'] },
+    { y: '2016', t: '<strong>Go.</strong> DeepMind’s AlphaGo beats top Go player Lee Sedol 4–1.', s: ['alphago'] },
+    { y: '2017', t: '<strong>Poker and speech.</strong> Libratus beats four top professionals at no-limit hold’em, a game of bluffing and hidden information. Speech recognition matches professional transcribers, which is why captions and dictation now feel ordinary.', s: ['libratus', 'mssr17'] },
     { y: '2020', t: '<strong>Protein folding.</strong> AlphaFold solves a 50-year-old problem in biology. Its creators share the 2024 Nobel Prize in Chemistry.', s: ['alphafold'] },
     { y: '2023', t: '<strong>Weather and code.</strong> DeepMind’s GraphCast beats the gold-standard weather forecast on 90% of the measures tested. Sorting code found by AI ships inside a library used by billions of programs.', s: ['graphcast', 'alphadev'], llm: false },
     { y: '2025', t: '<strong>The Turing test.</strong> In a controlled study, people picked GPT-4.5 as the human 73% of the time, more often than the real humans. It needed instructions to adopt a humanlike persona.', s: ['turing'], llm: true },
-    { y: '2025', t: '<strong>Olympiad gold.</strong> AI earns gold at the International Mathematical Olympiad, and a perfect 12/12 at the world programming finals.', s: ['imo25', 'icpc'], llm: true },
-    { y: '2026', t: '<strong>Research mathematics.</strong> An AI disproves an 80-year-old Erdős conjecture. Fields Medal winner Tim Gowers helps check it.', s: ['unitdist'], llm: true }
+    { y: '2025', t: '<strong>Olympiad gold.</strong> AI earns gold at the International Mathematical Olympiad, and a perfect 12/12 at the world programming finals.', s: ['imo25', 'icpcoai'], llm: true },
+    { y: '2026', t: '<strong>Research mathematics.</strong> In May, an AI disproves an 80-year-old Erdős conjecture. Fields Medal winner Tim Gowers helps check it.', s: ['unitdist'], llm: true },
+    { y: '2026', t: '<strong>Math’s most famous problems.</strong> From September to December, computer-checked proofs appear for three of the seven Millennium Prize Problems. OpenAI’s AI finds two. The third, the Riemann hypothesis, comes from a mathematician at Anthropic working with its AI, Claude. Experts are still working through them, and no prize has been awarded.', s: ['nsopenai', 'bsd', 'leanrh', 'clay23'], llm: true }
   ];
 
   var EASY_YOU = [
-    { t: '<strong>Remembering what you learned at work last week.</strong> Once released, AI models don’t learn from experience. Their “memory” is notes added to the next chat.', s: ['hendrycks', 'claudemem'] },
-    { t: '<strong>Reading an analog clock.</strong> People get about 90% right. The best AI got 67% in 2026, up from 13% a year earlier.', s: ['clock'] },
-    { t: '<strong>Knowing a ball that rolled behind a box is still there.</strong> In 2025, most AI models did no better than guessing at basic physics in video.', s: ['intphys'] },
-    { t: '<strong>Tidying a stranger’s kitchen.</strong> Home robots are still largely research projects or remote-controlled.', s: ['pi05', 'neo'] },
-    { t: '<strong>Holding your ground when someone insists on something false.</strong> Many models cave when a false claim is framed as the user’s belief.', s: ['aiindex'] },
-    { t: '<strong>Staying on a messy project for weeks.</strong> AI’s reliability drops fast as tasks get longer.', s: ['metr', 'vending'] }
+    { t: '<strong>Getting better with practice.</strong> Over 10 rounds of a board game, GPT-6 Astra’s tactics didn’t improve. A person got about three times better within three.', s: ['metrq4'] },
+    { t: '<strong>Knowing when it’s your turn to talk.</strong> On a 2026 test built from real conversations, people scored 0.86 out of 1 and the best voice AI 0.47.', s: ['tact'] },
+    { t: '<strong>Spotting impossible physics in a video</strong>, like a ball passing through a wall. People get 96% right. The best AI gets 86%, up from close to guessing in 2025.', s: ['intphys', 'cais'] },
+    { t: '<strong>Tidying a stranger’s home.</strong> In its maker’s own test, one of the best robots finished 56% of chores in homes it had never seen. Another, already on sale, needs a remote human operator for most things.', s: ['figure', 'mittr'] },
+    { t: '<strong>Knowing when your work isn’t good enough.</strong> Asked to judge, AI models prefer their own work to better work by people.', s: ['epochwork'] },
+    { t: '<strong>Staying on a messy project for weeks.</strong> Inside Google, AI finished only 13% of jobs that would take over a week without someone stepping in.', s: ['gdmsafety'] }
   ];
   var EASY_AI = [
     { t: '<strong>Reading a novel in 22 seconds</strong> and finding the one line that was changed. You’d need about three hours just to read it.', s: ['gatsby'] },
-    { t: '<strong>Answering PhD-level science questions in fields you never studied.</strong> AI scores 95.8%, against 34% for skilled non-experts searching the web.', s: ['gpqa', 'epochgpqa'] },
-    { t: '<strong>Working in dozens of languages</strong>, and matching human translators in most language pairs tested in 2025.', s: ['gpt4', 'wmt25'] },
+    { t: '<strong>Answering PhD-level science questions in fields you never studied.</strong> AI gets about 97% right. PhD-level experts get about 70%, and skilled non-experts searching the web about a third at best.', s: ['epochgpqa', 'gpqareview', 'gpqa'] },
+    { t: '<strong>Working in dozens of languages</strong>, and matching human translators in most language pairs tested in 2026.', s: ['gpt4', 'wmt26'] },
     { t: '<strong>Writing a poem readers can’t tell from Dickinson’s.</strong> Readers told AI poems from human ones only 46.6% of the time, worse than a coin flip.', s: ['poetry'] },
-    { t: '<strong>Solving a world-finals programming problem that no human team could</strong>, in 30 minutes.', s: ['icpc'] },
+    { t: '<strong>Proving what beat mathematicians for generations.</strong> OpenAI’s AI took 88 hours to find a proof for one of math’s seven Millennium Prize Problems, with about 10,000 copies working at once.', s: ['nsopenai'] },
     { t: '<strong>Diagnosing from a written case.</strong> In a 2024 study, GPT-4 alone scored 92% and physicians 74–76%. Real clinical practice is a different test.', s: ['goh'] }
   ];
 

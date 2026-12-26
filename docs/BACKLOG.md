@@ -1,8 +1,8 @@
 # Backlog
 
-The design work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
+The work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-09-25, after publishing to GitHub Pages. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-12-26, after the December content update, which is on the branch `t3/refresh-with-latest-ai-developments` and **not yet live**. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -318,11 +318,38 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
   - **Sources fine print (Decision 3):** "research folder" links to the repo's `research/`, and "Corrections welcome on GitHub" links to its issues. README and PRODUCT.md record the hosting and the channel.
   - **Checked live:** the served `index.html` and `data.js` match the commit byte for byte. At 1440×900 and 390×664, both fonts load, the chart draws, all 77 sources and 114 citation links render, there's no sideways scroll, and no console errors or failed requests.
 
+- **Content update, December 2026.** Ivan asked for the page to catch up with what had happened since September: the math results, the labs' reports of AI speeding up AI research, and METR's new numbers. The evidence is in `research/07-update-2026-12.md`.
+  - **Six placements moved.** Math 3.0 → 3.5, Reasoning on the spot 1.3 → 1.8, Long projects 0.45 → 0.7, Learning on the job 0.2 → 0.25, Vision 0.75 → 0.8, Physical skill 0.2 → 0.25. The other eight stayed put. Confidence is now 4 High, 8 Medium, 2 Low.
+    - Learning on the job and Physical skill share a value on purpose, so "Weakest link only" names both.
+    - One generated line changed its words: "Weak spots count more" now reads "a little above a capable adult" (1.26; it was "about", at 1.13).
+  - **The nine factual flags are settled,** and about a dozen other slips in the September copy are fixed (`research/07`, sections 4 to 7).
+  - **Page copy.**
+    - The last caption is the three Millennium Prize proofs. It replaces the Erdős conjecture, which stays in the timeline.
+    - "Each time, the feat stopped counting as intelligence" is gone, since it isn't true of 2026's math. The section now says the bar is moving from solving to understanding, and gives Mark Braverman's defense of that.
+    - The objection's two bars come from one source and one measure now: 82% of jobs under 15 minutes finished with nobody stepping in, 13% of those over a week. Single tasks against whole projects can't carry the objection any more (84.9% against 52.9%), so those two became the finding "The gap is closing".
+    - A new finding, now the strongest objection: AI often can't tell when its own work falls short.
+    - "So, is it AGI?" no longer leans on a test whose published scores stop at GPT-5. It says which meanings of AGI AI has passed and which it hasn't.
+    - A new closing paragraph on the pace: the clock example, METR's doubling time, and both labs' reports that AI is speeding up their research. It says neither claims AI can do that work alone.
+    - Methods has a "What moved since September 2026" item, and says where the page departs from the authors of the ladder it borrows, who set an AI's level by its weakest ability.
+  - **Code.**
+    - With the cap on, an average just short of the capable-adult rung now reads "below" it, never "about" it (`cappedWords()`). It's 0.845 now, 0.005 short of the old wording flipping.
+    - The closing caption adds "Close in score, very different in shape." while AI's score is within half a rung.
+    - **"Professional" now sits left of the top spoke at every size.** On the right it covered AI's point for reading and writing, and at 3.5 it covered Math on 390px and 430px phones. In the closing picture it gives way to "AI's score" when there isn't room for both (390px and narrower, and 667×375).
+  - **Checked:**
+    - Every source key resolves (117 sources, 171 citation links), and every number on the page appears in the research notes.
+    - No source link is dead. Twelve go to sites that refuse scripts (Nature, Science, JAMA and others), so a person has to click those.
+    - 1440×900 light and dark, 768×1024, 390×664, 360×640 dark and 844×390: no sideways scroll and no console errors. Also a full Play run, every chip, dial setting and ability note.
+    - Label positions on ten sizes from 320 to 1440px. No label covers a point on upright screens from 390px up. On smaller charts (360px, and phones held sideways) two labels touch a point in step 1 without hiding it. 320px still has overlaps, as before.
+    - The detector shows only the 7 known false positives.
+  - **Not checked again:** older figures that didn't change, such as MMLU, *The Great Gatsby*, the child and Llama 3 comparison, and the timeline before 2016. They still rest on notes 01–06.
+
 ## Next, in order
 
 The page is published but not yet shared. Ivan's plan: a deeper pass on factual correctness first, then share.
-1. **The factual pass, before sharing.** Start with the nine flags below (Decision 2), then go wider: every number and claim in `site/data.js` and the page copy against its source and the research notes. It's the biggest risk left to the page's credibility, and now the page is public.
-2. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes and the objection's layout in place.
+1. **Publish the December update.** Merge the branch to `main`, which republishes the page. Ivan reads it first.
+2. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at the lines where Anthropic's own models hold the top score (named in `research/07`).
+3. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
+4. **Expect to do this again by spring.** Results are arriving within weeks of each other. The first to go stale will be the freelance projects, METR's task length, the robot-arm figures and the status of the three proofs.
 
 ## Decisions waiting on Ivan
 
@@ -337,7 +364,7 @@ Decided 2026-09-25, in the second clarify pass:
 - **Mismatches between numbers and words:** each goes to the reading that flatters AI less. Long projects 0.5 → 0.45, so it reads "well below" as written. Hearing's text changed from "Near a capable adult" to "Below a capable adult, and closing in", and its 0.8 is unchanged.
 
 1. ~~**Dial treatment.**~~ Decided 2026-09-24: circles, with a ring for AI only. Built; see Done.
-2. **Nine factual flags from the `data.js` pass.** They need a fact-check, not a rewrite:
+2. ~~**Nine factual flags from the `data.js` pass.**~~ Settled 2026-12-26; the answers are in `research/07-update-2026-12.md`, section 6. As they stood:
    1. **ICPC 12/12** (Coding row, the 2025 caption, the timeline) is cited only to `icpc`, DeepMind's blog about Gemini. The 12/12 is OpenAI's own claim, so it needs its own source in `SRC`.
    2. **Humanity's Last Exam "2.7% in January 2025"** is GPT-4o's score. The research notes have o1 at 8.0% (Dec 2024), so the line reads as a best-AI figure when it isn't one.
    3. **FrontierMath "teams of expert mathematicians averaged 19%"**:
@@ -352,26 +379,29 @@ Decided 2026-09-25, in the second clarify pass:
 3. ~~**Corrections channel.**~~ Decided 2026-09-25: GitHub issues on the public repo, and "research folder" links to `research/` there. Done; see Done, "Hosting". Issues need a GitHub account, which many non-technical readers won't have. An email address would be friendlier, if Ivan wants one public.
 4. ~~**Hosting and a remote repo.**~~ Decided 2026-09-25: GitHub Pages from a public repo, at https://ivanlay.com/agi/. Done; see Done, "Hosting".
 5. ~~**Section labels above headings.**~~ Decided 2026-09-24: remove them all, folding the two that carry meaning into the text. Done in polish.
-6. **Navier–Stokes in the first-viewport caption.** It now lives only in the Math evidence. The plain version, if wanted back: "…OpenAI posts a computer-checked proof that a fluid pushed by an outside force can speed up without limit; experts are still reviewing it."
-7. **PLAN.md's thesis paragraph** still says the page "gives the reader a dial between them instead of picking for them". Ivan's confirmed stance is to argue the thesis, fairly (PRODUCT.md). Update PLAN.md to match.
+6. ~~**Navier–Stokes in the first-viewport caption.**~~ Superseded 2026-12-26: the caption now covers all three Millennium Prize proofs.
+7. ~~**PLAN.md's thesis paragraph.**~~ Updated 2026-12-26 to match the confirmed stance: argue the thesis, fairly.
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
 9. ~~**Uneven bands in the score-line words.**~~ Decided 2026-09-24: finer steps with the same bands on every rung. Done in polish.
+10. **Say who did the December research?** Claude Opus 5.6, an Anthropic model, did the research and wrote the copy, and it holds the top score in five figures the page prints. One line in Methods would get ahead of a skeptic who works that out. Suggested: "The December 2026 research and copy were done with Claude, made by Anthropic, whose models hold several of the top scores here." It's Ivan's name on the page, so it's Ivan's call.
+11. **The ICPC source.** OpenAI's 12 out of 12 is cited to The Decoder. ICPC has its own page, https://worldfinals.icpc.global/2025/openai.html, but it wouldn't load for a script. If it says what it should, it's the better source.
 
 ## Open questions from the critique
 
 These are worth deciding before or during polish. None of them is scheduled yet.
 - Should the first viewport teach the ladder (capable adult → professional → best human → beyond) before any AI shape appears?
-- "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reaches 56% of it)?
+- "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reached 56% of it in September 2026 and 59% in December)?
 - ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on.
-- The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure? Now that the two are drawn as bars on one scale, the nine-month gap between them is easier to notice.
+- ~~The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?~~ Answered 2026-12-26: 84.9% (GPT-5.5, April 2026), the last on that test. The bars now come from one source, so the mismatch is gone.
 - ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
 - Should the four extras stay grouped between Speed and Knowledge, or be spread among the ten? Grouped (as now), step 2's move opens one gap for them and shows exactly what was added. Spread, the 14-ability shape looks less like a block of hand-picked additions, but it changes every 14-ability view, including the closing picture. The animate pass kept them grouped.
 - **Play on the first phone screen.** When stacked, the time row (Play, slider, year) could move out of step 0's card and into the chart's caption, where Play controls what's pinned above it. Play would then be on the first screen, and step 0's card would fit under the chart. The cost: 14px less room for cards in every other step, and during a first-screen Play the year's milestone text is still below the fold. The adapt pass left it in the card.
-- Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: the analog clock is Vision, tidying a kitchen is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Holding your ground when someone insists on something false" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
+- Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: impossible physics is Vision, tidying a stranger's home is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Knowing when your work isn't good enough" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
 
 ## How to resume
 
 - **Serve the page:** `python3 -m http.server -d site`. When checking with Playwright, disable the browser cache first (CDP `Network.setCacheDisabled`), or it serves stale `index.html` and `data.js`.
+- **After editing `data.js`:** check that every source key exists in `SRC` (`cite()` shows nothing, with no error, for a missing one), and re-read the generated lines: the score line in every step, chip and dial setting, and the closing caption. `research/07`, section 8, lists what they should say.
 - **Product context:** `PRODUCT.md` is the product record. There's no `DESIGN.md`, so the current CSS is the visual authority.
 - **Detector check:** after a block, run `~/.claude/skills/impeccable/scripts/impeccable detect --json site/index.html`. Seven findings are known false positives: 6 `cramped-padding` on `.step-card`, and 1 `repeating-stripes-gradient` on the "Beyond any human" legend swatch.
 - **Finishing a block:** commit it, move it to **Done** above, and update this file. Pushing to `main` republishes the live page, so push only what's ready to be seen.

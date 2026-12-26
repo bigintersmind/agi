@@ -10,7 +10,7 @@ The original prototype was a private claude.ai artifact.
 
 1. Show non-technical readers that AI and humans are both jagged, and that each finds easy some things the other finds hard.
 2. Show that "AGI" (matching humans everywhere) is one useful yardstick, mostly an economic one, but a misleading way to judge how capable these systems are.
-3. Show how far frontier AI has come in areas like mathematics, where it now rivals the best humans, and how many superhuman abilities we've already normalized and stopped noticing.
+3. Show how far frontier AI has come in areas like mathematics, where it now outdoes the best humans at proving things, and how many superhuman abilities we've already normalized and stopped noticing.
 4. Stay credible to skeptics: every claim is sourced, the chart method is explained, and the strongest objections get a fair hearing.
 
 ## Layout
@@ -23,6 +23,7 @@ The original prototype was a private claude.ai artifact.
 | `research/04-normalized-superhuman.md` | Timeline of normalized superhuman feats, AI effect, public perception |
 | `research/05-agi-framing.md` | Jaggedness, AGI definitions, counterarguments, chart methodology |
 | `research/06-milestones-2025-2026.md` | Fact-check of slider milestones, including Navier–Stokes |
+| `research/07-update-2026-12.md` | What changed from 24 September to 26 December 2026, with corrections to earlier notes. Read this first |
 | `docs/PLAN.md` | Story structure, chart methodology, open decisions |
 | `docs/BACKLOG.md` | Remaining design work in order, decisions waiting on Ivan, how to resume |
 | `PRODUCT.md` | Product record: reader, stance, positioning, constraints, evidence |
@@ -36,4 +37,6 @@ The published page is at https://ivanlay.com/agi/. To view it locally, serve the
 
 ## Editing the data
 
-All chart data is in `site/data.js`: the `AXES`, `PEOPLE`, `MILESTONES`, `TIMELINE` and `SRC` arrays. Each axis carries its five AI placements (late 2022 → Sept 2026), a confidence rating, and evidence with source keys.
+All chart data is in `site/data.js`: the `AXES`, `PEOPLE`, `MILESTONES`, `TIMELINE` and `SRC` arrays. Each axis carries its five AI placements (late 2022, then the ends of 2023, 2024, 2025 and 2026), a confidence rating, and evidence with source keys.
+
+The words in the score lines and the closing caption are generated from the placements, so changing one can change the page's sentences. A source key that isn't in `SRC` shows no citation and no error, so check the keys after an edit.

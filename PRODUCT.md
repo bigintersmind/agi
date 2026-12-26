@@ -44,13 +44,13 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
 - Read in a browser in one sitting, usually after following a shared link.
 - A scrollytelling piece. A pinned chart changes one idea per step: take the ceiling off, count what the test leaves out, nobody is a circle, flip the ruler, where it still breaks. Plain sections follow: superhuman things we stopped noticing, easy for one mind and hard for the other, the strongest objection, the closing, the evidence table, methods, and sources.
 - *Inferred from code:* the current layout handles both phone and desktop, and on phones the chart pins to the top half of the screen. Nobody has measured how readers split between the two.
-- The content is dated. It describes AI as of September 2026, with a time slider back to late 2022. Claims go stale within months.
+- The content is dated. It describes AI as of December 2026, with a time slider back to late 2022. Claims go stale within months: between September and December 2026, one of the six "hard for AI" examples stopped being true and six of the 14 placements moved.
 
 ## Capabilities and Constraints
 
 - **Static site with no build step.** `site/index.html` holds layout, chart and scroll logic. `site/data.js` holds all data: `AXES`, `PEOPLE`, `MILESTONES`, `TIMELINE`, `SRC`. There are no dependencies beyond Google Fonts, and any static server can serve `site/`.
 - **14 abilities.** Ten core: Knowledge, Reading & writing, Math, Reasoning on the spot, Working memory, Learning on the job, Recall without inventing, Vision, Hearing & speech, Speed. Four extras, off by default: Languages, Coding, Physical skill, Long projects.
-- **Five points in time:** late 2022, 2023, 2024, 2025, Sept 2026.
+- **Five points in time:** late 2022, 2023, 2024, 2025, Dec 2026.
 - **Person presets:** a capable adult, an ER doctor, the best mathematician alive, and the best human at everything. All except the capable adult are illustrative sketches, not measurements.
 - **Interactions:** a play button and time slider, person presets, the weakest-link dial, abilities that open to show their evidence, and a table with the same data and no radar.
 - **Terminology:**
@@ -62,7 +62,7 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
 - **Open decisions:**
   - The name. "Two jagged minds" is a working title.
   - The final person presets, and whether "place yourself" is worth its complexity.
-  - A second verification pass on the 2026 claims before publishing.
+  - Whether the page should say that an Anthropic model did the December 2026 research and copy, since Anthropic's models hold several of the figures it prints.
 
 ## Brand Commitments
 
@@ -72,17 +72,19 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
 
 ## Evidence on Hand
 
-- `research/01`–`06`: research notes covering trajectories, human baselines, placements, skeptic caveats, AGI definitions, and a milestone fact-check current to 2026-09-24.
+- `research/01`–`07`: research notes covering trajectories, human baselines, placements, skeptic caveats, AGI definitions, and a milestone fact-check. 01–06 are current to 2026-09-24. 07 brings them up to 2026-12-26 and corrects them where it says so.
 - `site/data.js`:
   - the full source list with URLs;
-  - for each ability, evidence items tied to sources and a confidence rating (6 High, 5 Medium, 3 Low).
+  - for each ability, evidence items tied to sources and a confidence rating (4 High, 8 Medium, 2 Low).
 - Headline figures, all sourced in `data.js`:
-  - GDPval 70.9% of single tasks against RLI 20.8% of whole projects;
-  - METR's 17 h / 3 h task horizons;
-  - the −19-point result from the jagged-frontier study;
-  - forecasters' 2.3% odds of Olympiad gold by 2025.
+  - computer-checked proofs of three Millennium Prize Problems, with none peer reviewed and no prize awarded;
+  - inside Google, 82% of jobs under 15 minutes finished with nobody stepping in, against 13% of those over a week;
+  - GDPval 84.9% of single tasks and RLI 52.9% of whole projects;
+  - METR's 40-hour task length (range 13 to 2,645), doubling about every 3.6 months;
+  - 37% of AI work reports with a false or unsupported claim;
+  - experts' 8.6% and forecasters' 2.3% odds of Olympiad gold by 2025.
 - **Absent:** testimonials, reader feedback, press, analytics, expert endorsements, and author credentials. Never invent any of them, and never add a number or claim that doesn't trace to a source in the research notes.
-- **Under review:** several 2026 results. The Navier–Stokes construction is "apparently settled" per the Clay Institute but not accepted.
+- **Under review:** several 2026 results, above all the three Millennium Prize proofs. The Clay Institute calls the Riemann proof "a moment of enormous historic significance" but has awarded no prize, and none of the three is peer reviewed.
 - The original claude.ai prototype is retired. `site/` is the only copy.
 
 ## Product Principles
