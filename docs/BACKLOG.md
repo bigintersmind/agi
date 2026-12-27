@@ -2,7 +2,7 @@
 
 The work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-12-26, after OpenAI's and Google's models reviewed the whole page. That, the three-judge scoring and the December content update are on the branch `t3/refresh-with-latest-ai-developments` and **not yet live**. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-12-26, after the December update went live. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -366,21 +366,26 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
   - **The first line now moves during Play:** "below" for 2022 to 2024, then "just below" for 2025 and December 2026. The words change at 85%, like the page's other wording (`cappedWords()`).
   - **Every test names its leader.** Before, Claude's top scores were named and most of OpenAI's and Google's weren't.
   - **The unfair memory comparison is gone.** It set a Google model from February against an OpenAI one from September, at different lengths. The page now uses a test Google ran on several makers' models.
-  - **Work inside Google** now says that another Gemini model did the judging, and that stepping in doesn't mean the AI would have failed alone.
-  - **Methods** says Claude gathered the evidence, that no outside expert has checked the placements, and where the judges differed most. It links to every judge's numbers. **That link works only once the branch is on `main`.**
+  - **Work inside Google** now says that another Gemini model did the judging, and no longer says that a person had to step in.
+  - **Methods** links to every judge's numbers.
   - **Claude leads 13 of the page's figures, not eight** as the notes first said. All are listed in `research/07` and `research/08`, and each was checked by at least one other maker's model.
   - **Smaller corrections:** what the 89.8% expert mark on MMLU is, how Humanity's Last Exam changed, how small some human samples are, who got the perfect 2026 Olympiad scores and who says so, and others listed in the notes.
   - **Checked:**
     - Every source key resolves (139 sources shown, 201 citation links), and every number on the page appears in the research notes.
     - Same sizes as the entry above, plus a full Play run and every chip, dial setting and ability note on desktop and phone: no sideways scroll and no console errors. The detector shows only the 7 known false positives.
 
+- **Published, December 2026 (`d3f8a39`).** The content update, the three-judge scoring and the review fixes went live together, by a fast-forward of `main`.
+  - **Fewer caveats.** Ivan felt the page carried more disclaimers than it needed. The rule, now in PRODUCT.md: a caveat stays only if a reader would get the number wrong without it, and it's said once. About a dozen were cut. `research/08`, section 11, lists the ones that now live only in the notes.
+  - **How the page was made** is one line in Methods: Ivan made it with Claude, which gathered the evidence and wrote the text, and models from OpenAI and Google checked it.
+  - The closing line no longer calls the page a prototype.
+  - **Checked live:** the served `index.html` and `data.js` match the commit byte for byte. At 1440×900, 390×664 and 360×640 dark: 139 sources and 200 citation links render, with no sideways scroll and no console errors. A full Play run works on desktop and phone, and the Methods link opens.
+
 ## Next, in order
 
 The page is published but not yet shared. Ivan's plan: a deeper pass on factual correctness first, then share.
-1. **Publish the December update.** Merge the branch to `main`, which republishes the page. Ivan reads it first.
-2. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at two things: the 13 lines where Anthropic's own models hold the top score (named in `research/07`), and the placements, which three AI models agreed on and no person has checked.
-3. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
-4. **Expect to do this again by spring.** Results are arriving within weeks of each other. The first to go stale will be the freelance projects, METR's task length, the robot-arm figures and the status of the three proofs.
+1. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at two things: the 13 lines where Anthropic's own models hold the top score (named in `research/07`), and the placements, which three AI models agreed on and no person has checked.
+2. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
+3. **Expect to do this again by spring.** Results are arriving within weeks of each other. The first to go stale will be the freelance projects, METR's task length, the robot-arm figures and the status of the three proofs.
 
 ## Decisions waiting on Ivan
 
@@ -414,9 +419,9 @@ Decided 2026-09-25, in the second clarify pass:
 7. ~~**PLAN.md's thesis paragraph.**~~ Updated 2026-12-26 to match the confirmed stance: argue the thesis, fairly.
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
 9. ~~**Uneven bands in the score-line words.**~~ Decided 2026-09-24: finer steps with the same bands on every rung. Done in polish.
-10. ~~**Say who did the December research?**~~ Decided 2026-12-26: no disclaimer. Instead, models from OpenAI and Google scored every ability alongside Claude, and the page uses the middle number. Methods says so in neutral words; see Done, "Three-judge scoring". Both page reviewers then asked for two facts to be added: that Claude gathered the evidence, and that no outside expert has checked the placements. Methods now has a short sentence for each, and Ivan can cut either.
+10. ~~**Say who did the December research?**~~ Decided 2026-12-26: no disclaimer. Instead, models from OpenAI and Google scored every ability alongside Claude, and the page uses the middle number. Methods says so in neutral words; see Done, "Three-judge scoring". Methods also has one line on how the page was made (see 12).
 11. ~~**The ICPC source.**~~ Done 2026-12-26. Ivan opened ICPC's own page and it confirms the 12 out of 12, so the page now cites it instead of The Decoder. ICPC also says the AI wasn't held to the teams' limits, so the wording says it was a separate experiment with looser rules.
-12. **Say that Claude wrote the page?** Both page reviewers suggested it. The byline is Ivan's, so it's Ivan's call, and the page doesn't say it for now.
+12. ~~**Say that Claude wrote the page?**~~ Decided 2026-12-26: yes, in one line of Methods, with no other disclaimers about it. The byline stays Ivan's.
 
 ## Open questions from the critique
 
