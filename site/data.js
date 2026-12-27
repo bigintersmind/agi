@@ -95,6 +95,7 @@
     codeforces: ['OpenAI, “Competitive Programming with Large Reasoning Models” (2025)', 'https://arxiv.org/html/2502.06807v2'],
     icpc: ['Google DeepMind, Gemini at the ICPC World Finals (2025)', 'https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/'],
     icpcoai: ['ICPC, on its AI experiment at the World Finals, where OpenAI solved all 12 problems (2025)', 'https://worldfinals.icpc.global/2025/openai.html'],
+    atcoderdec: ['The Decoder, “OpenAI’s AI beats every human at AtCoder, a top competitive programming contest” (July 2026)', 'https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/'],
     atcoder: ['Understanding AI, “An OpenAI model crushed top human programmers…” (July 2026)', 'https://www.understandingai.org/p/an-openai-model-crushed-top-human'],
     frontiercode: ['Cognition, FrontierCode results', 'https://cognition.com/frontiercode'],
     metrmerge26: ['METR, “Many SWE-bench-Passing PRs Would Not Be Merged into Main” (2026)', 'https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/'],
@@ -118,7 +119,7 @@
     braverman: ['Mark Braverman (Princeton), “What We Will to Happen”, guest post on Scott Aaronson’s blog (Dec 2026)', 'https://scottaaronson.blog/?p=10448'],
     fri26: ['Forecasting Research Institute, “How Accurate Have AI Progress Forecasts Been So Far?” (2026)', 'https://forecastingresearch.substack.com/p/ai-progress-forecasts-accuracy'],
     fri26b: ['Forecasting Research Institute, “Early Findings from Our Efforts to Improve AI Progress Forecasts” (Nov 2026)', 'https://forecastingresearch.substack.com/p/early-findings-from-our-efforts-to'],
-    eniac: ['Penn Engineering, ENIAC', 'https://www.engineering.upenn.edu/about/history-heritage/eniac/'],
+    eniac: ['Winegrad & Akera, “A Short History of the Second American Revolution”, on ENIAC, Penn Almanac (1996)', 'https://almanac.upenn.edu/archive/v42/n18/eniac.html'],
     deepblue: ['IBM, Deep Blue', 'https://www.ibm.com/history/deep-blue'],
     watson: ['IEEE Spectrum, IBM Watson on Jeopardy!', 'https://spectrum.ieee.org/ibm-watson-jeopardy-computer-shuts-down-humans'],
     imagenet: ['He et al., “Delving Deep into Rectifiers” (2015)', 'https://arxiv.org/abs/1502.01852'],
@@ -299,7 +300,7 @@
       ev: [
         { t: 'On Codeforces, a competitive-programming site, DeepMind’s AlphaCode placed near the middle in simulated contests in 2022, in the top 54%. OpenAI’s o1 was rated higher than 89% of human competitors in 2024, and its o3 higher than 99.8% in early 2025.', s: ['alphacode', 'codeforces'] },
         { t: 'At the 2025 ICPC World Finals, the top university programming contest, OpenAI’s system solved all 12 problems, which no human team did. The contest’s organizers ran it as a separate experiment, with the same problems but looser rules than the teams had. Google’s Gemini solved one problem that no human team solved, in 30 minutes.', s: ['icpcoai', 'icpc'] },
-        { t: 'In July 2026, an OpenAI system beat every human finalist at the AtCoder World Tour Finals, an elite programming contest, in an exhibition match. A year earlier, a person had narrowly beaten OpenAI’s system there.', s: ['atcoder'] },
+        { t: 'In July 2026, an OpenAI system beat every human finalist at the AtCoder World Tour Finals, an elite programming contest, in an exhibition match. A year earlier, a person had narrowly beaten OpenAI’s system there.', s: ['atcoderdec', 'atcoder'] },
         { t: 'On real code, the picture is more mixed. On FrontierCode, 132 tasks written by people who maintain real software, the best AI’s work passed every must-fix check 62.3% of the time (Claude Opus 5.6, December 2026). An AI helps with the grading, and Cognition, which runs the test, sells an AI coding tool.', s: ['frontiercode'] },
         { t: 'In a 2026 study with real maintainers, about half of the AI code changes that passed automated tests still wouldn’t have been accepted. Those came from 2024 and 2025 models.', s: ['metrmerge26'] }
       ] },

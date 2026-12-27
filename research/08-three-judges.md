@@ -301,3 +301,12 @@ Every item is **V**.
 - **Dropping the September score of 46**, which Astra couldn't confirm. The archived page does.
 
 **What the reviewers couldn't open:** ICPC's page (Ivan supplied its text), the AtCoder article, which is behind a paywall, and several journal pages.
+
+**The last older figures.** Claude then read open copies for those, and for the older figures that hadn't been rechecked since September. All were right, but one citation wasn't.
+- **ENIAC.** The Penn Engineering page we cited, here and in note 04, never gives the 5,000 additions a second. Penn's Almanac does, and it also describes the "human computers". The page now cites that. https://almanac.upenn.edu/archive/v42/n18/eniac.html
+- **AtCoder:** The Decoder's report is open and says the same, so the page cites it first. https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/
+- **Typing:** 51.56 words a minute on average. https://userinterfaces.aalto.fi/136Mkeystrokes/resources/chi-18-analysis.pdf
+- **Reading:** 238 words a minute for non-fiction and 260 for fiction. https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf
+- **Poems:** 1,634 people, 46.6% right. https://pmc.ncbi.nlm.nih.gov/articles/PMC11564748
+- **Consultants:** 19 percentage points, from MIT Sloan's account of the study. https://mitsloan.mit.edu/ideas-made-to-matter/how-generative-ai-can-boost-highly-skilled-workers-productivity
+- **Libratus** beat four top professionals at no-limit hold'em. https://www.cmu.edu/news/stories/archives/2017/january/AI-beats-poker-pros.html

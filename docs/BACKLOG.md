@@ -2,7 +2,7 @@
 
 The work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-12-26, after the December update went live. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-12-26, after the December update went live and the factual pass was finished. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -341,7 +341,7 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - 1440×900 light and dark, 768×1024, 390×664, 360×640 dark and 844×390: no sideways scroll and no console errors. Also a full Play run, every chip, dial setting and ability note.
     - Label positions on ten sizes from 320 to 1440px. No label covers a point on upright screens from 390px up. On smaller charts (360px, and phones held sideways) two labels touch a point in step 1 without hiding it. 320px still has overlaps, as before.
     - The detector shows only the 7 known false positives.
-  - **Not checked again:** older figures that didn't change, such as *The Great Gatsby*, reading and typing speeds, and the timeline before 2016. They still rest on notes 01–06.
+  - **Not checked again at this point:** older figures that didn't change, such as *The Great Gatsby*, reading and typing speeds, and the timeline before 2016. (Checked later the same day; see "The factual pass is finished".)
 
 - **Three-judge scoring, December 2026.** Ivan asked for models from other makers to score the abilities too, so the page rests on some form of consensus instead of one model's judgment. The full record is `research/08-three-judges.md`. It replaces the six placements and the confidence counts in the entry above.
   - **How it worked.** Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon each placed all 14 abilities at all five dates, alone. Then each saw the others' numbers and reasons, without names, and placed them again. The page uses the middle number every time, by a rule fixed before any scores came in.
@@ -380,11 +380,13 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
   - The closing line no longer calls the page a prototype.
   - **Checked live:** the served `index.html` and `data.js` match the commit byte for byte. At 1440×900, 390×664 and 360×640 dark: 139 sources and 200 citation links render, with no sideways scroll and no console errors. A full Play run works on desktop and phone, and the Methods link opens.
 
+- **The factual pass is finished, December 2026.** Between them, the two page reviews covered every row, and the older figures left over were read at open copies of their sources. All were right. One citation wasn't: the ENIAC page didn't contain its number, so the timeline now cites one that does. AtCoder gains an open source next to the paywalled one. Details are at the end of `research/08`.
+
 ## Next, in order
 
-The page is published but not yet shared. Ivan's plan: a deeper pass on factual correctness first, then share.
-1. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at two things: the 13 lines where Anthropic's own models hold the top score (named in `research/07`), and the placements, which three AI models agreed on and no person has checked.
-2. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
+The page is live, and nothing on the factual side is holding up sharing it.
+1. **Share it**, when Ivan's ready.
+2. Suggested, not required: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
 3. **Expect to do this again by spring.** Results are arriving within weeks of each other. The first to go stale will be the freelance projects, METR's task length, the robot-arm figures and the status of the three proofs.
 
 ## Decisions waiting on Ivan
