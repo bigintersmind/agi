@@ -1,6 +1,6 @@
 # 08 — The placements: three AI judges, two rounds
 
-Research date: 2026-12-26. This replaces section 8 of note 07 and every "Placement" line in it. It also covers the evidence added to `site/data.js` after note 07.
+Research date: 2026-12-26. This replaces section 8 of note 07 and every "Placement" line in it. It also covers the evidence added to `site/data.js` after note 07, and the two reviews of the whole page that followed (section 11).
 
 **Status key.** **V** = read on a primary page or in the evaluator's own data. "My count" and "my calculation" are Claude's, and nobody has published them.
 
@@ -59,13 +59,13 @@ All 14 abilities count as agreed. Values are late 2022 and the ends of 2023, 202
 
 | View | Dec 2026 | In words |
 |---|---|---|
-| Capped, like an AGI test, ten core abilities | 0.98 | below a capable adult |
+| Capped, like an AGI test, ten core abilities | 0.98 | just below a capable adult |
 | Everything counts, ten core abilities | 2.13 | about professional level |
 | Everything counts, all 14 | 2.05 | about professional level |
 | Weak spots count more, all 14 | 1.69 | a little below professional level |
 | Weakest link only | 0.45 | well below a capable adult, because of physical skill alone |
 
-**Against the published AGI test** (Hendrycks et al.), our capped view is well above theirs: 67% against 27% for 2023, and 90% against 57% for 2025. In ladder words the two now agree for 2025 only. For 2023 theirs would read "well below a capable adult" and ours reads "below". Methods says so.
+**Against the published AGI test** (Hendrycks et al.), our capped view is well above theirs: 67% against 27% for 2023, and 90% against 57% for 2025. In ladder words ours sits one step higher both times: "below" against "well below" for 2023, and "just below" against "below" for 2025. Methods says so.
 
 ---
 
@@ -153,7 +153,7 @@ This moved early hearing and languages down, and early math, coding and physical
 Every item is **V** and dated by its source.
 
 **Knowledge**
-- MMLU over time: Flan-PaLM **75.2%** (Oct 2022, https://arxiv.org/abs/2210.11416), GPT-4 **86.4%** (March 2023), Gemini Ultra **90.0%** (Dec 2023, by a vote over **32** tries; 84.0% on single answers, https://arxiv.org/abs/2312.11805). The page mentions the vote.
+- MMLU over time: Flan-PaLM **75.2%** (Oct 2022, https://arxiv.org/abs/2210.11416), GPT-4 **86.4%** (March 2023), Gemini Ultra **90.0%** (Dec 2023, by a vote over **32** tries; 84.0% on single answers, https://arxiv.org/abs/2312.11805). The page says both Google scores drew on many tries. The human marks are 34.5% for non-experts and **89.8%** for experts. The second is an estimate, from top exam scores and, where there were none, educated guesses (https://arxiv.org/abs/2009.03300).
 - SimpleQA Verified, **1,000** short factual questions, no web: Claude Fable 5.2 **94%**, Claude Opus 5.6 89%, GPT-Ada 79%, GPT-6.3 Astra 76%, Gemini 4 Neon 75%. Epoch tells each model "This is a guessing game", so it measures knowing, not admitting a gap. No human score. https://epoch.ai/benchmarks/simple-qa-verified
 
 **Reading & writing**
@@ -230,11 +230,73 @@ Every item is **V** and dated by its source.
 - **"Spotting impossible physics" and "Getting better with practice"** no longer stand under "Easy for you, hard for AI". AI is at 85.6% on the first, and the second is no longer clearly true.
 - **The persuasion study's charity test was misstated in the panel's evidence.** AI raised giving by 21.3 points over the control group and professional canvassers by 6.6. That's about three times the effect, not three times as much money. Astra caught it. Claude's round 2 reason for reading and writing repeats the mistake; its number (2.35) wasn't the middle one, and the page never used the claim.
 - **"The AI kept full logs"** in Learn2Play was also wrong in the evidence. Its tries stayed in one session.
+- **The 2026 Olympiad.** Notes 01 and 06 say the two perfect scores were "officially graded". The reports say less: Huawei and Xiaohongshu each announced 42/42, and Xiaohongshu said the organizers graded its answers. The page now puts it that way. https://www.thestar.com.my/tech/tech-news/2026/07/23/ai-catches-up-with-humans-to-score-100-at-top-maths-contest
+- **MMLU's expert mark.** Note 04 says it "combines different experts", and the page repeated that. It's an estimate, as note 02 says.
 
 ## 10. Limits
 
 - **Three AI models can share the same blind spots.** They learned from much of the same material, and agreeing isn't the same as being right. No person has checked these placements.
 - **The evidence was gathered by one of the judges.** The others could look things up, and did, but Claude chose what the file contained.
-- **All three makers have results on the page.** Claude models hold the top score in eight of its figures: freelance projects, FrontierCode, ARC-AGI-3, ClockBench, AA-Omniscience, Furniture Assembly, SimpleQA Verified and Epoch's work test. Each was read on the evaluator's own page.
+- **All three makers have results on the page.** Claude models hold the top score in **13** of its figures. This note first said eight.
+  - Claude Opus 5.6: freelance projects, FrontierCode, ARC-AGI-3, ClockBench, AA-Omniscience, Furniture Assembly and the robot arm's eight-minute test.
+  - Claude Fable 5.2: SimpleQA Verified, Epoch's work test, Humanity's Last Exam, SimpleBench and MirrorCode.
+  - Claude Opus 5: Learn2Play.
+  - Two more are shared: FrontierMath Tier 4 (five models at 100%) and ARC-AGI-3's second setup (three at 100).
+  - Each was read on the evaluator's own page or in its data, and at least one of the other two makers' models checked it there too.
 - **Consensus here means inside each judge's range, not the same number.** Working memory is the clearest case: the judges run from 1.4 to 2.3.
 - **Labels didn't hide everything.** The judges saw A, B and C, but a model may recognize its own round 1 reasons.
+
+---
+
+## 11. The page reviews
+
+With the numbers settled, GPT-6.3 Astra and Gemini 4 Neon each reviewed the whole page as it stood in commit `c570dd6`. They were new delegates, worked separately and changed nothing. Astra raised 16 findings and Neon 12; five were the same point. Claude opened the source behind each one before changing anything, and the facts held up every time. What wasn't taken up is listed at the end. No placement changed.
+
+Both said they would stand behind the page once their findings were fixed. Neither saw a deliberate slant toward one lab.
+
+Every item is **V**.
+
+**Comparisons that weren't fair, or left something out**
+- **Recall in long texts.** The page set GPT-6 Astra's 96.3% beside Gemini 3.1 Pro's 26.3%. OpenAI's figure is an average from half a million to a million tokens. Google's is a single point at the full million, from a model seven months older. The page now uses a test Google ran itself on several makers' models, at 256,000 to a million tokens: Gemini 4 Carbon **96.2%**, GPT-6 Astra **71.8%**, Claude Opus 5.5 **66.8%**. https://deepmind.google/models/model-cards/gemini-4-carbon/
+- **Leaders without names.** Claude's top scores were named and most of OpenAI's and Google's weren't. Every test in the evidence now names its leader.
+- **ARC-AGI-3** gives a score out of 100 for winning in few moves, not a share of games won. In the standard setup Claude Opus 5.6 has 86.6 and GPT-6.3 Astra 83.0. Where AI keeps its earlier reasoning, Opus 5.6, GPT-6.2 Astra and GPT-6.3 Astra all reach 100, and Gemini 4 Neon **98.3**. https://arcprize.org/leaderboard
+- **Knowing against bluffing** (AA-Omniscience). Claude Opus 5.6 knows more than Google's models, but bluffs more. Gemini 4 Carbon gets 58.3% right, and a wrong answer makes up **11.4%** of what it doesn't get right. For Opus 5.6 it's 76.2% and **31.0%**, and Gemini 4 Neon's rate is 14.4%. https://artificialanalysis.ai/evaluations/omniscience . The September score of 46 comes from the version before the test was revised, on an archived copy: https://web.archive.org/web/20260930205158/https://artificialanalysis.ai/evaluations/omniscience
+- **Furniture:** Claude Opus 5.6's lead over GPT-Ada, 94.2% to 93.3%, is smaller than the test's margin of error. The page now gives both.
+- **FrontierCode** has two scores. **62.3%** is how often every must-fix check passes; the full checklist gives **57.6%**. Claude Opus 5.6 leads on both. https://cognition.com/frontiercode
+- **Freelance projects:** the newest OpenAI entry is GPT-6 Astra, at 20.8%. GPT-6.2 and GPT-6.3 Astra hadn't been tested. The page says "a test built from 240 real freelance projects", because the test's own documents disagree on whether 240 or 230 were graded. Better tools and a bigger budget: https://safe.ai/blog/significant-increase-in-digital-labor-automation
+- **Epoch's work test** was published on 17 November 2026, before December's models came out. The page now dates it.
+
+**Claims that went further than the source**
+- **Work inside Google.** Of **114** jobs that would take under 15 minutes, 82% were finished alone. Of **59** that would take over a week, 13% were, people stepped in on 83%, and 4% failed or were unclear. Another Gemini model, Flash 3.8, judged each job's length and result. The report shows that people stepped in, not that they had to, and the page now says so. Page 78, https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
+- **Humanity's Last Exam** had 3,000 questions at launch and 2,500 after a revision. The newer score uses the **2,158** that are text alone. https://artificialanalysis.ai/evaluations/humanitys-last-exam
+- **Impossible physics:** the human 96.4% is a majority vote of three viewers. Gemini 2.5 Flash's 55.6% was the best language model in 2025; a specialist video model had 57.5%. https://arxiv.org/abs/2506.09849
+- **Clocks:** the human figures come from five adults. https://clockbench.ai/ClockBench.pdf
+- **Kalamang:** Gemini also had a dictionary and about **400** extra sentences, not only the grammar book. https://arxiv.org/abs/2403.05530
+- **GPT-4 in 26 languages** beat GPT-3.5's score in English (70.1%) in 24 of them, not every earlier model's. Flan-PaLM already had 75.2%.
+- **AlphaProof and AlphaGeometry 2** had people put the problems into formal math first, and up to three days. Students get **nine hours**. https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/
+- **MirrorCode** covers **15** programs. Epoch's estimate of **2–17 weeks** is for one of them, and AI may have seen some of the code in training. https://epoch.ai/MirrorCode
+- **AlphaDev's** sorting code is in a library used by millions of developers. "Billions of programs" was wrong. https://deepmind.google/discover/blog/alphadev-discovers-faster-sorting-algorithms/
+- **What chatbots keep.** Most save notes, and the model itself usually stays the same. A few companies do retrain on what people use their models for: https://cursor.com/blog/real-time-rl-for-composer
+- **The ladder's authors** rate an AI by the level it reaches on most thinking tasks, not by its single weakest ability. https://arxiv.org/abs/2311.02462
+- **Forecasts.** The institute says its method is better at finding forecasts that were too low. The page now says that ones that are too high take longer to show.
+
+**Details**
+- **Nine** mathematicians wrote the check of the unit-distance result, not five. https://arxiv.org/abs/2605.20695
+- In the 2024 diagnosis study GPT-4 alone scored **92%**. Physicians scored **74%** without it and **76%** with it; the page had blurred the last two into a range.
+- ChatGPT users got image input in September 2023. https://openai.com/index/chatgpt-can-now-see-hear-and-speak/
+- The changed line in The Great Gatsby called its narrator a software engineer, so it was easy to spot. https://www.anthropic.com/news/100k-context-windows
+- The proof OpenAI's AI found in 88 hours is for Navier–Stokes with an outside force. The closing list now says that, and that it isn't peer reviewed.
+- Reasoning's verdict line now matches its 2.35: "Past professional level, as best we can judge".
+
+**The first chart's line.** It read "below a capable adult" at all five dates while the capped score went from 54% to 98%. Both reviewers wanted "just below" for December 2026. It now applies from 85% up, the point where the page's other wording changes too, so 2025 and December 2026 both say "just below".
+
+**Methods.** Both said the account of the scoring was incomplete. It now adds that Claude gathered the evidence, that no outside expert has checked the placements, how far apart the judges ended up, and where they differed most. It no longer claims the placements are "good to about half a step", because nothing shows that. The final numbers support a narrower claim: for December 2026, no judge ended more than 0.55 from the number used.
+
+**Not taken up, and why**
+- **A caveat that the forecasters aren't sure the proofs meet their conditions.** That was written on 23 September. Their November post treats Navier–Stokes as the event they had given 10%, and their next survey leaves it out of the problems still to be solved. https://forecastingresearch.substack.com/p/early-findings-from-our-efforts-to
+- **"AI solving" instead of "AI helping to solve" a Millennium problem.** The question the experts answered covered AI that solves one or "substantially" assists.
+- **"Just below" only from 95%.** See above.
+- **Dropping the September score of 46**, which Astra couldn't confirm. The archived page does.
+- **Saying that Claude wrote the page.** That's for Ivan, whose name is on it.
+
+**What the reviewers couldn't open:** ICPC's page (Ivan supplied its text), the AtCoder article, which is behind a paywall, and several journal pages.

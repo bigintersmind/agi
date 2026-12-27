@@ -2,7 +2,7 @@
 
 The work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-12-26, after three AI judges from different makers scored every ability again. That and the December content update are on the branch `t3/refresh-with-latest-ai-developments` and **not yet live**. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-12-26, after OpenAI's and Google's models reviewed the whole page. That, the three-judge scoring and the December content update are on the branch `t3/refresh-with-latest-ai-developments` and **not yet live**. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -351,7 +351,7 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - Everything counts: "about professional level" (it was "a little below").
     - Weak spots count more: "a little below professional level" (it was "a little above a capable adult").
     - Weakest link only: held down by physical skill alone.
-    - The capped line reads "below a capable adult" at all five dates, so its words no longer change during Play.
+    - The capped line read "below a capable adult" at all five dates, so its words didn't change during Play. (The page reviews changed that; see the next entry.)
   - **The evidence follows the numbers.** 19 new sources, mostly for the early dates and for vision, working memory and learning. Eight verdict lines are rewritten.
   - **Lines that were one-sided are fixed:** the board game (AI started higher, with less room to improve), Epoch's test on its own work (none met the staff standard, but the best averaged 82% of it) and robots on tasks with several steps.
   - **"Easy for you, hard for AI"** swaps two items. "Getting better with practice" is now "Keeping what you learn", and impossible physics gives way to reading a scene at a glance (people 93%, best AI 54%).
@@ -362,11 +362,23 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - No label covers a point from 390px up. On smaller charts "Capable adult" touches Math's point in step 1 without hiding it. 320px still has overlaps, as before.
     - The detector shows only the 7 known false positives.
 
+- **Page reviews by Astra and Neon, December 2026.** Fresh GPT-6.3 Astra and Gemini 4 Neon delegates each reviewed the whole page at `c570dd6`, separately, without changing it. Astra raised 16 findings and Neon 12. Claude checked each at its source, and all but a few suggestions are in. The record, with what wasn't taken up and why, is `research/08-three-judges.md`, section 11. Both would stand behind the page with their findings fixed. No placement moved.
+  - **The first line now moves during Play:** "below" for 2022 to 2024, then "just below" for 2025 and December 2026. The words change at 85%, like the page's other wording (`cappedWords()`).
+  - **Every test names its leader.** Before, Claude's top scores were named and most of OpenAI's and Google's weren't.
+  - **The unfair memory comparison is gone.** It set a Google model from February against an OpenAI one from September, at different lengths. The page now uses a test Google ran on several makers' models.
+  - **Work inside Google** now says that another Gemini model did the judging, and that stepping in doesn't mean the AI would have failed alone.
+  - **Methods** says Claude gathered the evidence, that no outside expert has checked the placements, and where the judges differed most. It links to every judge's numbers. **That link works only once the branch is on `main`.**
+  - **Claude leads 13 of the page's figures, not eight** as the notes first said. All are listed in `research/07` and `research/08`, and each was checked by at least one other maker's model.
+  - **Smaller corrections:** what the 89.8% expert mark on MMLU is, how Humanity's Last Exam changed, how small some human samples are, who got the perfect 2026 Olympiad scores and who says so, and others listed in the notes.
+  - **Checked:**
+    - Every source key resolves (139 sources shown, 201 citation links), and every number on the page appears in the research notes.
+    - Same sizes as the entry above, plus a full Play run and every chip, dial setting and ability note on desktop and phone: no sideways scroll and no console errors. The detector shows only the 7 known false positives.
+
 ## Next, in order
 
 The page is published but not yet shared. Ivan's plan: a deeper pass on factual correctness first, then share.
 1. **Publish the December update.** Merge the branch to `main`, which republishes the page. Ivan reads it first.
-2. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at two things: the eight lines where Anthropic's own models hold the top score (named in `research/07`), and the placements, which three AI models agreed on and no person has checked.
+2. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at two things: the 13 lines where Anthropic's own models hold the top score (named in `research/07`), and the placements, which three AI models agreed on and no person has checked.
 3. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
 4. **Expect to do this again by spring.** Results are arriving within weeks of each other. The first to go stale will be the freelance projects, METR's task length, the robot-arm figures and the status of the three proofs.
 
@@ -378,7 +390,7 @@ Decided 2026-09-25, when shaping the closing picture:
 - **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waited for its own pass, now done (see Done, "Layout: the objection's contrast").
 
 Decided 2026-09-25, in the second clarify pass:
-- **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring gave the same words. (Since the three-judge scoring they agree for 2025 only, and Methods says so.)
+- **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring gave the same words. (Since the page reviews ours reads one step higher at both dates, and Methods says so.)
 - **Math placement** in Sept 2026: 3.2 → 3.0 ("about the best humans"), matching the text and research note 01 §1.3.
 - **Mismatches between numbers and words:** each goes to the reading that flatters AI less. Long projects 0.5 → 0.45, so it reads "well below" as written. Hearing's text changed from "Near a capable adult" to "Below a capable adult, and closing in", and its 0.8 is unchanged.
 
@@ -402,16 +414,17 @@ Decided 2026-09-25, in the second clarify pass:
 7. ~~**PLAN.md's thesis paragraph.**~~ Updated 2026-12-26 to match the confirmed stance: argue the thesis, fairly.
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
 9. ~~**Uneven bands in the score-line words.**~~ Decided 2026-09-24: finer steps with the same bands on every rung. Done in polish.
-10. ~~**Say who did the December research?**~~ Decided 2026-12-26: no disclaimer. Instead, models from OpenAI and Google scored every ability alongside Claude, and the page uses the middle number. Methods says so in neutral words; see Done, "Three-judge scoring".
+10. ~~**Say who did the December research?**~~ Decided 2026-12-26: no disclaimer. Instead, models from OpenAI and Google scored every ability alongside Claude, and the page uses the middle number. Methods says so in neutral words; see Done, "Three-judge scoring". Both page reviewers then asked for two facts to be added: that Claude gathered the evidence, and that no outside expert has checked the placements. Methods now has a short sentence for each, and Ivan can cut either.
 11. ~~**The ICPC source.**~~ Done 2026-12-26. Ivan opened ICPC's own page and it confirms the 12 out of 12, so the page now cites it instead of The Decoder. ICPC also says the AI wasn't held to the teams' limits, so the wording says it was a separate experiment with looser rules.
+12. **Say that Claude wrote the page?** Both page reviewers suggested it. The byline is Ivan's, so it's Ivan's call, and the page doesn't say it for now.
 
 ## Open questions from the critique
 
 These are worth deciding before or during polish. None of them is scheduled yet.
 - Should the first viewport teach the ladder (capable adult → professional → best human → beyond) before any AI shape appears?
 - "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reached 56% of it in September 2026 and 68% in December, after the three-judge scoring)?
-- ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on for 2025.
-- **The first line stays the same during Play.** At all five dates it reads "Scored like an AGI test, AI is below a capable adult", while the shape grows from about half to nearly full. That's true, and it's the cautious reading: our capped score is 98%, but there's no published one to check it against. Should December 2026 say "just below" instead?
+- ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words.
+- ~~The first line stays the same during Play. Should December 2026 say "just below" instead?~~ Answered 2026-12-26: yes. Both page reviewers said so, and it now reads "just below" for 2025 too.
 - ~~The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?~~ Answered 2026-12-26: 84.9% (GPT-5.5, April 2026), the last on that test. The bars now come from one source, so the mismatch is gone.
 - ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
 - Should the four extras stay grouped between Speed and Knowledge, or be spread among the ten? Grouped (as now), step 2's move opens one gap for them and shows exactly what was added. Spread, the 14-ability shape looks less like a block of hand-picked additions, but it changes every 14-ability view, including the closing picture. The animate pass kept them grouped.
