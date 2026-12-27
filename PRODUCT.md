@@ -67,7 +67,7 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
 
 - **Signed by Ivan Lay, by name**, with a way to send corrections: the repo's GitHub issues, linked from Sources. Hosted on GitHub Pages at https://ivanlay.com/agi/, from a public repo, so the research notes are readable too.
 - **Stance: argue the thesis, fairly.** The page takes the position that the whole shape is the better question. It gives the weakest-link objection its strongest form, with real numbers.
-- **Voice, from the current copy:** plain words for non-experts, short sentences, and no hype. Claims are hedged exactly as far as the evidence warrants. Citations are inline and numbered.
+- **Voice, from the current copy:** plain words for non-experts, short sentences, and no hype. Claims are hedged exactly as far as the evidence warrants. A caveat stays only if a reader would get the number wrong without it, and it's said once; the rest goes in the research notes. Citations are inline and numbered.
 
 ## Evidence on Hand
 

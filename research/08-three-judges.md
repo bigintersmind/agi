@@ -65,7 +65,7 @@ All 14 abilities count as agreed. Values are late 2022 and the ends of 2023, 202
 | Weak spots count more, all 14 | 1.69 | a little below professional level |
 | Weakest link only | 0.45 | well below a capable adult, because of physical skill alone |
 
-**Against the published AGI test** (Hendrycks et al.), our capped view is well above theirs: 67% against 27% for 2023, and 90% against 57% for 2025. In ladder words ours sits one step higher both times: "below" against "well below" for 2023, and "just below" against "below" for 2025. Methods says so.
+**Against the published AGI test** (Hendrycks et al.), our capped view is well above theirs: 67% against 27% for 2023, and 90% against 57% for 2025. In ladder words ours sits one step higher both times: "below" against "well below" for 2023, and "just below" against "below" for 2025. Methods gives both sets of percentages.
 
 ---
 
@@ -230,7 +230,7 @@ Every item is **V** and dated by its source.
 - **"Spotting impossible physics" and "Getting better with practice"** no longer stand under "Easy for you, hard for AI". AI is at 85.6% on the first, and the second is no longer clearly true.
 - **The persuasion study's charity test was misstated in the panel's evidence.** AI raised giving by 21.3 points over the control group and professional canvassers by 6.6. That's about three times the effect, not three times as much money. Astra caught it. Claude's round 2 reason for reading and writing repeats the mistake; its number (2.35) wasn't the middle one, and the page never used the claim.
 - **"The AI kept full logs"** in Learn2Play was also wrong in the evidence. Its tries stayed in one session.
-- **The 2026 Olympiad.** Notes 01 and 06 say the two perfect scores were "officially graded". The reports say less: Huawei and Xiaohongshu each announced 42/42, and Xiaohongshu said the organizers graded its answers. The page now puts it that way. https://www.thestar.com.my/tech/tech-news/2026/07/23/ai-catches-up-with-humans-to-score-100-at-top-maths-contest
+- **The 2026 Olympiad.** Notes 01 and 06 say the two perfect scores were "officially graded". The reports say less: Huawei and Xiaohongshu each announced 42/42, and Xiaohongshu said the organizers graded its answers. The page now says that each company reports its score. https://www.thestar.com.my/tech/tech-news/2026/07/23/ai-catches-up-with-humans-to-score-100-at-top-maths-contest
 - **MMLU's expert mark.** Note 04 says it "combines different experts", and the page repeated that. It's an estimate, as note 02 says.
 
 ## 10. Limits
@@ -267,7 +267,7 @@ Every item is **V**.
 - **Epoch's work test** was published on 17 November 2026, before December's models came out. The page now dates it.
 
 **Claims that went further than the source**
-- **Work inside Google.** Of **114** jobs that would take under 15 minutes, 82% were finished alone. Of **59** that would take over a week, 13% were, people stepped in on 83%, and 4% failed or were unclear. Another Gemini model, Flash 3.8, judged each job's length and result. The report shows that people stepped in, not that they had to, and the page now says so. Page 78, https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
+- **Work inside Google.** Of **114** jobs that would take under 15 minutes, 82% were finished alone. Of **59** that would take over a week, 13% were, people stepped in on 83%, and 4% failed or were unclear. Another Gemini model, Flash 3.8, judged each job's length and result. The report shows that people stepped in, not that they had to, and the page no longer says they had to. Page 78, https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
 - **Humanity's Last Exam** had 3,000 questions at launch and 2,500 after a revision. The newer score uses the **2,158** that are text alone. https://artificialanalysis.ai/evaluations/humanitys-last-exam
 - **Impossible physics:** the human 96.4% is a majority vote of three viewers. Gemini 2.5 Flash's 55.6% was the best language model in 2025; a specialist video model had 57.5%. https://arxiv.org/abs/2506.09849
 - **Clocks:** the human figures come from five adults. https://clockbench.ai/ClockBench.pdf
@@ -278,25 +278,26 @@ Every item is **V**.
 - **AlphaDev's** sorting code is in a library used by millions of developers. "Billions of programs" was wrong. https://deepmind.google/discover/blog/alphadev-discovers-faster-sorting-algorithms/
 - **What chatbots keep.** Most save notes, and the model itself usually stays the same. A few companies do retrain on what people use their models for: https://cursor.com/blog/real-time-rl-for-composer
 - **The ladder's authors** rate an AI by the level it reaches on most thinking tasks, not by its single weakest ability. https://arxiv.org/abs/2311.02462
-- **Forecasts.** The institute says its method is better at finding forecasts that were too low. The page now says that ones that are too high take longer to show.
+- **Forecasts.** The institute says its method is better at finding forecasts that were too low. The page now says they've been too low "so far".
 
 **Details**
 - **Nine** mathematicians wrote the check of the unit-distance result, not five. https://arxiv.org/abs/2605.20695
 - In the 2024 diagnosis study GPT-4 alone scored **92%**. Physicians scored **74%** without it and **76%** with it; the page had blurred the last two into a range.
 - ChatGPT users got image input in September 2023. https://openai.com/index/chatgpt-can-now-see-hear-and-speak/
 - The changed line in The Great Gatsby called its narrator a software engineer, so it was easy to spot. https://www.anthropic.com/news/100k-context-windows
-- The proof OpenAI's AI found in 88 hours is for Navier–Stokes with an outside force. The closing list now says that, and that it isn't peer reviewed.
-- Reasoning's verdict line now matches its 2.35: "Past professional level, as best we can judge".
+- The proof OpenAI's AI found in 88 hours is for Navier–Stokes with an outside force. The closing list now says so.
+- Reasoning's verdict line now matches its 2.35: "Past professional level".
 
 **The first chart's line.** It read "below a capable adult" at all five dates while the capped score went from 54% to 98%. Both reviewers wanted "just below" for December 2026. It now applies from 85% up, the point where the page's other wording changes too, so 2025 and December 2026 both say "just below".
 
-**Methods.** Both said the account of the scoring was incomplete. It now adds that Claude gathered the evidence, that no outside expert has checked the placements, how far apart the judges ended up, and where they differed most. It no longer claims the placements are "good to about half a step", because nothing shows that. The final numbers support a narrower claim: for December 2026, no judge ended more than 0.55 from the number used.
+**Methods.** Both said the account of the scoring was incomplete. They wanted it to say that Claude gathered the evidence, that no person has checked the placements, and how far apart the judges ended up. The page now has one line on how it was made: Claude gathered the evidence and wrote the text, and models from OpenAI and Google checked it. The rest is here, in sections 5 and 10, and Methods links to this note. The claim that placements are "good to about half a step" is gone, because nothing shows it. What the final numbers do show is that for December 2026, no judge ended more than 0.55 from the number used.
+
+**Trimmed before publishing.** Ivan felt the page carried more caveats than it needed. The rule now is that a caveat stays only if a reader would get the number wrong without it, and it's said once. So these are here and not on the page: FrontierCode's second score, OpenAI's newest models missing from the freelance test, how the furniture test differed for AI, the exact makeup of Humanity's Last Exam, and the Olympiad organizers' part. That the three proofs aren't peer reviewed and have won no prize is said in the math row and the timeline, not in five places.
 
 **Not taken up, and why**
 - **A caveat that the forecasters aren't sure the proofs meet their conditions.** That was written on 23 September. Their November post treats Navier–Stokes as the event they had given 10%, and their next survey leaves it out of the problems still to be solved. https://forecastingresearch.substack.com/p/early-findings-from-our-efforts-to
 - **"AI solving" instead of "AI helping to solve" a Millennium problem.** The question the experts answered covered AI that solves one or "substantially" assists.
 - **"Just below" only from 95%.** See above.
 - **Dropping the September score of 46**, which Astra couldn't confirm. The archived page does.
-- **Saying that Claude wrote the page.** That's for Ivan, whose name is on it.
 
 **What the reviewers couldn't open:** ICPC's page (Ivan supplied its text), the AtCoder article, which is behind a paywall, and several journal pages.
