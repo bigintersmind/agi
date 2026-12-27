@@ -419,7 +419,7 @@
       <div class="step" data-step="2">
         <div class="step-card">
           <h2>Count what the test leaves out</h2>
-          <p>AGI tests skip some abilities by design. Add four back, two where AI leads (languages, coding) and two where people do (physical skill, long projects). The average barely moves, because the gains and losses cancel out. But both minds get more jagged.</p>
+          <p>AGI tests skip some abilities by design. Add four back, two where AI leads (languages, coding) and two where it doesn't (physical skill, long projects). The average barely moves, because the gains and losses cancel out. But both minds get more jagged.</p>
         </div>
       </div>
 
@@ -435,7 +435,7 @@
         <div class="step-card">
           <h2>Flip the ruler</h2>
           <p>Whoever you measure against looks like a perfect circle. So make AI the ruler. It's the blue circle; each ring in or out is one rung.</p>
-          <p>Now people turn jagged: ahead on learning and physical skill, far behind on math, languages and knowledge.</p>
+          <p>Now people turn jagged: ahead on physical skill, a little ahead on learning on the job, and far behind on math, knowledge, speed and languages.</p>
           <p>Neither picture is the true one. They're two different kinds of mind.</p>
         </div>
       </div>
@@ -443,7 +443,7 @@
       <div class="step" data-step="5">
         <div class="step-card">
           <h2>Where it still breaks</h2>
-          <p>A total can hide a fatal flaw: an AI that barely learns on the job can fail right there. The thin blue ring is AI's score. How much should weak spots count?</p>
+          <p>A total can hide a fatal flaw: an AI that knows every recipe still can't be relied on to cook one in your kitchen. The thin blue ring is AI's score. How much should weak spots count?</p>
           <div class="dial-wrap">
             <input type="range" id="dial" min="0" max="2" step="1" value="0" aria-label="How much weak spots count">
             <div class="ticks"><span>Everything counts</span><span>Weak spots count more</span><span>Weakest link only</span></div>
@@ -484,7 +484,7 @@
     </figure>
     <div class="prose findings">
       <p><strong>The gap is closing.</strong> On single, well-specified work tasks, AI matched or beat professionals 84.9% of the time by April 2026, in OpenAI's own test.<sup class="cite" data-s="gpt55 gdpval"></sup> On whole freelance projects, judged by people, its work was acceptable 52.9% of the time by December, up from 2.5% in October 2025. Better tools and a bigger budget explain part of that jump.<sup class="cite" data-s="rli rlipaper"></sup></p>
-      <p><strong>AI often can't tell when its own work falls short.</strong> Of 435 reports that AI coding tools gave developers, 37% made a false or unsupported claim about the work.<sup class="cite" data-s="swechat"></sup> When the research group Epoch AI gave six leading models tasks drawn from its own work, none met the standard it expects of staff on any of them, and the models preferred their own output to better work by people.<sup class="cite" data-s="epochwork"></sup></p>
+      <p><strong>AI often can't tell when its own work falls short.</strong> Of 435 reports that AI coding tools gave developers, 37% made a false or unsupported claim about the work.<sup class="cite" data-s="swechat"></sup> When the research group Epoch AI gave six leading models tasks drawn from its own work, the best averaged 82% of the standard it expects of staff (Claude Fable 5.2), and none fully met it on any task. Shown their own output next to better work by people, the models picked their own in 23 of 24 cases.<sup class="cite" data-s="epochwork"></sup></p>
       <p><strong>People miss it too.</strong> In a 2023 study, consultants using AI on a task just outside its abilities were 19 percentage points less likely to get it right than those working without it.<sup class="cite" data-s="jagged"></sup></p>
     </div>
   </section>
@@ -541,15 +541,22 @@
       <ul>
         <li><strong>The scale.</strong> A ladder anchored to people, adapted from Google DeepMind's “Levels of AGI”:<sup class="cite" data-s="levels"></sup> 1 is a capable, well-educated adult, 2 a professional, 3 the best humans alive; beyond 3 is ability no person has. The authors of that ladder set an AI's level by its weakest ability;<sup class="cite" data-s="morris26"></sup> this page borrows the rungs but looks at the whole shape. The chart gives the zone inside the capable-adult ring extra room so gaps below human level are as visible as spikes above it.</li>
         <li><strong>The rungs are ranked, not measured.</strong> Nobody knows whether the step from capable adult to professional is as big as the step from professional to best human. Averaging treats them as equal, so the page gives averages in ladder words rather than exact numbers.</li>
-        <li><strong>The abilities.</strong> The ten core abilities are the domains of Hendrycks et al., “A Definition of AGI” (2025).<sup class="cite" data-s="hendrycks"></sup> We didn't choose them, which makes cherry-picking harder. The four extras are ones that framework leaves out: two favoring AI, two favoring people.</li>
-        <li><strong>The placements</strong> are our judgment from the evidence above, each with a confidence rating. Reasonable people could move any of them by half a step. “Frontier AI” means the best publicly reported results at the end of each year, across labs. Labs say they have stronger models in-house, so December 2026 is probably an underestimate.</li>
-        <li><strong>What moved since September 2026.</strong> Math, reasoning on the spot and long projects rose the most. Learning on the job, vision and physical skill rose slightly. The other eight stayed put.</li>
+        <li><strong>The abilities.</strong> The ten core abilities are the domains of Hendrycks et al., “A Definition of AGI” (2025).<sup class="cite" data-s="hendrycks"></sup> We didn't choose them, which makes cherry-picking harder. The four extras are ones that framework leaves out: two where AI leads, two where it doesn't.</li>
+        <li><strong>“Frontier AI”</strong> means general-purpose AI built on language models, at its best public result from any lab at the end of each year, with whatever was built around it: tools, voice, notes, many copies at once. Software made for one job doesn't count on its own. For physical skill, any robot run by learned AI counts. Labs say they have stronger models in-house, so December 2026 is probably an underestimate.</li>
+        <li><strong>The placements.</strong> Each is the middle of three judgments, by AI models from Anthropic, OpenAI and Google. Working alone, from the same evidence, each model placed every ability. Then it saw the others' numbers and reasons, and placed them again. After that second round, every December 2026 number here fell inside the range that each of the three called defensible. The confidence ratings are the middle of theirs too. AI models may share blind spots, and all three makers have results on this page, so treat any placement as good to about half a step.</li>
+        <li><strong>What moved.</strong> In December 2026 every placement was made again, for all five dates, so this chart can't be compared with earlier versions of the page. Most came out higher. Within the new numbers, math and reasoning on the spot rose the most in 2026.</li>
         <li><strong>The people</strong> other than “a capable adult” are illustrative sketches, not measurements. “The best human at everything” describes nobody who has lived.</li>
         <li><strong>The flipped view</strong> draws AI as a circle and places each human ability by how many rungs it sits above or below AI. Same numbers, different ruler.</li>
         <li><strong>Scores are averages, not areas.</strong> Drawn area grows with the square of the values and changes with axis order.<sup class="cite" data-s="radar"></sup> The dial uses a generalized mean, following Fourati (2025):<sup class="cite" data-s="fourati"></sup> “Everything counts” is a plain average, “Weak spots count more” the geometric mean, and “Weakest link only” the minimum.</li>
       </ul>
       <h3 id="vs-published">Our AGI-test view against the published one</h3>
-      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. We're more generous, mostly on speed: their test times quick, simple tasks where a “thinking” model is slow; we weigh how fast AI reads and writes. The chart gives the capped score in ladder words rather than as a percentage, and on those words the two scorings agree: well below a capable adult in 2023, and below one in 2025. The published scores stop at GPT-5, from 2025, so the December 2026 placements are ours alone.</p>
+      <p>The capped view scores abilities out of 10 up to the capable-adult line, as Hendrycks et al. do. Ours comes out well above theirs: 67% against 27% for 2023, and 90% against 57% for 2025. There are three main reasons.</p>
+      <ul>
+        <li>They scored two single models, GPT-4 and GPT-5. We take the best result from any lab, with whatever was built around it.</li>
+        <li>They give points for passing set tasks, many of them narrow. We place the whole ability against people.</li>
+        <li>Their speed test times quick, simple tasks, where a “thinking” model is slow. We give more weight to how fast AI reads and writes.</li>
+      </ul>
+      <p>In ladder words, both scorings put AI below a capable adult in 2025. For 2023, theirs would read “well below” and ours reads “below”. The published scores stop at GPT-5, from 2025, so there are none to check December 2026 against.</p>
       <div class="scroll-x"><table class="cmp" id="cmp"></table></div>
     </div>
   </section>
@@ -1042,7 +1049,7 @@
       : '<span class="key"><span class="sw h"></span>' + hl + '</span><span class="key"><span class="sw a"></span>Frontier AI</span>' + (onDial ? '<span class="key"><span class="sw r"></span>AI\'s score</span>' : '') + (cap ? '' : '<span class="key"><span class="sw b"></span>Beyond any human</span>');
 
     // score line: ladder words, not ratios or percentages, since the ladder is ranked rather than measured.
-    // In the capped view that also keeps our scoring and the published one on the same words (see Methods).
+    // In the capped view the published scoring reads the same in words for 2025, though its number is lower (see Methods).
     var aiS = cap ? ai.map(function (v) { return Math.min(v, 1); }) : ai, huS = cap ? hu.map(function (v) { return Math.min(v, 1); }) : hu;
     var p = DIAL[s.dial].p, sA = genMean(aiS, p), sH = genMean(huS, p), who = lower(person(s.person).label), line;
     var wA = '<span class="n">' + (cap ? cappedWords(sA) : words(sA)) + '</span>';
@@ -1259,7 +1266,7 @@
 
   /* ---------- the closing picture ---------- */
   // AI in Dec 2026 against a capable adult, on every ability including the extras, with AI's score at "Weak spots
-  // count more". Including the extras is the less flattering choice (both read "a little above a capable adult",
+  // count more". Including the extras is the less flattering choice (both read "a little below professional level",
   // but the ten core abilities alone score slightly higher), and it's what step 5 uses. The ring waits at its
   // "Weakest link only" size until the chart is in view, then grows once to the score: the objection giving way
   // to the verdict.

@@ -24,6 +24,7 @@ The original prototype was a private claude.ai artifact.
 | `research/05-agi-framing.md` | Jaggedness, AGI definitions, counterarguments, chart methodology |
 | `research/06-milestones-2025-2026.md` | Fact-check of slider milestones, including Navier–Stokes |
 | `research/07-update-2026-12.md` | What changed from 24 September to 26 December 2026, with corrections to earlier notes. Read this first |
+| `research/08-three-judges.md` | Where the placements come from: how AI models from Anthropic, OpenAI and Google scored every ability, and where they still differ |
 | `docs/PLAN.md` | Story structure, chart methodology, open decisions |
 | `docs/BACKLOG.md` | Remaining design work in order, decisions waiting on Ivan, how to resume |
 | `PRODUCT.md` | Product record: reader, stance, positioning, constraints, evidence |

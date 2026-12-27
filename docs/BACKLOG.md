@@ -2,7 +2,7 @@
 
 The work still to do on `site/`, in order, and the decisions waiting on Ivan. Update this file at the end of each block of work and commit it with that block.
 
-Last updated 2026-12-26, after the December content update, which is on the branch `t3/refresh-with-latest-ai-developments` and **not yet live**. Line numbers are approximate and drift, so search by selector.
+Last updated 2026-12-26, after three AI judges from different makers scored every ability again. That and the December content update are on the branch `t3/refresh-with-latest-ai-developments` and **not yet live**. Line numbers are approximate and drift, so search by selector.
 
 ## Where this came from
 
@@ -341,13 +341,32 @@ Its P2s are done: #4 (step 2's spokes) in animate, and #5 (phones) in the second
     - 1440×900 light and dark, 768×1024, 390×664, 360×640 dark and 844×390: no sideways scroll and no console errors. Also a full Play run, every chip, dial setting and ability note.
     - Label positions on ten sizes from 320 to 1440px. No label covers a point on upright screens from 390px up. On smaller charts (360px, and phones held sideways) two labels touch a point in step 1 without hiding it. 320px still has overlaps, as before.
     - The detector shows only the 7 known false positives.
-  - **Not checked again:** older figures that didn't change, such as MMLU, *The Great Gatsby*, the child and Llama 3 comparison, and the timeline before 2016. They still rest on notes 01–06.
+  - **Not checked again:** older figures that didn't change, such as *The Great Gatsby*, reading and typing speeds, and the timeline before 2016. They still rest on notes 01–06.
+
+- **Three-judge scoring, December 2026.** Ivan asked for models from other makers to score the abilities too, so the page rests on some form of consensus instead of one model's judgment. The full record is `research/08-three-judges.md`. It replaces the six placements and the confidence counts in the entry above.
+  - **How it worked.** Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon each placed all 14 abilities at all five dates, alone. Then each saw the others' numbers and reasons, without names, and placed them again. The page uses the middle number every time, by a rule fixed before any scores came in.
+  - **The result.** All 14 count as agreed: the middle number sits inside every judge's own range. Working memory is the loosest, with judges from 1.4 to 2.3.
+  - **It's more generous to AI.** 12 of the 14 December values went up, and languages and coding came down slightly. Confidence is now 2 High, 10 Medium, 2 Low.
+  - **Generated lines that changed:**
+    - Everything counts: "about professional level" (it was "a little below").
+    - Weak spots count more: "a little below professional level" (it was "a little above a capable adult").
+    - Weakest link only: held down by physical skill alone.
+    - The capped line reads "below a capable adult" at all five dates, so its words no longer change during Play.
+  - **The evidence follows the numbers.** 19 new sources, mostly for the early dates and for vision, working memory and learning. Eight verdict lines are rewritten.
+  - **Lines that were one-sided are fixed:** the board game (AI started higher, with less room to improve), Epoch's test on its own work (none met the staff standard, but the best averaged 82% of it) and robots on tasks with several steps.
+  - **"Easy for you, hard for AI"** swaps two items. "Getting better with practice" is now "Keeping what you learn", and impossible physics gives way to reading a scene at a glance (people 93%, best AI 54%).
+  - **Methods** now says how the placements were made, what counts as AI, and that our AGI-test view is well above the published one, with three reasons.
+  - **Checked:**
+    - Every source key resolves (134 sources shown, 194 citation links), every number on the page appears in the research notes, and all 19 new links work.
+    - 1440×900 light and dark, 768×1024, 390×664, 360×640 dark and 844×390: no sideways scroll and no console errors. Also a full Play run, and every chip, dial setting and ability note.
+    - No label covers a point from 390px up. On smaller charts "Capable adult" touches Math's point in step 1 without hiding it. 320px still has overlaps, as before.
+    - The detector shows only the 7 known false positives.
 
 ## Next, in order
 
 The page is published but not yet shared. Ivan's plan: a deeper pass on factual correctness first, then share.
 1. **Publish the December update.** Merge the branch to `main`, which republishes the page. Ivan reads it first.
-2. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at the lines where Anthropic's own models hold the top score (named in `research/07`).
+2. **Finish the factual pass, before sharing.** Everything that changed was read at its source in December. What's left is the older figures listed under "Not checked again" above, and a person's look at two things: the eight lines where Anthropic's own models hold the top score (named in `research/07`), and the placements, which three AI models agreed on and no person has checked.
 3. Suggested after that: a third `/impeccable critique`, to score the page with the closing picture, both polish passes, the objection's layout and the new copy in place.
 4. **Expect to do this again by spring.** Results are arriving within weeks of each other. The first to go stale will be the freelance projects, METR's task length, the robot-arm figures and the status of the three proofs.
 
@@ -359,7 +378,7 @@ Decided 2026-09-25, when shaping the closing picture:
 - **Scope:** the picture plus the two "Easy for…" lists, which move into the closing. The stat row waited for its own pass, now done (see Done, "Layout: the objection's contrast").
 
 Decided 2026-09-25, in the second clarify pass:
-- **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring give the same words.
+- **The first number.** The capped view gives ladder words, not our own percentage. At both published dates, ours and the published scoring gave the same words. (Since the three-judge scoring they agree for 2025 only, and Methods says so.)
 - **Math placement** in Sept 2026: 3.2 → 3.0 ("about the best humans"), matching the text and research note 01 §1.3.
 - **Mismatches between numbers and words:** each goes to the reading that flatters AI less. Long projects 0.5 → 0.45, so it reads "well below" as written. Hearing's text changed from "Near a capable adult" to "Below a capable adult, and closing in", and its 0.8 is unchanged.
 
@@ -383,25 +402,26 @@ Decided 2026-09-25, in the second clarify pass:
 7. ~~**PLAN.md's thesis paragraph.**~~ Updated 2026-12-26 to match the confirmed stance: argue the thesis, fairly.
 8. **Still open from PLAN.md:** the name, and the person presets (and whether "place yourself" is worth building).
 9. ~~**Uneven bands in the score-line words.**~~ Decided 2026-09-24: finer steps with the same bands on every rung. Done in polish.
-10. **Say who did the December research?** Claude Opus 5.6, an Anthropic model, did the research and wrote the copy, and it holds the top score in five figures the page prints. One line in Methods would get ahead of a skeptic who works that out. Suggested: "The December 2026 research and copy were done with Claude, made by Anthropic, whose models hold several of the top scores here." It's Ivan's name on the page, so it's Ivan's call.
+10. ~~**Say who did the December research?**~~ Decided 2026-12-26: no disclaimer. Instead, models from OpenAI and Google scored every ability alongside Claude, and the page uses the middle number. Methods says so in neutral words; see Done, "Three-judge scoring".
 11. ~~**The ICPC source.**~~ Done 2026-12-26. Ivan opened ICPC's own page and it confirms the 12 out of 12, so the page now cites it instead of The Decoder. ICPC also says the AI wasn't held to the teams' limits, so the wording says it was a separate experiment with looser rules.
 
 ## Open questions from the critique
 
 These are worth deciding before or during polish. None of them is scheduled yet.
 - Should the first viewport teach the ladder (capable adult → professional → best human → beyond) before any AI shape appears?
-- "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reached 56% of it in September 2026 and 59% in December)?
-- ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on.
+- "Frontier AI" is a best-of-labs composite compared against single people. Should the default comparison be "the best human at everything", the only like-for-like human (AI reached 56% of it in September 2026 and 68% in December, after the three-judge scoring)?
+- ~~Should the page open with Hendrycks' published AGI-test score (57% for GPT-5) instead of our own 84%?~~ Decided 2026-09-25: neither number leads. The capped view gives ladder words, which the two scorings agree on for 2025.
+- **The first line stays the same during Play.** At all five dates it reads "Scored like an AGI test, AI is below a capable adult", while the shape grows from about half to nearly full. That's true, and it's the cautious reading: our capped score is 98%, but there's no published one to check it against. Should December 2026 say "just below" instead?
 - ~~The objection pairs a Dec 2025 figure (70.9%, single tasks) with a Sept 2026 one (20.8%, whole projects). Is there a newer single-task figure?~~ Answered 2026-12-26: 84.9% (GPT-5.5, April 2026), the last on that test. The bars now come from one source, so the mismatch is gone.
 - ~~If a reader screenshots one thing to share, today it's the "Easy for you / Easy for AI" lists. What would make it the chart?~~ Done 2026-09-25: the closing picture is built to be screenshotted, with its title, author and date under it.
 - Should the four extras stay grouped between Speed and Knowledge, or be spread among the ten? Grouped (as now), step 2's move opens one gap for them and shows exactly what was added. Spread, the 14-ability shape looks less like a block of hand-picked additions, but it changes every 14-ability view, including the closing picture. The animate pass kept them grouped.
 - **Play on the first phone screen.** When stacked, the time row (Play, slider, year) could move out of step 0's card and into the chart's caption, where Play controls what's pinned above it. Play would then be on the first screen, and step 0's card would fit under the chart. The cost: 14px less room for cards in every other step, and during a first-screen Play the year's milestone text is still below the fold. The adapt pass left it in the card.
-- Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: impossible physics is Vision, tidying a stranger's home is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Knowing when your work isn't good enough" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
+- Should each "Easy for…" list item be tagged with the ability it belongs to, so it points at its spike or dent on the chart? Most map cleanly: reading a scene is Vision, tidying a stranger's home is Physical skill, and the novel in 22 seconds is Speed. Two don't: "Knowing when your work isn't good enough" and "Diagnosing from a written case". The mapping is a placement, so it's Ivan's call.
 
 ## How to resume
 
 - **Serve the page:** `python3 -m http.server -d site`. When checking with Playwright, disable the browser cache first (CDP `Network.setCacheDisabled`), or it serves stale `index.html` and `data.js`.
-- **After editing `data.js`:** check that every source key exists in `SRC` (`cite()` shows nothing, with no error, for a missing one), and re-read the generated lines: the score line in every step, chip and dial setting, and the closing caption. `research/07`, section 8, lists what they should say.
+- **After editing `data.js`:** check that every source key exists in `SRC` (`cite()` shows nothing, with no error, for a missing one), and re-read the generated lines: the score line in every step, chip and dial setting, and the closing caption. `research/08`, section 2, lists what they should say.
 - **Product context:** `PRODUCT.md` is the product record. There's no `DESIGN.md`, so the current CSS is the visual authority.
 - **Detector check:** after a block, run `~/.claude/skills/impeccable/scripts/impeccable detect --json site/index.html`. Seven findings are known false positives: 6 `cramped-padding` on `.step-card`, and 1 `repeating-stripes-gradient` on the "Beyond any human" legend swatch.
 - **Finishing a block:** commit it, move it to **Done** above, and update this file. Pushing to `main` republishes the live page, so push only what's ready to be seen.

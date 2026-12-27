@@ -31,20 +31,20 @@ Success means the reader leaves with the aha, and a close, skeptical reading can
 
 Most AGI talk asks whether AI can stand in for a person at everything, which scores AI by its weakest point. This page measures the whole shape instead, and builds the comparison so it is hard to attack:
 
-- **Outside axes.** The ten core abilities are the domains of Hendrycks et al., "A Definition of AGI" (2025), so the author didn't pick them. Four marked extras cover what that test leaves out: two where AI leads and two where people do.
+- **Outside axes.** The ten core abilities are the domains of Hendrycks et al., "A Definition of AGI" (2025), so the author didn't pick them. Four marked extras cover what that test leaves out: two where AI leads and two where it doesn't.
 - **A human-anchored scale.** The rungs are capable adult, professional, best human, and beyond any human, adapted from DeepMind's Levels of AGI.
 - **People are jagged too.** Real people are shown as presets, not as a perfect circle.
 - **Totals are generalized means, not polygon areas.**
 - **One dial holds the argument.** It runs from "everything counts" to "weakest link", so the thesis and the strongest objection share one honest control.
 
-Every placement is labeled as a judgment call, with a confidence rating and the evidence behind it.
+Every placement is labeled as a judgment call, with a confidence rating and the evidence behind it. Since December 2026 each is the middle of three judgments, by AI models from Anthropic, OpenAI and Google (`research/08`).
 
 ## Operating Context
 
 - Read in a browser in one sitting, usually after following a shared link.
 - A scrollytelling piece. A pinned chart changes one idea per step: take the ceiling off, count what the test leaves out, nobody is a circle, flip the ruler, where it still breaks. Plain sections follow: superhuman things we stopped noticing, easy for one mind and hard for the other, the strongest objection, the closing, the evidence table, methods, and sources.
 - *Inferred from code:* the current layout handles both phone and desktop, and on phones the chart pins to the top half of the screen. Nobody has measured how readers split between the two.
-- The content is dated. It describes AI as of December 2026, with a time slider back to late 2022. Claims go stale within months: between September and December 2026, one of the six "hard for AI" examples stopped being true and six of the 14 placements moved.
+- The content is dated. It describes AI as of December 2026, with a time slider back to late 2022. Claims go stale within months: between September and December 2026, one of the six "hard for AI" examples stopped being true and all 14 placements moved, partly because they're now scored by three judges.
 
 ## Capabilities and Constraints
 
@@ -57,12 +57,11 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
   - "Jagged" describes an uneven capability profile.
   - "Capable adult" is the ring AGI tests measure against.
   - "Beyond any human" is ability no person has.
-  - "Frontier AI" means the best publicly reported results across labs at each point in time.
+  - "Frontier AI" means general-purpose AI built on language models, at its best public result from any lab at each point in time, with whatever was built around it. For physical skill, any robot run by learned AI counts.
   - "The AGI test" is the capped scoring of Hendrycks et al.
 - **Open decisions:**
   - The name. "Two jagged minds" is a working title.
   - The final person presets, and whether "place yourself" is worth its complexity.
-  - Whether the page should say that an Anthropic model did the December 2026 research and copy, since Anthropic's models hold several of the figures it prints.
 
 ## Brand Commitments
 
@@ -72,10 +71,10 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
 
 ## Evidence on Hand
 
-- `research/01`–`07`: research notes covering trajectories, human baselines, placements, skeptic caveats, AGI definitions, and a milestone fact-check. 01–06 are current to 2026-09-24. 07 brings them up to 2026-12-26 and corrects them where it says so.
+- `research/01`–`08`: research notes covering trajectories, human baselines, placements, skeptic caveats, AGI definitions, and a milestone fact-check. 01–06 are current to 2026-09-24. 07 brings them up to 2026-12-26 and corrects them where it says so. 08 holds the current placements and how three AI judges reached them.
 - `site/data.js`:
   - the full source list with URLs;
-  - for each ability, evidence items tied to sources and a confidence rating (4 High, 8 Medium, 2 Low).
+  - for each ability, evidence items tied to sources and a confidence rating (2 High, 10 Medium, 2 Low).
 - Headline figures, all sourced in `data.js`:
   - computer-checked proofs of three Millennium Prize Problems, with none peer reviewed and no prize awarded;
   - inside Google, 82% of jobs under 15 minutes finished with nobody stepping in, against 13% of those over a week;
@@ -83,7 +82,7 @@ Every placement is labeled as a judgment call, with a confidence rating and the 
   - METR's 40-hour task length (range 13 to 2,645), doubling about every 3.6 months;
   - 37% of AI work reports with a false or unsupported claim;
   - experts' 8.6% and forecasters' 2.3% odds of Olympiad gold by 2025.
-- **Absent:** testimonials, reader feedback, press, analytics, expert endorsements, and author credentials. Never invent any of them, and never add a number or claim that doesn't trace to a source in the research notes.
+- **Absent:** testimonials, reader feedback, press, analytics, expert endorsements, author credentials, and any check of the placements by a person. Never invent any of them, and never add a number or claim that doesn't trace to a source in the research notes.
 - **Under review:** several 2026 results, above all the three Millennium Prize proofs. The Clay Institute calls the Riemann proof "a moment of enormous historic significance" but has awarded no prize, and none of the three is peer reviewed.
 - The original claude.ai prototype is retired. `site/` is the only copy.
 

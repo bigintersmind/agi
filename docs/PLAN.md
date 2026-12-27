@@ -20,7 +20,7 @@ The first prototype drew the human and the AI on an arbitrary 0–5 scale and co
 4. **Totals are numbers, not areas.** The readouts use a generalized mean of ladder positions.
 5. **A compensability dial is the centrepiece.** It runs from "everything counts" (arithmetic mean, the surface-area view) to "only the weakest link counts" (the minimum, the O-ring or AGI-test view). Our thesis and the strongest objection sit on one honest control. (Sources: Fourati 2025; Kremer 1993; Gans & Goldfarb 2026.)
 6. **Show the AGI-test cap.** A toggle scores AI the way Hendrycks does, capped at the human line, and hatches the capability it throws away.
-7. **Every placement is a judgment call, and says so.** Clicking an axis shows the evidence and sources behind it, with a confidence rating. A table under the chart gives the same data without any radar geometry.
+7. **Every placement is a judgment call, and says so.** Since December 2026 each is the middle of three AI judges' placements (`research/08-three-judges.md`). Clicking an axis shows the evidence and sources behind it, with a confidence rating. A table under the chart gives the same data without any radar geometry.
 
 ## Story structure (v2, after Ivan's feedback)
 
